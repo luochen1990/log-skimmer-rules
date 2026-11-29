@@ -1,0 +1,25 @@
+# samples: github.com/duckdb/duckdb/2026-11-29/46213267978-141191531076-Forcing-async-Sinks-Sources-failure.log.gz
+# 形态: duckdb CI 测试驱动 (scripts/ci/run_tests.py handle_failed_batch) 在批次重试额度耗尽时的判词
+#   `not retrying failed test batch 689 after reaching 4 retries` (target 亦可为其一测试名) — 仅在
+# result["failed"] 分支打印, 随后定格式渲染该批次诊断: exit code 行 → `--- raw unittest stdout ---`
+# → `--- raw unittest stderr ---` → 真因行 → `incomplete tests:` 清单 → `reproduce:`。
+# 本样本单因级联 ×532 (交 repeat-collapse 折叠): 真因行 `IO Error: Failed to persist test result: Not
+# implemented Error: ThrowAsyncTask: ...` 恒在锚后 +6 行 (531/532)。
+# context after=8 带出首个真因行与 incomplete tests 首项; 不用扩展 pattern 吞任意 stderr 内容
+# (stdout 非空时链断, 且无结构约束的 loop 会过贪)。同因重试行 `retrying failed test ... (attempt
+# i/n, retry j/m)` 刻意不锚 (过程非终态)。语料 success 侧 0 命中; 判词只在失败批次路径产出
+# (紧随 record_failure(max(1, n)) → failed_count ≥ 1 → exit 1)。
+id: duckdb-batch-retries-exhausted
+title: 'duckdb 测试批次重试耗尽 (not retrying failed test batch N after reaching M retries)'
+tool: duckdb
+category: test
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?not retrying failed test .+ after reaching [0-9]+ retries$'
+context: { before: 0, after: 8 }
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
