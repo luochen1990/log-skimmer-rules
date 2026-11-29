@@ -1,0 +1,19 @@
+# samples: github.com/curl/curl/2026-11-29/46251760566-141311347509-iOS,-CM-Xcode-libressl-arm64-failure.log.gz
+# 锚: xcodebuild 失败收尾 `** BUILD FAILED **` (全大写+星号, 与 MSBuild `Build FAILED.` 词法面不相交,
+# 成功侧对偶行是 `** BUILD SUCCEEDED **`)。行首锚定 (容忍 GHA 时间戳前缀): CMake try-compile 探针
+# 同样回显 xcodebuild 输出但缩进 8 空格, 且出现在 configure 成功的日志里 — 缩进形态不得命中。
+# context.after 扫入紧随的 `The following build commands failed:` 清单与 `(N failure)` 计数。
+id: xcodebuild-build-failed
+title: 'xcodebuild 构建失败收尾 (** BUILD FAILED ** + 失败命令清单)'
+tool: xcodebuild
+category: build
+intent: failure
+confidence: high
+context: { before: 0, after: 8 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*\*\* BUILD FAILED \*\*$'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
