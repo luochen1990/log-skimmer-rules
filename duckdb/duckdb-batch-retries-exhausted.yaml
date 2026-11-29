@@ -1,0 +1,32 @@
+# samples: github.com/duckdb/duckdb/2026-11-29/46213267978-141191531076-Forcing-async-Sinks-Sources-failure.log.gz
+# 形态: duckdb CI 测试驱动 (scripts/ci/run_tests.py handle_failed_batch) 在批次重试额度耗尽时的判词
+#   `not retrying failed test batch 689 after reaching 4 retries` (target 亦可为其一测试名) — 仅在
+# result["failed"] 分支打印, 紧随 record_failure(max(1, n)) → failed_count ≥ 1 → exit 1 (成功侧不出现)。
+# 随后 print_message 定格式渲染该批次诊断 (render_raw_output_tail): exit code 行 → 空 → stdout 头 → 空
+# → stderr 头 → 首个真因行。扩展链按序消费这 6 行样板 (本样本真因行 `IO Error: Failed to persist test
+# result: Not implemented Error: ...` 恒在 +6, 531/532), 块 = 7 行 → 锚间距 13-23 行减 6 后全部落入
+# repeat-collapse 的 max_gap=20 → 单因级联 ×532 折叠为 1-2 个锚块。(改用 context 时 context 不参与
+# 折叠邻接判定, 62 run × 9 行曾触发 lint 压缩率双测退化 >2% 判红 — 迭代 1 红因。)
+# 链在首个不匹配行闭合 (透传: 样板变体如 stdout 非空头 `--- raw unittest stdout ---` 落入末位 `\S.*`
+# 即止), 不设 loop — 无结构约束的 loop 会过贪。同因重试行 `retrying failed test ... (attempt i/n,
+# retry j/m)` 刻意不锚 (过程非终态); 亦不锚 stderr 真因行本身 — 恢复批次 (recovered) 同样渲染其失败
+# 尝试的 raw 输出, 锚真因行会在 success 日志 FP。
+id: duckdb-batch-retries-exhausted
+title: 'duckdb 测试批次重试耗尽 (not retrying failed test batch N after reaching M retries)'
+tool: duckdb
+category: test
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?not retrying failed test .+ after reaching [0-9]+ retries$'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?run_tests process exited with return code [0-9]+$'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?$'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?--- raw unittest stdout: empty ---$'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?$'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?--- raw unittest stderr ---$'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\S.*$'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
