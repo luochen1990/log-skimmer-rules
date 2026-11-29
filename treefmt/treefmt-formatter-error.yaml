@@ -1,0 +1,19 @@
+# samples: github.com/nix-community/home-manager/2026-11-29/46247386796-141297523164-tests-(ubuntu-latest)-failure.log.gz
+# 锚: treefmt formatter 应用失败日志行 (logrus `ERRO formatter | <formatter>: ...`, 携带 formatter 名与
+# 命令行选项); 其后的 formatter 诊断 (nixf-diagnose 的 ╭─[file:line:col] 框等) 用 context.after 机械
+# 扫入 (非缩进行与空行夹杂, 不适合状态机扩展)。与 treefmt-fail-on-change (--fail-on-change 门禁)
+# 互补: 此为 formatter 自身报错形态, 两者可同现于一次运行。
+id: treefmt-formatter-error
+title: 'treefmt formatter 应用失败 (ERRO formatter | ... + 诊断回看)'
+tool: treefmt
+category: fmt
+intent: failure
+confidence: high
+context: { before: 0, after: 8 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*ERRO formatter \| '
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
