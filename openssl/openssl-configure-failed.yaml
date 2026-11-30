@@ -1,0 +1,22 @@
+# samples: github.com/openssl/openssl/2026-11-30/46346705635-141610554411-windows-failure.log.gz
+# 锚: OpenSSL Configure (Perl 构建系统配置脚本) 未能产出构建文件的终态判词 `Failure!  build file
+# wasn't produced.` — 任何从源码构建 OpenSSL 的 CI 均可出现 (非 openssl 仓特有守卫文案); 成功侧
+# 只打印 `Configuring OpenSSL version ... for target ...` 后继续, 无此行。真因行 (本样本
+# `NASM not found - make sure it's installed and available on %PATH%`) 因 stdout/stderr 缓冲交错
+# 落在锚后 +4 行, 非稳定结构 → context.after 5 带出; context.before 3 回看 `Configuring OpenSSL
+# version <ver> for target <target>` (被配置的目标)。上游 chocolatey feed 504 链不作锚 — 成功侧同构
+# (symfony 2026-11-30 success 样本含同链, 包预装故未致命)。
+id: openssl-configure-failed
+title: 'OpenSSL Configure 失败 (Failure!  build file wasn''t produced.)'
+tool: openssl
+category: build
+intent: failure
+confidence: high
+context: { before: 3, after: 5 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*Failure!  build file wasn''t produced\.'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
