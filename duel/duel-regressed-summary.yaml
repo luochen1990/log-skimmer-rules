@@ -1,0 +1,18 @@
+# samples: github.com/puma/puma/2026-11-30/46364444895-141666761922-duel---Duel-failure.log.gz, github.com/puma/puma/2026-11-30/46364466242-141666826272-duel---Duel-failure.log.gz
+# 锚: duel 基准对比的收尾汇总行 `<N> benchmarks in <S>s: <R> regressed, <E> errors, <U> with a timing
+# too close to the limit to settle` (源 runner.rb#report 末行), 要求 R ≥ 1 或 E ≥ 1 — 两者皆 0 为
+# 成功形态 (Result#passed? = regressed.empty? && !error)。与 duel-regression 邻接 (A5 合并);
+# 单独存在时覆盖「仅 ERROR 无 REGRESSION」形态 (基准进程自身出错)。
+id: duel-regressed-summary
+title: 'duel 基准汇总 (N benchmarks in Ss: R regressed, E errors, ...)'
+tool: duel
+category: test
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?[0-9]+ benchmarks? in [0-9]+s: (?:[1-9][0-9]* regressed, [0-9]+ errors?|[0-9]+ regressed, [1-9][0-9]* errors?), [0-9]+ with a timing too close to the limit to settle$'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0

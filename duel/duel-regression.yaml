@@ -1,0 +1,26 @@
+# samples: github.com/puma/puma/2026-11-30/46364444895-141666761922-duel---Duel-failure.log.gz, github.com/puma/puma/2026-11-30/46364466242-141666826272-duel---Duel-failure.log.gz
+# 锚: sferik/duel-ruby 基准对比工具 (可复用 workflow duel-ruby/.github/workflows/duel.yml) 的回归
+# 判词行 `REGRESSION <benchmark>: worse <metric> in every measurement` (源 runner.rb#report, 四种
+# 词形: 单基准 worse|slower ... in every measurement / across the board: <metric> slower in both
+# measurements|slower, not measured again ...) — 仅 regressed.size ≥ 1 时打印 → exit 1; 成功侧为
+# `0 regressed` 或 `nothing to compare`, 无此行。扩展 loop 消费紧随的两空格缩进解释行
+# (`cpu: 4.24µs → 4.53µs an iteration (1.05x)` / `where the extra CPU went ...` / 帧份额 `+8.5% ...`),
+# 首个非缩进行 (汇总行, 由 duel-regressed-summary 另锚 → A5 邻接合并为一块) 闭块。
+# context.before 1 回看 `across the board: <metric> ... (limit ..., N benchmarks)` 总体判定。
+# `ERROR <name>: <msg>` 行刻意不锚 — 词法面过宽 (任何 `ERROR x: y` 行), 无成功侧免疫证据。
+id: duel-regression
+title: 'duel 基准回归判词 (REGRESSION <benchmark>: worse|slower ... in every measurement)'
+tool: duel
+category: test
+intent: failure
+confidence: high
+context: { before: 1, after: 0 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?REGRESSION (?:across the board: )?.+: (?:worse|slower) \S'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\s+\S.*'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
