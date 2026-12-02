@@ -1,0 +1,22 @@
+# samples: github.com/grafana/loki/2026-12-01/46612976859-142522652273-govulncheck-failure.log.gz
+# 锚: govulncheck 包加载失败包装行 `govulncheck: loading packages: err: ` — x/vuln 在 `go list`
+# 失败时把子进程 stderr 内联到此行 (典型 `exit status 1: stderr: go: inconsistent vendoring in ...`),
+# 后随制表符缩进的 go 诊断明细 (`To ignore the vendor directory ...` / `go mod vendor` 提示)。
+# 任何项目在 vendor 漂移 / go.mod 失配下运行 govulncheck 同构出现, 恒致命 (govulncheck 随即退出);
+# 既有 go-inconsistent-vendoring 刻意不锚包装形态 (BuildKit 内非致命), 故独立为 govulncheck 工具族。
+# 扩展贪心吞缩进/空行, 止于 `##[error]` 收尾; 全语料 FP 扫描: 仅本 failure 样本 1 处。
+id: govulncheck-loading-packages-err
+title: "govulncheck 包加载失败 (govulncheck: loading packages: err: ...)"
+tool: govulncheck
+category: deps
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?govulncheck: loading packages: err: '
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(\s\S.*)?$'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
