@@ -1,0 +1,24 @@
+# samples: github.com/Homebrew/brew/2026-12-04/47295008315-144912294193-syntax-failure.log.gz,
+#          github.com/Homebrew/brew/2026-12-04/47295008365-144912292793-docs-failure.log.gz
+# 形态: Ruby 未捕获异常回溯头 `<file>.rb:<N>:in '<method>': <message> (<ExcClass>)` (解释器对
+# 未捕获异常的标准报错首行, 类名括注收尾) + `\tfrom <file>:<N>:in '<method>'` 回溯帧。Homebrew
+# portable-ruby 经 bootsnap `Kernel#require` 抛 LoadError (`cannot load such file -- sorbet-runtime`)
+# 即此形态; 任何 Ruby 项目 (bundle exec / rails / rake) 的运行时崩溃同形。
+# 锚选择: 与 ruby-name-error (undefined method 专用) / ruby-errno-exception (Errno:: 族) 同形,
+# 但按类名括注泛化 (XxxError|XxxException|Errno::EXXX); 全语料 FP 扫描 3 失败样本命中 / 0 成功样本。
+# ext loop 贪婪回溯帧: `from ` 前缀 + `<file>:<N>:in ` 结构约束防过度贪心。
+id: ruby-uncaught-exception
+title: 'Ruby 未捕获异常 (file.rb:N:in ...: msg (ExcClass) + from 回溯帧)'
+tool: ruby
+category: unknown
+intent: failure
+confidence: high
+patterns:
+  - regex: '\.rb:[0-9]+:in .{1,60}: .+ \((?:[A-Z][A-Za-z0-9_:]*(?:Error|Exception)|Errno::[A-Z_]+)\)\s*$'
+  - regex: '(?:^|\s)from \S+:[0-9]+:in '
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
