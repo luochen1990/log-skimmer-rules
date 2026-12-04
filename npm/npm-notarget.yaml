@@ -1,0 +1,19 @@
+# samples: github.com/eslint/eslint/2026-12-02/46931192056-143639938460-Test-(ubuntu-latest,-24.x,---e-failure.log.gz
+# 锚: npm 版本解析失败码 `npm error code ETARGET` — 紧随 `npm error notarget No matching version found for <pkg>@<range>`
+# 两行说明 + complete-log 路径行 (context.after=3 带出); npm 「npm error」/「npm ERR!」前缀族的新错误码族 (网络族归
+# npm-network-error, 签名族归 npm-tlog-entry-error, ETARGET 无既有规则)。任何 npm install/ci 仓在依赖版本不存在或
+# registry 同步滞后时同形。全语料 FP 扫描: 1 失败样本命中, 456 成功样本 0 命中。
+id: npm-notarget
+title: 'npm 版本解析失败 (npm error code ETARGET / notarget No matching version found)'
+tool: npm
+category: deps
+intent: failure
+confidence: high
+context: { before: 0, after: 3 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?npm (?:error|ERR!) code ETARGET'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
