@@ -1,0 +1,19 @@
+# samples: github.com/starship/starship/2026-12-03/47126624848-144324689740-security_audit-(advisories)-failure.log.gz
+# 形态: cargo 依赖源装载失败树 — 锚 `error: failed to get `<dep>` as a dependency of package`, 后续
+# `Caused by:` 链 + 2 空格缩进因行 (failed to load source for dependency / Unable to update /
+# failed to read ... / os error), 空行分段; 任何需要解析依赖的 cargo 子命令 (build/test/metadata/
+# fetch...) 在 path/git/registry 依赖源不可达时打印 (跨仓签名, 与子命令无关; 样本为 cargo-deny
+# 容器内 `cargo metadata` 解析到维护者本机 path 依赖)。容忍时间戳前缀与 error 行内嵌 ANSI 色码。
+id: cargo-dep-source-load-failed
+title: cargo 依赖源装载失败树 (failed to get `<dep>` as a dependency of package)
+tool: cargo
+category: deps
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*error(?:\x1b\[[0-9;]*m)*:(?:\x1b\[[0-9;]*m)* failed to get `[^`]+` as a dependency of package '
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(\s{2,}\S.*|Caused by:|(?:\x1b\[[0-9;]*m)*)$'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, fn-responder/glm-5.4)'
