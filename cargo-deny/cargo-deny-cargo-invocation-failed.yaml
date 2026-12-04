@@ -1,0 +1,18 @@
+# samples: github.com/starship/starship/2026-12-03/47126624848-144324689740-security_audit-(advisories)-failure.log.gz
+# 形态: cargo-deny 调用 cargo 子进程失败的总括行 — 锚 `ERROR `cargo metadata` exited with an error`
+# 或 `ERROR failed to fetch crates` (cargo-deny 自身日志器打的前置失败, 内联 cargo stderr 首行),
+# 任何项目在依赖图不可解析时出现 (跨仓签名); 成功 job 的 check 只有 INFO/汇总行, 无 FP 面。
+# 紧随其后的 cargo stderr 明细由 cargo-dep-source-load-failed 等 cargo 规则捕获, 相邻块 A5 合并;
+# 底层因多类 (deps/config 均可), category 打 unknown。容忍 GHA 时间戳 + cargo-deny 内层时间戳
+# (`YYYY-MM-DD HH:MM:SS `) 与 ERROR 行内嵌 ANSI 色码。
+id: cargo-deny-cargo-invocation-failed
+title: cargo-deny 调用 cargo 失败 (`cargo metadata` exited with an error / failed to fetch crates)
+tool: cargo-deny
+category: unknown
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9:]{8} )?\[?(?:\x1b\[[0-9;]*m)*ERROR(?:\x1b\[[0-9;]*m)*\]? (?:`cargo metadata` exited with an error|failed to fetch crates)'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, fn-responder/glm-5.4)'
