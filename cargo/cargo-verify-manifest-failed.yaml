@@ -1,0 +1,19 @@
+# samples: github.com/astral-sh/ruff/2026-12-03/47133331705-144349057964-cargo-publish-dry-run-failure.log.gz
+# 锚: cargo package/publish 清单校验失败 `error: failed to verify manifest at <path>` — 跨子命令/跨仓的 cargo 签名
+# (依赖缺版本要求 / 清单字段非法等均以此收尾); 其后空行分隔的 `Caused by:` 链与 2 空格缩进因行走状态机扩展
+# (cargo-manifest-load-failed 同款)。全语料 FP 扫描: 1 失败样本命中, 456 成功样本 0 命中。
+id: cargo-verify-manifest-failed
+title: 'cargo 清单校验失败树 (failed to verify manifest at + Caused by 链)'
+tool: cargo
+category: config
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*error(?:\x1b\[[0-9;]*m)*:(?:\x1b\[[0-9;]*m)* failed to verify manifest at '
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(\s{2,}\S.*|Caused by:)?$'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0

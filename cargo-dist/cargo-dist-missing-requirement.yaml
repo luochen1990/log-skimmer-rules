@@ -1,0 +1,18 @@
+# samples: github.com/astral-sh/ruff/2026-12-03/47193454031-144564956649-plan-failure.log.gz
+# 锚: cargo-dist (`dist plan` / `dist build`) 的任务前置依赖缺失报错 `× <tool>, required to run this task, is missing`
+# — 任何使用 cargo-dist 的 Rust 仓在 runner 缺工具时同形 (本样本: PATH 无 cargo); 其后 `help: Ensure <tool> is
+# installed` 建议行走状态机扩展。全语料 FP 扫描: 1 失败样本命中, 456 成功样本 0 命中。
+id: cargo-dist-missing-requirement
+title: 'cargo-dist 任务前置工具缺失 (× <tool>, required to run this task, is missing)'
+tool: cargo-dist
+category: infra
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m|\s)*×(?:\x1b\[[0-9;]*m)* \S+, required to run this task, is missing$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\s*help: \S.*$'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
