@@ -1,0 +1,24 @@
+# samples: github.com/prettier/prettier/2026-12-03/47091758927-144202698815-[Full-Test]--Node.js-26-on-Lin-failure.log.gz
+# 形态: Yarn Berry (yarn 2+) 报告器的错误级消息行 `➤ YN0001: │ Error: <msg>` (步骤组内, 带 │ 竖线) 与
+# 组外汇总重复 `➤ YN0001: Error: <msg>` + `    at ` 栈帧, 收尾判词 `➤ YN0000: · Failed with errors in
+# <dur>` (YN0000 但红色)。YN0001 = MessageName.EXCEPTION (错误级); `Failed with errors` 是错误级退出的
+# 汇总判词, 作锚的第二交替项 (兜无 YN0001 行的失败); `➤`/代码段带 ANSI 色码 (红 \x1b[91m, 终止 \x1b[39m), 锚按色码可选容忍。
+# prettier [Full Test] 的 `Error: write ECANCELED Canceled because of SSL destruction` 即此形态;
+# 任何 Yarn Berry 仓 (yarn install / run) 同形。全语料 FP 扫描: YN0001 3 失败样本 / 0 成功样本,
+# `Failed with errors` 3 失败样本 / 0 成功样本 (其余 YN 码在成功样本 9 个有命中, 不作锚)。
+# ext loop 吞栈帧 (`    at ` 前缀结构约束)。
+id: yarn-berry-error
+title: 'Yarn Berry 错误级消息 (➤ YN0001: Error: ... / · Failed with errors)'
+tool: yarn
+category: unknown
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*➤(?:\x1b\[[0-9;]*m)* YN(?:0001: |0000: · Failed with errors)'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?    at \S'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
