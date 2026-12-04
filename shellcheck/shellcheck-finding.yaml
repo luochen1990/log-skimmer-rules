@@ -1,0 +1,17 @@
+# samples: github.com/curl/curl/2026-12-03/47181412735-144521404113-misc-checks-failure.log.gz, github.com/curl/curl/2026-12-03/47181454645-144521554884-misc-checks-failure.log.gz, github.com/curl/curl/2026-12-03/47183901029-144530395261-misc-checks-failure.log.gz, github.com/Homebrew/brew/2026-12-03/47063394799-144104192897-syntax-failure.log.gz
+# 锚: shellcheck tty 诊断行 — 脱字符指针 `^---^` + `SCnnnn (level): message` (curl pre-commit / Homebrew brew style /
+# uutils ShellScript-Check 同形, 仅着色与时间戳前缀异); `In <file> line N:` 头与源码行由 context.before=2 回带。
+# 任何级别的发现都使 shellcheck exit 1 (默认阈值 style); 全语料 FP 扫描: 6 失败样本命中, 456 成功样本 0 命中。
+id: shellcheck-finding
+title: 'shellcheck 诊断行 (脱字符指针 + SCnnnn (level): message)'
+tool: shellcheck
+category: lint
+intent: failure
+context: { before: 2, after: 0 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m|\s)*\^[-^]* ?SC[0-9]{4} \((?:error|warning|style|info)\): '
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
