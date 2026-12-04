@@ -1,0 +1,18 @@
+# samples: github.com/aquasecurity/trivy/2026-12-02/46937677729-143663447370-VM-Integration-Test-failure.log.gz
+# 锚: logrus TextFormatter 的 FATAL 级日志行 `time="RFC3339" level=fatal msg="..."` — 本样本由 skopeo
+# (containers/image 栈, `skopeo list-tags` 取 ghcr.io token EOF) 打印; logrus Fatal 打印后即 os.Exit(1), 该行恒为
+# 进程失败证据, 对 skopeo/podman/buildah 等 logrus 文本格式工具跨仓同构。level=error 不锚 (测试日志大量预期
+# error 行, 与成败不共变)。全语料 FP 扫描: 1 失败样本命中, 456 成功样本 0 命中。
+id: logrus-fatal
+title: 'logrus FATAL 日志行 (time="..." level=fatal msg="...")'
+tool: logrus
+category: unknown
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?time="[^"]+" level=fatal msg="'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0

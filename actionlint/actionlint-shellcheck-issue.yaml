@@ -1,0 +1,18 @@
+# samples: github.com/Homebrew/brew/2026-12-03/47063394799-144104192897-syntax-failure.log.gz
+# 锚: actionlint (shellcheck 集成) 对 workflow `run:` 脚本的转述诊断 `<file>.yml:L:C: shellcheck reported issue in this
+# script: SCnnnn:level:line:col: msg` — 固定转述文案是 actionlint 跨仓签名 (容忍着色 ANSI); 其后 `|`/`N |`/`^~~~`
+# 源码框由 context.after=3 回带; actionlint 有发现即 exit 1。全语料 FP 扫描: 2 失败样本命中, 456 成功样本 0 命中。
+id: actionlint-shellcheck-issue
+title: 'actionlint 转述 shellcheck 发现 (shellcheck reported issue in this script: SCnnnn:level:L:C)'
+tool: actionlint
+category: lint
+intent: failure
+confidence: high
+context: { before: 0, after: 3 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*\S+\.ya?ml(?:\x1b\[[0-9;]*m)*:(?:\x1b\[[0-9;]*m)*[0-9]+(?:\x1b\[[0-9;]*m)*:(?:\x1b\[[0-9;]*m)*[0-9]+(?:\x1b\[[0-9;]*m)*:(?:\x1b\[[0-9;]*m)* (?:\x1b\[[0-9;]*m)*shellcheck reported issue in this script: SC[0-9]{4}:[a-z]+:[0-9]+:[0-9]+: '
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
