@@ -1,0 +1,22 @@
+# samples: github.com/microsoft/playwright/2026-12-04/47272651956-144839343101-move-the-npm-dist-tag-failure.log.gz
+# 锚: npm registry 资源不存在码 `npm error code E404` — 紧随 `npm error 404 Not Found - GET <url>` 与
+# `npm error 404  The requested resource '<pkg>@<url>' could not be found` 说明行 (ext loop 吞 404 前缀
+# 行族, context.after=1 带出 complete-log 路径行)。npm 「npm error」/「npm ERR!」前缀族的新错误码族
+# (网络族归 npm-network-error, ETARGET 归 npm-notarget, E404 无既有规则)。任何 npm install 仓在
+# tarball 被撤回或 registry 未同步时同形。全语料 FP 扫描: 1 失败样本命中, 0 成功样本命中。
+id: npm-not-found
+title: 'npm 资源不存在 (npm error code E404 / 404 Not Found)'
+tool: npm
+category: deps
+intent: failure
+confidence: high
+context: { before: 0, after: 1 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?npm (?:error|ERR!) code E404'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?npm (?:error|ERR!) 404'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
