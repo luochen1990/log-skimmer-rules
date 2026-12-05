@@ -1,0 +1,25 @@
+# samples: github.com/grpc/grpc-go/2026-12-05/47468888304-145512372016-static-checks-(latest-1)-failure.log.gz
+# gofmt -d 漂移输出: 锚 `diff <file>.go.orig <file>.go` 头 (gofmt 对比原文件的统一 diff 头,
+# 仅有格式差异时打印; -l 的文件清单行由 context.before 带出), 扩展顺序消费 `--- x.go.orig` /
+# `+++ x.go` / `@@` hunk 头, 再 loop 吞 diff 体 (`-` / `+` / `\` 行与空格上下文行)。`- ` / `+ `
+# 后随空格的形态即 bash xtrace `+ cmd` 回显 — 刻意不吞, 防块尾吞入脚本回显。
+# 全语料扫描: 头形态仅本样本 1 处, success 侧 0。
+id: gofmt-diff
+title: 'gofmt 格式漂移 diff (diff x.go.orig x.go + unified diff 体)'
+tool: gofmt
+category: fmt
+intent: failure
+confidence: high
+context: { before: 1, after: 0 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?diff \S+\.go\.orig \S+\.go$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?--- \S+\.go\.orig$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\+\+\+ \S+\.go$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?@@ -[0-9]+(?:,[0-9]+)? \+[0-9]+(?:,[0-9]+)? @@'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:[-+\\][^ ]| [^ ])|^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z  $'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
