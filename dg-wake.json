@@ -1,0 +1,357 @@
+{
+  "run_id": 47519360859,
+  "samples": [
+    {
+      "candidates": [
+        {
+          "line_no": 206,
+          "text": "2026-12-04T15:19:22.0680350Z ##[warning]PR #22396 has 1 failure(s) and 0 warning(s), adding comment with details."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/django/django",
+      "sample": "github.com/django/django/2026-12-04/47363494081-145146988371-Run-Quality-Checks-on-a-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 214,
+          "text": "2026-12-04T15:21:13.2093853Z ##[warning]PR #22396 has 1 failure(s) and 0 warning(s), adding comment with details."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/django/django",
+      "sample": "github.com/django/django/2026-12-04/47363814399-145148095008-Run-Quality-Checks-on-a-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 203,
+          "text": "2026-12-04T16:12:08.9608259Z   PR_TITLE: Fixed #29186 -- Prevented pickling errors when logging requests with …"
+        },
+        {
+          "line_no": 212,
+          "text": "2026-12-04T16:12:12.4645498Z ##[warning]PR #22397 has 4 failure(s) and 0 warning(s), adding comment with details."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/django/django",
+      "sample": "github.com/django/django/2026-12-04/47373238319-145181438951-Run-Quality-Checks-on-a-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 181,
+          "text": "2026-12-04T16:14:20.5592744Z   PR_TITLE: Fixed #29186 -- Prevented pickling errors when logging requests with …"
+        },
+        {
+          "line_no": 190,
+          "text": "2026-12-04T16:14:25.7056385Z ##[warning]PR #22397 has 4 failure(s) and 0 warning(s), adding comment with details."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/django/django",
+      "sample": "github.com/django/django/2026-12-04/47373629269-145182837734-Run-Quality-Checks-on-a-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 188,
+          "text": "The migration, schema, and composite-primary-key suites ran 1,273 tests with no unexpected failures. The full SQLite suite reported the same 29 failures and 398 errors on the base and patched revision…"
+        },
+        {
+          "line_no": 194,
+          "text": "OpenAI Codex helped reproduce the failure, draft the patch and regression test, run the SQLite checks, and prepare this description."
+        },
+        {
+          "line_no": 218,
+          "text": "2026-12-04T17:24:55.2225766Z ##[warning]PR #22398 has 3 failure(s) and 0 warning(s), adding comment with details."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/django/django",
+      "sample": "github.com/django/django/2026-12-04/47386717024-145228874838-Run-Quality-Checks-on-a-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 188,
+          "text": "The migration, schema, and composite-primary-key suites ran 1,273 tests with no unexpected failures. The full SQLite suite reported the same 29 failures and 398 errors on the base and patched revision…"
+        },
+        {
+          "line_no": 194,
+          "text": "OpenAI Codex helped reproduce the failure, draft the patch and regression test, run the SQLite checks, and prepare this description."
+        },
+        {
+          "line_no": 219,
+          "text": "2026-12-04T17:29:47.3156420Z ##[warning]PR #22398 has 3 failure(s) and 0 warning(s), adding comment with details."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/django/django",
+      "sample": "github.com/django/django/2026-12-04/47387550635-145231864122-Run-Quality-Checks-on-a-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 186,
+          "text": "The migration, schema, and composite-primary-key suites ran 1,273 tests with no unexpected failures. The full SQLite suite reported the same 29 failures and 398 errors on the base and patched revision…"
+        },
+        {
+          "line_no": 192,
+          "text": "OpenAI Codex helped reproduce the failure, draft the patch and regression test, run the SQLite checks, and prepare this description."
+        },
+        {
+          "line_no": 216,
+          "text": "2026-12-04T17:31:40.7434128Z ##[warning]PR #22398 has 1 failure(s) and 0 warning(s), adding comment with details."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/django/django",
+      "sample": "github.com/django/django/2026-12-04/47387912492-145233113566-Run-Quality-Checks-on-a-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 260,
+          "text": "2026-12-05T01:03:25.3416794Z \u001b[36;1m     --fail_if_cve true\u001b[0m"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/erlang/otp",
+      "sample": "github.com/erlang/otp/2026-12-05/47458737913-145478693480-Vulnerability-Scanning-of-Vend-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 92,
+          "text": "2026-12-04T20:42:41.1606562Z   if-no-files-found: error"
+        },
+        {
+          "line_no": 110,
+          "text": "2026-12-04T20:42:42.6836656Z ##[group]Run echo \"Error: Code changes detected during the current code freeze.\""
+        },
+        {
+          "line_no": 111,
+          "text": "2026-12-04T20:42:42.6837390Z \u001b[36;1mecho \"Error: Code changes detected during the current code freeze.\"\u001b[0m"
+        },
+        {
+          "line_no": 117,
+          "text": "2026-12-04T20:42:42.6936428Z Error: Code changes detected during the current code freeze."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/flutter/flutter",
+      "sample": "github.com/flutter/flutter/2026-12-04/47419357699-145343490563-Check-Code-Freeze-failure.log.gz"
+    },
+    {
+      "candidates": [],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/openssl/openssl",
+      "sample": "github.com/openssl/openssl/2026-12-04/47421964934-145352526208-scan_for_news_changes-failure.log.gz"
+    },
+    {
+      "candidates": [],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/openssl/openssl",
+      "sample": "github.com/openssl/openssl/2026-12-04/47423879380-145359209391-scan_for_news_changes-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 20,
+          "text": "2026-12-05T00:03:41.0735839Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 264,
+          "text": "2026-12-05T00:03:47.9402831Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/pnpm/pnpm",
+      "sample": "github.com/pnpm/pnpm/2026-12-05/47451547275-145454310888-Audit-dependencies-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 20,
+          "text": "2026-12-05T00:03:44.5457884Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 276,
+          "text": "2026-12-05T00:03:51.1039835Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/pnpm/pnpm",
+      "sample": "github.com/pnpm/pnpm/2026-12-05/47451553993-145454336340-Audit-dependencies-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 20,
+          "text": "2026-12-05T00:13:20.0752799Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 264,
+          "text": "2026-12-05T00:13:27.0568507Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/pnpm/pnpm",
+      "sample": "github.com/pnpm/pnpm/2026-12-05/47452756579-145458464361-Audit-dependencies-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 20,
+          "text": "2026-12-05T00:13:23.7914653Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 276,
+          "text": "2026-12-05T00:13:30.7387610Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/pnpm/pnpm",
+      "sample": "github.com/pnpm/pnpm/2026-12-05/47452763296-145458488569-Audit-dependencies-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 20,
+          "text": "2026-12-05T00:15:49.8708725Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 276,
+          "text": "2026-12-05T00:15:56.3689052Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/pnpm/pnpm",
+      "sample": "github.com/pnpm/pnpm/2026-12-05/47453066000-145459514825-Audit-dependencies-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 20,
+          "text": "2026-12-05T00:27:14.7552159Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 264,
+          "text": "2026-12-05T00:27:36.1700276Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/pnpm/pnpm",
+      "sample": "github.com/pnpm/pnpm/2026-12-05/47454459228-145464267167-Audit-dependencies-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 20,
+          "text": "2026-12-05T00:27:19.2357943Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 276,
+          "text": "2026-12-05T00:27:26.1043241Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/pnpm/pnpm",
+      "sample": "github.com/pnpm/pnpm/2026-12-05/47454467395-145464294069-Audit-dependencies-failure.log.gz"
+    },
+    {
+      "candidates": [],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/psf/black",
+      "sample": "github.com/psf/black/2026-12-04/47396589196-145263637273-create-failure.log.gz"
+    },
+    {
+      "candidates": [],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/sharkdp/bat",
+      "sample": "github.com/sharkdp/bat/2026-12-04/47358641241-145129845749-Check-for-changelog-entry-failure.log.gz"
+    }
+  ]
+}
