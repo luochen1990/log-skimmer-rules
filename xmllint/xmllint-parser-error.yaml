@@ -1,0 +1,19 @@
+# samples: curl/curl/47374173197-145184740312
+# 锚: xmllint (libxml2) 文件级诊断行 `<file>:<line>: <domain> error : <msg>` (domain = parser / validity / Schemas
+# validity / Relax-NG validity 等) — 词法面 `error : ` (error 后空格再冒号) 为 libxml2 独有。warning 级刻意不锚
+# (--noout 校验带 warning 仍 exit 0, 属成功侧同构行)。context.after 2 带出 libxml2 打印的源行与 `^` 定位行。
+# 全语料 1 failure / 0 success。--noout 语法/模式校验 = 质量门 → category lint。
+id: xmllint-parser-error
+title: 'xmllint XML 诊断 (file:line: <domain> error : ...)'
+tool: xmllint
+category: lint
+intent: failure
+confidence: high
+context: {before: 0, after: 2}
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?[^:\s]+:[0-9]+: [^:]+ error : '
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0

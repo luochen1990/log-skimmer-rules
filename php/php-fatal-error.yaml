@@ -1,0 +1,21 @@
+# samples: composer/composer/47384738328-145221967834, composer/composer/47384738329-145221967810, composer/composer/47384738407-145221968996, composer/composer/47384738463-145221967781, composer/composer/47429299488-145378054907, composer/composer/47429299519-145378053395, composer/composer/47429299520-145378054031
+# 锚: PHP 解释器进程级致命错误 `(PHP )?Fatal error: <msg>` — 编译期 E_COMPILE_ERROR (本簇: `Cannot use A as B because
+# the name is already in use`) 与未捕获异常 (`Uncaught TypeError: ...`) 的统一形态, 进程随即 exit 255; CLI 双通道
+# (log_errors + display_errors) 重复报告为相邻两行, 各自成锚后 A5 合并。扩展透传紧随其后的 `php -l` 收尾行
+# `Errors parsing <file>`。全语料 7 failure / 0 success。与 php-fatal-out-of-memory 是通用网/特化关系 (OOM 行同时
+# 命中两者, 同块合并, 特化规则供 infra 归类); phpunit-fatal-error-during-test (`... when running ` 判词) 同理共存。
+id: php-fatal-error
+title: 'PHP 进程级致命错误 ((PHP )?Fatal error: ...)'
+tool: php
+category: unknown
+intent: failure
+confidence: high
+context: {before: 0, after: 0}
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(PHP )?Fatal error:\s+'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Errors parsing \S+'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
