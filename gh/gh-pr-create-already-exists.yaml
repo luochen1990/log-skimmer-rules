@@ -1,0 +1,20 @@
+# samples: github.com/psf/black/2026-12-04/47396589196-145263637273-create-failure.log.gz (L331)
+# 形态: gh CLI `gh pr create` 撞「目标分支对已有 PR」的中止判词 (裸行, 实测无 `gh: ` 前缀)
+#   `a pull request for branch "<head>" into branch "<base>" already exists:` + 次行既有 PR URL
+# — 发版/自动开 PR 编排重复触发即命中, 跨仓工具签名 (语料 1 文件 failure / 0 success)。
+# 兄弟规则 gh-cli-error 只锚 `gh: ` 前缀形, 不覆盖此裸判词 (regex 容忍可选前缀, 重叠时 A5
+# 合并)。锚定完整判词句 (引号包住的 head/base + already exists); 扩展收次行 URL。
+id: gh-pr-create-already-exists
+title: 'gh pr create 重复开 PR 判词 (a pull request for branch "..." already exists)'
+tool: gh
+category: unknown
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(gh: )?a pull request for branch "[^"]+" into branch "[^"]+" already exists:$'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?https://\S+'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
