@@ -1,0 +1,472 @@
+{
+  "run_id": 47648630431,
+  "samples": [
+    {
+      "candidates": [
+        {
+          "line_no": 163,
+          "text": "2026-12-06T02:55:50.5235920Z # Beep on error"
+        },
+        {
+          "line_no": 253,
+          "text": "2026-12-06T02:55:50.6430430Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 567,
+          "text": "2026-12-06T02:56:14.1732890Z # Beep on error"
+        },
+        {
+          "line_no": 729,
+          "text": "2026-12-06T02:56:25.1257900Z # Beep on error"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/LnL7/nix-darwin",
+      "sample": "github.com/LnL7/nix-darwin/2026-12-06/47600671993-145927907171-install-against-stable-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 1135,
+          "text": "2026-12-06T04:40:39.8841105Z (node:2276) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. C…"
+        },
+        {
+          "line_no": 1170,
+          "text": "2026-12-06T04:40:43.4035132Z   description: ❌ Pull Request is approved, but no 'Reviewers' found in commit body"
+        },
+        {
+          "line_no": 1172,
+          "text": "2026-12-06T04:40:43.4035666Z   state: failure"
+        },
+        {
+          "line_no": 1181,
+          "text": "2026-12-06T04:40:43.4134698Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 1186,
+          "text": "2026-12-06T04:40:43.4138085Z   STATE: failure"
+        },
+        {
+          "line_no": 1188,
+          "text": "2026-12-06T04:40:43.4138710Z   DESCRIPTION: ❌ Pull Request is approved, but no 'Reviewers' found in commit body"
+        },
+        {
+          "line_no": 1191,
+          "text": "2026-12-06T04:40:44.0068527Z {\"url\":\"https://api.github.com/repos/apache/kafka/statuses/2f8bf2e889844fabd33ce821fa03dfb122549b41\",\"avatar_url\":\"https://avatars.githubusercontent.com/in/15368?v=4\",\"id\"…"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/apache/kafka",
+      "sample": "github.com/apache/kafka/2026-12-06/47609360765-145955241145-lint-pr-failure.log.gz"
+    },
+    {
+      "candidates": [],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/cli/cli",
+      "sample": "github.com/cli/cli/2026-12-05/47558128220-145792945674-lint-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 7804,
+          "text": "2026-12-05T19:23:36.9168773Z test 0099 [HTTP GET with large-file resume point and failed resume]"
+        },
+        {
+          "line_no": 7832,
+          "text": "2026-12-05T19:23:36.9280894Z test 0114 [FTP download, failed login: PASS not valid]"
+        },
+        {
+          "line_no": 7838,
+          "text": "2026-12-05T19:23:36.9286755Z test 0115 [FTP download, failed PASV]"
+        },
+        {
+          "line_no": 7844,
+          "text": "2026-12-05T19:23:36.9292365Z test 0116 [FTP download, failed PORT]"
+        },
+        {
+          "line_no": 7846,
+          "text": "2026-12-05T19:23:36.9294219Z test 0117 [FTP download, failed TYPE]"
+        },
+        {
+          "line_no": 7848,
+          "text": "2026-12-05T19:23:36.9296090Z test 0119 [FTP download, failed RETR with PORT]"
+        },
+        {
+          "line_no": 7850,
+          "text": "2026-12-05T19:23:36.9298066Z test 0113 [FTP download, failed login: USER not valid]"
+        },
+        {
+          "line_no": 7852,
+          "text": "2026-12-05T19:23:36.9300020Z test 0118 [FTP download, failed RETR]"
+        },
+        {
+          "line_no": 7864,
+          "text": "2026-12-05T19:23:36.9357289Z test 0125 [FTP download, failed CWD]"
+        },
+        {
+          "line_no": 7866,
+          "text": "2026-12-05T19:23:36.9358231Z test 0124 [FTP download, failed PWD]"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/curl/curl",
+      "sample": "github.com/curl/curl/2026-12-05/47559161089-145796187408-mingw,-CM-clang-x86_64-gnutls--failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 38,
+          "text": "2026-12-05T22:00:50.1987456Z   fail-on-cache-miss: false"
+        },
+        {
+          "line_no": 55,
+          "text": "2026-12-05T22:00:50.6941299Z \u001b[36;1mcurl --disable --fail --silent --show-error --connect-timeout 15 --max-time 120 --retry 3 --retry-connrefused \\\u001b[0m"
+        },
+        {
+          "line_no": 59,
+          "text": "2026-12-05T22:00:50.6946485Z \u001b[36;1mcurl --disable --fail --silent --show-error --connect-timeout 15 --max-time 60 --retry 3 --retry-connrefused \\\u001b[0m"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/curl/curl",
+      "sample": "github.com/curl/curl/2026-12-05/47574404410-145844326397-AmigaOS,-AM-gcc-AmiSSL-m68k-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 173,
+          "text": "2026-12-05T17:17:59.8978735Z   PR_BODY: Adds a new `security.W028` system check that warns when `SECURE_CSP` or `SECURE_CSP_REPORT_ONLY` is set to a non-empty dict but `django.middleware.csp.ContentSe…"
+        },
+        {
+          "line_no": 187,
+          "text": "2026-12-05T17:18:02.0221522Z ##[warning]PR #22401 has 4 failure(s) and 0 warning(s), adding comment with details."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/django/django",
+      "sample": "github.com/django/django/2026-12-05/47546999925-145757755720-Run-Quality-Checks-on-a-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 183,
+          "text": "Adds a new `security.W028` system check that warns when `SECURE_CSP` or `SECURE_CSP_REPORT_ONLY` is set to a non-empty dict but `django.middleware.csp.ContentSecurityPolicyMiddleware` is missing from …"
+        },
+        {
+          "line_no": 214,
+          "text": "2026-12-05T17:28:28.6529785Z ##[warning]PR #22401 has 2 failure(s) and 0 warning(s), adding comment with details."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/django/django",
+      "sample": "github.com/django/django/2026-12-05/47548012150-145760975626-Run-Quality-Checks-on-a-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 183,
+          "text": "Adds a new `security.W028` system check that warns when `SECURE_CSP` or `SECURE_CSP_REPORT_ONLY` is set to a non-empty dict but `django.middleware.csp.ContentSecurityPolicyMiddleware` is missing from …"
+        },
+        {
+          "line_no": 214,
+          "text": "2026-12-05T17:33:42.1205925Z ##[warning]PR #22401 has 1 failure(s) and 0 warning(s), adding comment with details."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/django/django",
+      "sample": "github.com/django/django/2026-12-05/47548525240-145762629210-Run-Quality-Checks-on-a-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 32,
+          "text": "2026-12-05T21:00:54.6254722Z ##[group]Run failed=false"
+        },
+        {
+          "line_no": 33,
+          "text": "2026-12-05T21:00:54.6255229Z \u001b[36;1mfailed=false\u001b[0m"
+        },
+        {
+          "line_no": 37,
+          "text": "2026-12-05T21:00:54.6257385Z \u001b[36;1m  if [[ \"$result\" == \"failure\" || \"$result\" == \"cancelled\" ]]; then\u001b[0m"
+        },
+        {
+          "line_no": 38,
+          "text": "2026-12-05T21:00:54.6257960Z \u001b[36;1m    echo \"❌ Job '$name' was: $result\"\u001b[0m"
+        },
+        {
+          "line_no": 39,
+          "text": "2026-12-05T21:00:54.6258422Z \u001b[36;1m    failed=true\u001b[0m"
+        },
+        {
+          "line_no": 44,
+          "text": "2026-12-05T21:00:54.6261033Z \u001b[36;1mif [[ \"$failed\" == \"true\" ]]; then\u001b[0m"
+        },
+        {
+          "line_no": 47,
+          "text": "2026-12-05T21:00:54.6503149Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 113,
+          "text": "    \"result\": \"failure\","
+        },
+        {
+          "line_no": 144,
+          "text": "2026-12-05T21:00:54.7454190Z ❌ Job 'test' was: failure"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/erlang/otp",
+      "sample": "github.com/erlang/otp/2026-12-05/47560396492-145826270114-Ruleset-Checker-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 256,
+          "text": "2026-12-06T01:03:13.2776334Z \u001b[36;1m     --fail_if_cve true\u001b[0m"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/erlang/otp",
+      "sample": "github.com/erlang/otp/2026-12-06/47591015619-145897158358-Vulnerability-Scanning-of-Vend-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 94,
+          "text": "2026-12-06T00:19:36.2817146Z   if-no-files-found: error"
+        },
+        {
+          "line_no": 112,
+          "text": "2026-12-06T00:19:37.3228424Z ##[group]Run echo \"Error: Code changes detected during the current code freeze.\""
+        },
+        {
+          "line_no": 113,
+          "text": "2026-12-06T00:19:37.3228806Z \u001b[36;1mecho \"Error: Code changes detected during the current code freeze.\"\u001b[0m"
+        },
+        {
+          "line_no": 119,
+          "text": "2026-12-06T00:19:37.3299804Z Error: Code changes detected during the current code freeze."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/flutter/flutter",
+      "sample": "github.com/flutter/flutter/2026-12-06/47587136353-145884706936-Check-Code-Freeze-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 94,
+          "text": "2026-12-06T00:54:37.2717600Z   if-no-files-found: error"
+        },
+        {
+          "line_no": 112,
+          "text": "2026-12-06T00:54:38.0236917Z ##[group]Run echo \"Error: Code changes detected during the current code freeze.\""
+        },
+        {
+          "line_no": 113,
+          "text": "2026-12-06T00:54:38.0237395Z \u001b[36;1mecho \"Error: Code changes detected during the current code freeze.\"\u001b[0m"
+        },
+        {
+          "line_no": 119,
+          "text": "2026-12-06T00:54:38.0312144Z Error: Code changes detected during the current code freeze."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/flutter/flutter",
+      "sample": "github.com/flutter/flutter/2026-12-06/47590268537-145894766609-Check-Code-Freeze-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 1611,
+          "text": "2026-12-05T23:44:40.5133290Z shell: /usr/bin/bash -euox pipefail {0}"
+        },
+        {
+          "line_no": 1685,
+          "text": "2026-12-05T23:44:52.2723989Z shell: /usr/bin/bash -euox pipefail {0}"
+        },
+        {
+          "line_no": 1690,
+          "text": "2026-12-05T23:44:52.5798550Z ✨ Pixi task (ci-build-documentation in docs-and-web): python doc/make.py --warnings-are-errors html: (Build the documentation with warnings as errors)"
+        },
+        {
+          "line_no": 1714,
+          "text": "2026-12-05T23:45:13.0842235Z \u001b[91mSphinx parallel build error!\u001b[39;49;00m"
+        },
+        {
+          "line_no": 1765,
+          "text": "2026-12-05T23:45:13.0856632Z Traceback"
+        },
+        {
+          "line_no": 1769,
+          "text": "2026-12-05T23:45:13.0858081Z         raise SphinxParallelError(*result)"
+        },
+        {
+          "line_no": 1770,
+          "text": "2026-12-05T23:45:13.0858816Z     sphinx.errors.SphinxParallelError: sphinx.errors.ExtensionError: Handler <function mangle_docstrings at 0x7f5c24d703b0> for event 'autodoc-process-docstring' threw an …"
+        },
+        {
+          "line_no": 1773,
+          "text": "2026-12-05T23:45:13.0859863Z The full traceback has been saved in:"
+        },
+        {
+          "line_no": 1776,
+          "text": "2026-12-05T23:45:13.0861004Z To report this error to the developers, please open an issue at <https://github.com/sphinx-doc/sphinx/issues/>. Thanks!"
+        },
+        {
+          "line_no": 1777,
+          "text": "2026-12-05T23:45:13.0861832Z Please also report this if it was a user error, so that a better error message can be provided next time."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/pandas-dev/pandas",
+      "sample": "github.com/pandas-dev/pandas/2026-12-05/47583706448-145873760017-Doc-Build-and-Upload-(ubuntu-2-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 1610,
+          "text": "2026-12-06T01:32:50.2256532Z shell: /usr/bin/bash -euox pipefail {0}"
+        },
+        {
+          "line_no": 1684,
+          "text": "2026-12-06T01:33:02.0984435Z shell: /usr/bin/bash -euox pipefail {0}"
+        },
+        {
+          "line_no": 1689,
+          "text": "2026-12-06T01:33:02.3982107Z ✨ Pixi task (ci-build-documentation in docs-and-web): python doc/make.py --warnings-are-errors html: (Build the documentation with warnings as errors)"
+        },
+        {
+          "line_no": 1713,
+          "text": "2026-12-06T01:33:21.5306012Z \u001b[91mSphinx parallel build error!\u001b[39;49;00m"
+        },
+        {
+          "line_no": 1764,
+          "text": "2026-12-06T01:33:21.5317415Z Traceback"
+        },
+        {
+          "line_no": 1768,
+          "text": "2026-12-06T01:33:21.5318689Z         raise SphinxParallelError(*result)"
+        },
+        {
+          "line_no": 1769,
+          "text": "2026-12-06T01:33:21.5319642Z     sphinx.errors.SphinxParallelError: sphinx.errors.ExtensionError: Handler <function mangle_docstrings at 0x7f965b860670> for event 'autodoc-process-docstring' threw an …"
+        },
+        {
+          "line_no": 1772,
+          "text": "2026-12-06T01:33:21.5320667Z The full traceback has been saved in:"
+        },
+        {
+          "line_no": 1775,
+          "text": "2026-12-06T01:33:21.5321434Z To report this error to the developers, please open an issue at <https://github.com/sphinx-doc/sphinx/issues/>. Thanks!"
+        },
+        {
+          "line_no": 1776,
+          "text": "2026-12-06T01:33:21.5322233Z Please also report this if it was a user error, so that a better error message can be provided next time."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/pandas-dev/pandas",
+      "sample": "github.com/pandas-dev/pandas/2026-12-06/47593293734-145904427423-Doc-Build-and-Upload-(ubuntu-2-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 206,
+          "text": "2026-12-05T16:07:23.1337154Z Error: GET /repos/vercel/next.js/actions/runs/47534955789/attempts/2/jobs?per_page=100&page=1 failed with 502 (remaining=29923, resource=core, reset=1796487269/2026-12-05T…"
+        },
+        {
+          "line_no": 207,
+          "text": "2026-12-05T16:07:23.1338088Z   \"message\": \"Server Error\""
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/vercel/next.js",
+      "sample": "github.com/vercel/next.js/2026-12-05/47540095997-145736196162-Comment-on-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 166,
+          "text": "2026-12-05T20:54:34.0327082Z ##[group]Run set -euo pipefail"
+        },
+        {
+          "line_no": 167,
+          "text": "2026-12-05T20:54:34.0327573Z \u001b[36;1mset -euo pipefail\u001b[0m"
+        },
+        {
+          "line_no": 208,
+          "text": "2026-12-05T21:24:34.4065509Z Preview tarball for commit d234e1355dbe89ebbfd60b8b125ba8ee409d0442 was not published within 30m 0s (last response: not published yet). The tarball is published by the \"up…"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/vercel/next.js",
+      "sample": "github.com/vercel/next.js/2026-12-05/47568076831-145824434999-Wait-for-preview-tarball-failure.log.gz"
+    }
+  ]
+}
