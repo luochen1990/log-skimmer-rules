@@ -1,0 +1,25 @@
+# samples: github.com/cli/cli/2026-12-05/47558128220-145792945674-lint-failure.log.gz
+# 形态: Go 工具链 `go fix -diff ./...` 的统一 diff 输出 — 头 `--- <file>.go (old)` / `+++ <file>.go (new)`
+# / `@@ -a,b +c,d @@` hunk 头 + diff 体 (cmd/go Unified 格式, (old)/(new) 后缀是其词法面; 与 gofmt-diff
+# 的 `diff x.go.orig x.go` 头、go-mod-tidy-diff 的 `+++ tidy/go.sum` 工作流约定头各不相交)。
+# 有待应用的 modernize 修复时打印并非零退出 (本样本: strings.Index → strings.Cut) — 成功侧零出现;
+# 全语料扫描 `(old)` 头形态仅本样本 1 处。扩展顺序消费 +++ (new) / @@, loop 吞 diff 体;
+# `- `/`+ ` 后随空格形态 (bash xtrace `+ cmd` 回显) 刻意不吞, 防块尾吞入脚本回显。
+id: go-fix-diff
+title: 'go fix 待应用修复 diff (--- x.go (old) / +++ x.go (new) + unified diff 体)'
+tool: go
+category: lint
+intent: failure
+confidence: high
+context: { before: 0, after: 0 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?--- \S+\.go \(old\)$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\+\+\+ \S+\.go \(new\)$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?@@ -[0-9]+(?:,[0-9]+)? \+[0-9]+(?:,[0-9]+)? @@'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:[-+\\][^ ]| [^ ])|^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z  $'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
