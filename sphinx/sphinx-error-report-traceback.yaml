@@ -1,0 +1,24 @@
+# samples: github.com/pandas-dev/pandas/2026-12-05/47583706448-145873760017-Doc-Build-and-Upload-(ubuntu-2-failure.log.gz,
+#   github.com/pandas-dev/pandas/2026-12-06/47593293734-145904427423-Doc-Build-and-Upload-(ubuntu-2-failure.log.gz (同仓双样本)
+# 锚: Sphinx 异常报告 (sphinx.util.exceptions.save_traceback 的 Versions / Last Messages / Loaded
+# Extensions / Traceback 四节) 的 Traceback 节尾行 `sphinx.errors.<类>: <消息>` — 节内 traceback 经 logger
+# 缩进 (实测 4 空格), 非列首裸形态, python-traceback-uncaught-exception (列首锚) 不覆盖; `^\s*` 容忍缩进,
+# 串行构建的列首形态同时覆盖 (与 python-traceback 块经 A5 自然合并)。类名限定 sphinx.errors 命名空间
+# (跨仓 Sphinx 同构); context.before 5 带出 Traceback 节头 (`Traceback` / `=========`) 与 File/raise 行,
+# after 4 带出 `The full traceback has been saved in:` + 落盘路径 (完整 traceback 取回线索)。
+# 本样本: SphinxParallelError 包装 ExtensionError — 指明出错的 autodoc 事件处理器 (mangle_docstrings)。
+# 全语料扫描: `sphinx.errors.<类>: ` 行仅本两样本命中, success 侧 0。
+id: sphinx-error-report-traceback
+title: 'Sphinx 异常报告 traceback 尾行 (sphinx.errors.<类>: ...)'
+tool: sphinx
+category: build
+intent: failure
+confidence: high
+context: { before: 5, after: 4 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\s*sphinx\.errors\.[A-Za-z_][A-Za-z0-9_]*(Error|Exception): '
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0

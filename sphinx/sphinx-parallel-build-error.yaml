@@ -1,0 +1,22 @@
+# samples: github.com/pandas-dev/pandas/2026-12-05/47583706448-145873760017-Doc-Build-and-Upload-(ubuntu-2-failure.log.gz,
+#   github.com/pandas-dev/pandas/2026-12-06/47593293734-145904427423-Doc-Build-and-Upload-(ubuntu-2-failure.log.gz (同仓双样本)
+# 锚: Sphinx 并行构建 (-j N) worker 失败判词 `Sphinx parallel build error!` — sphinx.cmd.build 捕获
+# SphinxParallelError 时打在 stderr 的首行。该路径不打印收尾判词 `build finished with problems`,
+# 故 sphinx-build-problems 不覆盖本形态 (本两样本 skim 仅 trivial 命中)。行内 ANSI SGR 色码容忍;
+# context.before 2 带出崩溃前的 `reading sources... [ N%]` 进度行 (定位崩溃时正在处理的源文件区间)。
+# 后续 Versions/Last Messages/Loaded Extensions/Traceback 报告由 sphinx-error-report-traceback 锚尾行。
+# 全语料扫描: 该判词仅本两样本命中, success 侧 0。
+id: sphinx-parallel-build-error
+title: 'Sphinx 并行构建崩溃 (Sphinx parallel build error!)'
+tool: sphinx
+category: build
+intent: failure
+confidence: high
+context: { before: 2, after: 0 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(\x1b\[[0-9;]*m)*Sphinx parallel build error!'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
