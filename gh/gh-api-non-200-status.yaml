@@ -1,0 +1,23 @@
+# samples: github.com/starship/starship/2026-12-06/47659867979-146114867394-Merge-Crowdin-PR-failure.log.gz (L164)
+# 锚: gh CLI 鉴权校验 API 非 2xx 的裸判词 `non-200 OK status code: <status> body: "<JSON>"`
+# — gh 自身固定错误格式 (cli/cli pkg/cmd/auth/status 测试文案 `non-200 OK status code:
+# body: "Bad credentials"` 同形)。本样本 `gh pr merge l10n_main --squash` 携失效 GITHUB_TOKEN
+# 撞 401: `non-200 OK status code: 401 Unauthorized body: "{\r\n  \"message\": \"Bad credentials\", ...}"`
+# 任何仓的 gh 调用 (pr merge / release / api) 凭据失效或过期均可复现, 跨仓工具签名; 语料
+# 1 文件 failure / 0 success。兄弟规则词法面不相交: gh-cli-error 锚 `gh: ` 前缀,
+# gh-api-http-error / gh-api-http-reason-error 锚 `HTTP NNN`, gh-graphql-error 锚 `GraphQL: `。
+# 锚定完整前缀 + 4xx/5xx 状态码; 成功路径不打印 (错误路径专属), FP 免疫。单行即完整证据
+# (状态码 + 响应体 message 同行), 不开 context。
+id: gh-api-non-200-status
+title: 'gh CLI API 非 2xx 判词 (non-200 OK status code: <status> body: ...)'
+tool: gh
+category: infra
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?non-200 OK status code: [1-5][0-9]{2}\b'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
