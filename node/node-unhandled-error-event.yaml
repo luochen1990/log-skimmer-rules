@@ -1,0 +1,25 @@
+# samples: github.com/flutter/packages/2026-12-08/47994639295-147234934733-scan-pr-failure.log.gz (CodeQL init action 下载 bundle 时 ECONNRESET)
+# 锚: Node.js 未处理 'error' 事件的进程崩溃报告首行 `node:events:<line>` — 紧随 `    throw er; // Unhandled
+# 'error' event` / `    ^` / 空行 / 裸 `Error: <msg>` + `    at ` 栈帧。既有 node-uncaught-exception 只认内置错误类
+# `Class: ` 形态, 覆盖不到裸 `Error: `。崩溃报告只在进程终止时打印, 全语料 success 侧 0 命中 (456 success 样本)。
+id: node-unhandled-error-event
+title: 'Node 未处理 error 事件崩溃 (node:events:N + throw er; // Unhandled ...)'
+tool: node
+category: infra
+intent: failure
+confidence: high
+context: {before: 0, after: 2}
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?node:events:[0-9]+\s*$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\s+throw er; // Unhandled ''error'' event\s*$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\s*\^\s*$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\s*$'
+    loop: true
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\S.*$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\s{2,}\S|\})'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0

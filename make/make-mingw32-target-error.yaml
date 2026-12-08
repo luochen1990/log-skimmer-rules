@@ -1,9 +1,7 @@
-# samples: github.com/nlohmann/json/2026-12-07/47906369856-146931868792-mingw-(x64)-failure.log.gz
-# (同形语料命中: nlohmann/json/2026-12-06/47712400911-146280887018-mingw-(x64)-failure)
-# 锚: MinGW 版 GNU make 的目标失败行 `mingw32-make[N]: *** [Makefile:l: target] Error N` —
-# make-target-error 的 mingw32-make 前缀近失变体 (该规则头注释已记「mingw32-make 前缀语料未现」;
-# 加性-only 纪律下不改既有规则, 另立规则)。递归构建失败逐级上浮 make[2]→make[1]→mingw32-make,
-# 单行块; 锚即失败判词, 全语料 success 侧 0 命中 (failure 10 行 / 2 样本)。
+# samples: github.com/nlohmann/json/2026-12-07/47906369856-146931868792-mingw-(x64)-failure.log.gz (同形: nlohmann/json/2026-12-06/47712400911-146280887018-mingw-(x64)-failure)
+# 锚: MinGW 版 GNU make 的目标失败行 `mingw32-make[N]: *** [Makefile:l: target] Error N` — make-target-error 的
+# mingw32-make 前缀近失变体 (该规则头注释已记「mingw32-make 前缀语料未现」; 加性-only 纪律下另立规则)。
+# 递归构建失败逐级上浮 make[2]→make[1]→mingw32-make, 单行块; 锚即失败判词, 全语料 success 侧 0 命中 (failure 10 行 / 2 样本)。
 id: make-mingw32-target-error
 title: 'mingw32-make 目标失败行 (mingw32-make[N]: *** [Makefile:l: target] Error N)'
 tool: make

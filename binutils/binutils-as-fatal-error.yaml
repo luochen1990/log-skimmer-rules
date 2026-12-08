@@ -1,9 +1,7 @@
-# samples: github.com/nlohmann/json/2026-12-07/47906369856-146931868792-mingw-(x64)-failure.log.gz
-# (同形语料命中: nlohmann/json/2026-12-06/47712400911-146280887018-mingw-(x64)-failure)
-# 锚: GNU 汇编器 (as) 的致命错误行 `<file>.s: Fatal error: <msg>` — 样本为 MinGW COFF 目标文件
-# 超尺寸上限 `file too big` (模板重度翻译单元)。`<file>.s: Assembler messages:` 节头在 warning
-# 路径同样出现 (成功侧 FP 面), 不作锚; context.before 2 带出 bfd 首行 `as.exe: ...: file too big`
-# 与节头。Fatal error 恒终止汇编, 全语料 success 侧 0 命中 (failure 4 行 / 2 样本)。
+# samples: github.com/nlohmann/json/2026-12-07/47906369856-146931868792-mingw-(x64)-failure.log.gz (同形: nlohmann/json/2026-12-06/47712400911-146280887018-mingw-(x64)-failure)
+# 锚: GNU 汇编器 (as) 的致命错误行 `<file>.s: Fatal error: <msg>` — 样本为 MinGW COFF 目标文件超尺寸上限
+# `file too big` (模板重度翻译单元)。`<file>.s: Assembler messages:` 节头在 warning 路径同样出现 (成功侧 FP 面),
+# 不作锚; context.before 2 带出 bfd 首行 `as.exe: ...: file too big` 与节头。Fatal error 恒终止汇编, 全语料 success 侧 0 命中。
 id: binutils-as-fatal-error
 title: 'GNU as 致命错误 (<file>.s: Fatal error: ...)'
 tool: binutils
