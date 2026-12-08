@@ -1,0 +1,31 @@
+# samples: github.com/flutter/packages/2026-12-08/47994639295-147234934733-scan-pr-failure.log.gz
+# 形态: node 运行时「未处理 'error' 事件」崩溃报告 — 源码摘录头 `node:events:<N>` (内置模块 node: scheme,
+# 无文件扩展名) → `    throw er; // Unhandled 'error' event` (lib/events.js emit 路径的字面源码行) → `^`
+# 指示 → 空行 → `<Name>Error: <msg>` → `    at ` 栈帧。EventEmitter 'error' 无监听器时 node 直接 throw,
+# 无人接住即进程崩溃 (codeql-action init 下载 bundle 遭 ECONNRESET 即此形态, fn-evidence: sweep run
+# 48165776644, L240-245, 全日志 278 行唯一失败信号, 零 ##[error] annotation)。
+# 锚选择: 行首 (GHA 时间戳可选) `throw er; // Unhandled 'error' event` 字面量 — 仅在 uncaught exception
+# 报告器打印 node:events 源码摘录时出现, 自 Node 上古版本恒在, 不随版本漂移 (`node:events:505` 的行号
+# 随版本变, 不作锚); 成功侧无此签名 (FP 免疫)。
+# 与 node-uncaught-source-excerpt 互补: 其锚要求摘录头 `file.<js|ts>:<N>` (文件扩展名), 内置模块
+# `node:events:<N>` 头结构上不匹配 — 本规则补该缺口。ext 同 node-uncaught-exception 惯例: 单帧非 loop,
+# 只取首帧定位崩溃点, 深栈 / `Emitted 'error' event on ...` 续块 / `code: '<ERRNO>'` 由消费方
+# read_around 按坐标展开。
+id: node-unhandled-error-event
+title: 'node 未处理 error 事件崩溃 (throw er; // Unhandled ''error'' event + ^ 指示 + Error: msg)'
+tool: node
+category: unknown
+intent: failure
+confidence: high
+context: { before: 1, after: 2 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\s+throw er; // Unhandled ''error'' event\s*$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\s+\^\s*$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\s*$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:[A-Z][A-Za-z]+)?Error(?: \[[A-Z_]+\])?: '
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?    at \S'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, fn-responder/glm-5.4)'
+  generated-by: { harness: fn-responder, model: glm-5.4 }
+  adapter-version: fn-responder-v2
