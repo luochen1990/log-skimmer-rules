@@ -1,0 +1,21 @@
+# samples: github.com/curl/curl/2026-12-08/48025205640-147336004558-spellcheck,-linters,-REUSE-failure.log.gz
+# (同形语料命中: containers/podman/2026-12-07/47861279221-146775724113-Validate-source-code-changes,
+#  pre-commit `hook id: codespell` 佐证归属)
+# 锚: codespell 2.4 的纠错行 `<file>:<line>: <typo> ==> <correction>[, <correction>...]` —
+# 箭头 `==>` + 逗号分隔候选是 codespell 专属签名 (typos 原生判词是 error: `x` should be `y`,
+# 见 typos-correction-error; 其头注释曾把本形态记为「仓内回显」, 但 podman pre-commit hook id:
+# codespell 与 curl 样本 codespell 步骤时序均证实为 codespell 原生输出)。有拼错词才打印,
+# 成功侧零出现 — 全语料 success 侧 0 命中 (failure 4 行 / 2 样本)。
+id: codespell-correction
+title: 'codespell 纠错行 (<file>:<line>: <typo> ==> <correction>)'
+tool: codespell
+category: lint
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\S+:[0-9]+: [^\s:]+ ==> \S.*$'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
