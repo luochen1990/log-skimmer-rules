@@ -1,0 +1,32 @@
+# samples: github.com/gohugoio/hugo/2026-12-08/48088962805-147557035917-test-(1.27.x,-ubuntu-latest)-failure.log.gz
+#          (diff <(gotmplfmt -d tpl/tplimpl/embedded/templates) <(printf '') 门禁)
+# gotmplfmt -d 漂移输出 (gofmt 同款 `diff X.orig X` 头 + unified diff 体), 两种宿主形态同锚:
+# ① 直出 `diff X.orig X`; ② 被 `diff <(gotmplfmt -d ...) <(printf '')` 再包一层 normal diff —
+# 每行多 `< ` 前缀 (`< diff X.orig X` / `< --- X.orig` / `< @@ ...` / `< -旧行` / `< +新行`),
+# hugo 用此法把 formatter 的 exit 0 变成 step 失败。扩展顺序消费 `---` / `+++` / `@@` 头,
+# 再 loop 吞 diff 体 (`-` / `+` / `\` / 空格上下文行; 带 `< ` 前缀时须有该前缀, 首个非 diff 行闭块)。
+# 锚限定模板扩展名 (html/gohtml/gotmpl/tmpl/tpl) 且以 .orig 中缀为词法面 — 与 gofmt-diff
+# (`diff *.go.orig *.go`) 划界, 防 .go 漂移被误归 gotmplfmt。
+# context.before 1: 形态 ② 的 normal diff 区间行 (`1,15d0`) 随块带出。
+# 刻意不锚通用 normal diff 区间行 (`^[0-9,]+[acd][0-9,]+$`): configure WARNING 的工具链差异
+# 在 success 侧同样打印 (commercialhaskell/stack 45723196086 success 实测 `0a1,42`), 不是失败证据。
+# 全语料 rg 扫描: `.orig` 模板头仅本样本 1 处, success 侧 0。
+id: gotmplfmt-diff
+title: 'gotmplfmt 模板格式漂移 diff (diff X.orig X + unified diff 体)'
+tool: gotmplfmt
+category: fmt
+intent: failure
+confidence: high
+context: { before: 1, after: 0 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(< )?diff \S+\.orig \S+\.(html|gohtml|gotmpl|tmpl|tpl)$'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(< )?--- \S+\.orig$'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(< )?\+\+\+ \S+$'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(< )?@@ -[0-9]+(,[0-9]+)? \+[0-9]+(,[0-9]+)? @@'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(< [-+\\ ].*|< $|[-+\\ ])|^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z  $'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
