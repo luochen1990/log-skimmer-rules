@@ -1,0 +1,23 @@
+# samples: github.com/openssl/openssl/2026-12-08/48129919447-147703023255-external-tests-pkcs11-provider-failure.log.gz
+#          (fedora:latest 容器内 dnf install, 镜像站写盘失败 → fedora 仓库元数据下载失败)
+# dnf (libdnf) 仓库元数据下载失败判词: `Failed to download metadata (<mode>: "<url>") for
+# repository "<repo>": <原因>` — 仓库元数据整体不可得时 dnf 打印并中止安装, 任何仓的
+# Fedora / RHEL8+ 容器 CI 均可出现 (yum4 同后端同文案)。单行块, 无扩展。
+# context.before 2: 回看 librepo 逐镜像重试行 `>>> Curl error (NN): ...` (根因: 具体镜像与错误码)。
+# 刻意不锚 `>>> Curl error` — 单镜像超时后切换镜像仍可成功 (coreos/rpm-ostree 48110870690
+# success 样本实测 `Curl error (28)` 后安装照常完成), 该行不是失败证据。
+# 全语料 rg 扫描: `Failed to download metadata` 仅本样本 1 处, success 侧 0。
+id: dnf-metadata-download-failed
+title: 'dnf 仓库元数据下载失败 (Failed to download metadata ... for repository)'
+tool: dnf
+category: deps
+intent: failure
+confidence: medium
+context: { before: 2, after: 0 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Failed to download metadata \([^)]*\) for repository "[^"]+": '
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0

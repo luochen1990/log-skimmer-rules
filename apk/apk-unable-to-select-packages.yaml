@@ -1,0 +1,25 @@
+# samples: github.com/haskell/cabal/2026-12-08/48103950042-147610472967-Build-statically-linked-using--failure.log.gz
+#          (alpine 3.20 容器内 apk add, 仓库索引拉取失败后全体包报 no such package)
+# apk (Alpine) 包求解失败判词: `ERROR: unable to select packages:` — apk-tools 求解器的失败汇总头,
+# 任何仓的 Alpine 容器 CI 均可出现 (包名不存在 / 版本冲突 / 索引未拉到 皆走此头)。
+# 扩展: 缩进续行 (loop) — 逐包 `  <pkg> (no such package):` + `    required by: world[<pkg>]` /
+# `(breaks|conflicts): ...` 明细; 首个非缩进行 (runner `##[error]` / 后续 step 头) 闭块。
+# context.before 2: 回看根因行 — 索引拉取失败形态 `WARNING: updating and opening <repo>: temporary
+# error (try again later)` 及其 `fetch <repo>/APKINDEX.tar.gz` 行。
+# 全语料 rg 扫描: `unable to select packages` 仅本样本 1 处, success 侧 0。
+id: apk-unable-to-select-packages
+title: 'apk 包求解失败 (ERROR: unable to select packages: + 逐包明细)'
+tool: apk
+category: deps
+intent: failure
+confidence: high
+context: { before: 2, after: 0 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?ERROR: unable to select packages:'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )? {2,}\S'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
