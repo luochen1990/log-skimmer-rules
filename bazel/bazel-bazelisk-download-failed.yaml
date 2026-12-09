@@ -1,0 +1,23 @@
+# samples: github.com/google/benchmark/2026-12-08/48117973430-147660573918-bazel.ubuntu-latest-failure.log.gz
+#          (ubuntu-latest 自带 bazelisk, releases.bazel.build 拷贝失败 → bazel 未能装上)
+# bazelisk 引导失败判词: `could not download Bazel: failed to download bazel: ...` — Go 标准 log
+# 前缀 `YYYY/MM/DD HH:MM:SS ` + 文案; GitHub runner 镜像的 `bazel` 即 bazelisk, 任何仓首次使用
+# 某 Bazel 版本时均可出现 (网络 / releases.bazel.build 不可达 / 磁盘)。单行块。
+# context.before 1: 回看 `Downloading https://releases.bazel.build/<ver>/release/...` (目标版本与 URL)。
+# 与 bazel-error (bazel 自身的 `ERROR: ` 头) 分属两层: 本规则是 bazel 进程尚未启动前的引导失败。
+# 缓存恢复时的大量 `tar: ... time stamp ... is in the future` 是告警噪音 (成功侧同样出现), 不锚。
+# 全语料 rg 扫描: `could not download Bazel` 仅本样本 1 处, success 侧 0。
+id: bazel-bazelisk-download-failed
+title: 'bazelisk 引导失败 (could not download Bazel)'
+tool: bazel
+category: infra
+intent: failure
+confidence: high
+context: { before: 1, after: 0 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?([0-9]{4}/[0-9]{2}/[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2} )?could not download Bazel: '
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
