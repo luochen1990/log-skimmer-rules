@@ -1,0 +1,27 @@
+# samples: github.com/openssl/openssl/2026-12-08/48153289323-147785912229-check-valgrind-suppressions-failure.log.gz
+#          (测试全过, 收尾步 cat new_suppressions.txt 带出未被现有 suppression 覆盖的错误抑制块)
+# valgrind 抑制块 (--gen-suppressions=yes/all 生成的文本): 锚名占位行
+# `<insert_a_suppression_name_here>` — valgrind 仅为「已检出且未被现有 suppression 覆盖」的错误
+# 打印抑制块, 故块出现即内存错误证据; 文案是 valgrind 词法面, 任何仓的 valgrind CI 均可出现。
+# 扩展: ① `<tool>:<event>` (Memcheck:Cond 等) / `fun:<帧>` / `obj:<帧>` 行 (loop) ② 收尾 `}`。
+# context.before 1: 开头的 `{` 随块带出。
+# 锚刻意不取宿主 step 的判词 (openssl 的 `New Suppressions Found that need to be addressed!`
+# 是仓特有守卫文案, 不进规则)。
+# 全语料 rg 扫描: 占位符仅本样本 2 处, success 侧 0。
+id: valgrind-suppression-block
+title: 'valgrind 抑制块 (未抑制错误的 gen-suppressions 输出)'
+tool: valgrind
+category: unknown
+intent: failure
+confidence: medium
+context: { before: 1, after: 0 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )? *<insert_a_suppression_name_here> *$'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )? *([A-Za-z]+:[A-Za-z0-9]+|fun:\S.*|obj:\S.*)$'
+    loop: true
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )? *\}$'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
