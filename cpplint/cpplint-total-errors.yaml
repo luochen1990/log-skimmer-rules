@@ -1,0 +1,17 @@
+# samples: github.com/nlohmann/json/2026-12-08/48143683043-147751797500-ci_static_analysis_ubuntu-(ci_-failure.log.gz
+# 锚: cpplint 汇总判词 `Total errors found: N` — 版本无关的稳定尾行; 数字段排除 0
+# (`Total errors found: 0` 是成功侧同构行, FP 免疫), 单行块。
+# 全语料 FP 扫描: 1 failure / 0 success。
+id: cpplint-total-errors
+title: 'cpplint 违规汇总 (Total errors found: N, N>=1)'
+tool: cpplint
+category: lint
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Total errors found: [1-9][0-9]*$'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0

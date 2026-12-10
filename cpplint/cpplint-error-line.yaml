@@ -1,0 +1,18 @@
+# samples: github.com/nlohmann/json/2026-12-08/48143683043-147751797500-ci_static_analysis_ubuntu-(ci_-failure.log.gz
+# 锚: cpplint 违规行 `<file>:<line>:  <message>  [<category>] [<confidence>]` — cpplint 稳定输出格式
+# (冒号后双空格 + 尾部「类别 置信度」双括号), 任何项目跑 cpplint 同构, 带 file:line 级定位。
+# 尾部 `[a-z0-9_/]+` 类别 + `[0-9]` 置信度是签名约束; 违规行只在有违规时打印 (退出码 1)。
+# 全语料 FP 扫描: 1 failure / 0 success。
+id: cpplint-error-line
+title: 'cpplint 违规行 (file:line:  message  [category] [confidence])'
+tool: cpplint
+category: lint
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\S+:[0-9]+:  \S.*  \[[a-z0-9_/]+\] \[[0-9]\]$'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0

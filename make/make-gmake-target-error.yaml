@@ -1,0 +1,18 @@
+# samples: github.com/nlohmann/json/2026-12-08/48143683043-147751797500-ci_static_analysis_ubuntu-(ci_-failure.log.gz
+# 锚: GNU make 以 `gmake` 名义调用时的目标失败行 `gmake[N]: *** [Makefile:l: target] Error N`
+# — 与 make-target-error 同构 (BSD/macOS 等把 GNU make 装为 gmake), 既有规则锚写死
+# `make` 前缀不覆盖本形态; 加性新增, 不改既有规则。
+# 全语料 FP 扫描: 10 failure / 0 success (nlohmann×5/bitcoin×2/erlang×2/libuv/protocolbuffers)。
+id: make-gmake-target-error
+title: 'gmake 目标失败行 (gmake[N]: *** [Makefile:l: target] Error N)'
+tool: make
+category: build
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?gmake(\[[0-9]+\])?: \*\*\* \[[^]]+\] Error [0-9]+'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
