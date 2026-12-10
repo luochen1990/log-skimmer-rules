@@ -1,0 +1,19 @@
+# samples: github.com/composer/composer/2026-12-09/48245227626-148101929919-Composer-validation-failure.log.gz
+# 锚: composer 找不到项目清单的判词 `Composer could not find a composer.json file in <dir>` —
+# composer 自带文案, 任何 PHP 项目在工作目录无清单时同构 (本拍: `composer install` 退出码 1);
+# stderr 裸行无时间戳前缀, 可选前缀容忍; 扩展带出紧随的 `To initialize a project, ...` 提示行。
+# 全语料 FP 扫描: 1 failure / 0 success。
+id: composer-missing-composer-json
+title: 'composer 找不到 composer.json (Composer could not find a composer.json file in)'
+tool: composer
+category: config
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Composer could not find a composer\.json file in '
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?To initialize a project, please create a composer\.json file\.'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
