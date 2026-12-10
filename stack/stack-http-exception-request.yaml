@@ -1,0 +1,21 @@
+# samples: github.com/haskell/haskell-language-server/2026-12-09/48242108384-148091526142-stackage-lts24-failure.log.gz
+# 锚: stack (pantry) 依赖下载遇 HTTP 错误时打印的 http-client 异常 dump 首行
+# `HttpExceptionRequest Request {` — Show 实例手写稳定形态: 2 空格缩进字段行 + 顶格 `}`,
+# 上下文行 `(StatusCodeException (Response {responseStatus = Status {statusCode = 503, ...`
+# 携带状态码, 尾行 `, responseEarlyHints ...` 随 http-client 版本有无; 扩展 loop 吃完整 dump。
+# 本拍真因 = hackage 返回 503。全语料 FP 扫描: 5 failure / 0 success。
+id: stack-http-exception-request
+title: 'stack 依赖下载 HTTP 异常 (HttpExceptionRequest + StatusCodeException)'
+tool: stack
+category: deps
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?HttpExceptionRequest Request \{$'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?( +\S|\}|, )'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
