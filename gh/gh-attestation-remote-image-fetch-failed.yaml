@@ -1,0 +1,19 @@
+# samples: github.com/cli/cli/2026-12-10/48584637926-149287491794-integration-tests-(windows-lat-failure.log.gz (L271-272)
+# 锚: gh CLI attestation verify (--bundle-from-oci) 拉取 OCI 远端镜像失败的错误行 `Error: failed to fetch remote
+# image: <底层错误>` — gh 错误打印前缀 `Error: ` + 该命令专属文案 (registry 5xx/不可达时出现, 成功路径不打印)。
+# 伴生判词行 `Failed to verify oci://<ref> with bundles from the GHCR OCI registry` 作可选扩展带出镜像引用,
+# 不单独作锚。全语料 rg -z 扫描: 1 failure / 0 success。
+id: gh-attestation-remote-image-fetch-failed
+title: 'gh attestation verify 远端镜像拉取失败 (Error: failed to fetch remote image)'
+tool: gh
+category: infra
+intent: failure
+confidence: medium
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Error: failed to fetch remote image: '
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Failed to verify oci://\S+ with bundles from the GHCR OCI registry'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0

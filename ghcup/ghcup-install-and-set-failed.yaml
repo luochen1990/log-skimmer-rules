@@ -1,0 +1,22 @@
+# samples: github.com/jgm/pandoc/2026-12-10/48505401559-149009874301-linux-(9.10,-3.18.2.0,---ghc-o-failure.log.gz,
+#         github.com/jgm/pandoc/2026-12-10/48639562020-149505453259-linux-(9.10,-3.18.2.0,---ghc-o-failure.log.gz,
+#         github.com/jgm/pandoc/2026-12-10/48644179012-149501591879-linux-(9.10,-3.18.2.0,---ghc-o-failure.log.gz
+# 锚: ghcup 工具安装并设置均失败的终判 `[ Error ] [GHCup-NNNNN] Both installation and setting the tool failed.`
+# (版本/平台无 bindist 时 install+set 连锁失败); `[ ...   ] Install error was: / Set error was: ` 细节行作 loop 扩展。
+# 同族可恢复错误 (`[ Error ] [GHCup-00130] ... not installed`, fallback 安装可救回 — 见 cabal-update-unexpected-response
+# 头注) 不作锚, FP 免疫优先。全语料 rg -z 扫描: 本锚 4 failure / 0 success。
+id: ghcup-install-and-set-failed
+title: 'ghcup 工具安装并设置均失败 (Both installation and setting the tool failed)'
+tool: ghcup
+category: deps
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\[ Error \] \[GHCup-[0-9]+\] Both installation and setting the tool failed\.?\s*$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\[ \.\.\.   \] '
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
