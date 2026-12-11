@@ -1,0 +1,21 @@
+# samples: github.com/honojs/hono/2026-12-10/48473939598-148904776896-Deno-failure.log.gz (deno test 类型检查失败)
+# 锚: deno 内置 TypeScript 诊断行 `TS2664 [ERROR]: <message>` (deno check / deno test --check 的类型错误;
+# TS 码与 [ERROR] 标签之间夹 ANSI 色码, 由 \x1b 组容忍)。扩展 (透传可选, 缺任一不闭块): 源码摘录行 /
+# 脱字符行 / `at file://<path>:<line>:<col>` 定位行。收尾判词 `error: Type checking failed.` 前缀泛化, 不作锚。
+# 全语料 rg -z 扫描: 1 failure / 0 success (仅类型检查失败时打印 [ERROR] 级 TS 诊断)。
+id: deno-ts-diagnostic
+title: 'deno TypeScript 类型诊断 (TSNNNN [ERROR]: <message> + at file:// 定位行)'
+tool: deno
+category: typecheck
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*TS[0-9]+ (?:\x1b\[[0-9;]*m)*\[ERROR\]: '
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*\S.*$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m|\s)+~+'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\s+at (?:\x1b\[[0-9;]*m)*file://'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
