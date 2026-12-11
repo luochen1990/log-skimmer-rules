@@ -1,0 +1,20 @@
+# samples: github.com/haskell/cabal/2026-12-10/48479337663-148922709811-Changelogs-failure.log.gz, github.com/haskell/cabal/2026-12-10/48479364473-148922801992-Changelogs-failure.log.gz
+# 形态: changelog-d (GHC 生态 changelog 校验器) 解析层失败「error: Failed to parse changelog.d/<file>:
+# Failed reading: YAML parse exception at line L, column C:」(libyaml 绑定判词) — 条目 YAML 语法坏时收尾必打,
+# 细节伴生行 (如 `mapping values are not allowed in this context`) 由 context.after 带出。
+# 既有 cabal-changelog-parse-failed 只锚 `Failed reading: Error in $` (aeson 路径判词), 不覆盖本形态;
+# 加性-only 纪律下另立规则。全语料 rg -z 扫描: 2 failure / 0 success。
+id: cabal-changelog-yaml-parse-exception
+title: 'changelog-d 条目 YAML 解析异常 (Failed reading: YAML parse exception at line L, column C:)'
+tool: cabal
+category: lint
+intent: failure
+confidence: high
+context: { before: 0, after: 1 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?error: Failed to parse \S+: Failed reading: YAML parse exception at line [0-9]+, column [0-9]+:'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
