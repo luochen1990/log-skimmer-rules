@@ -1,0 +1,502 @@
+{
+  "run_id": 48948769990,
+  "samples": [
+    {
+      "candidates": [
+        {
+          "line_no": 97,
+          "text": "2026-12-11T12:45:09.8316497Z   fail-on-cache-miss: false"
+        },
+        {
+          "line_no": 119,
+          "text": "2026-12-11T12:45:11.9491274Z shell: /usr/bin/bash -xeuo pipefail {0}"
+        },
+        {
+          "line_no": 153,
+          "text": "2026-12-11T12:45:16.7922894Z shell: /usr/bin/bash -xeuo pipefail {0}"
+        },
+        {
+          "line_no": 210,
+          "text": "2026-12-11T12:45:27.4851507Z   fail-on-cache-miss: false"
+        },
+        {
+          "line_no": 231,
+          "text": "2026-12-11T12:45:29.5567799Z shell: /usr/bin/bash -xeuo pipefail {0}"
+        },
+        {
+          "line_no": 247,
+          "text": "2026-12-11T12:47:19.5997593Z shell: /usr/bin/bash -xeuo pipefail {0}"
+        },
+        {
+          "line_no": 283,
+          "text": "2026-12-11T12:47:21.8028726Z Errors: 1"
+        },
+        {
+          "line_no": 284,
+          "text": "2026-12-11T12:47:21.8228762Z Check \u001b[4mhttps://docs.brew.sh/Typechecking\u001b[24m for more information on how to resolve these errors."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/Homebrew/brew",
+      "sample": "github.com/Homebrew/brew/2026-12-11/48785244047-149983804305-syntax-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 154,
+          "text": "2026-12-11T10:19:41.0996458Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 176,
+          "text": "2026-12-11T10:19:41.3390612Z * Immediate connect fail for 2a04:4e42:95::347: Network is unreachable"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/LnL7/nix-darwin",
+      "sample": "github.com/LnL7/nix-darwin/2026-12-11/48762553598-149905930071-gh-actions-lock-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 1135,
+          "text": "2026-12-11T10:21:24.0888454Z (node:2943) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. C…"
+        },
+        {
+          "line_no": 1170,
+          "text": "2026-12-11T10:21:26.7397740Z   description: ❌ Pull Request is approved, but no 'Reviewers' found in commit body"
+        },
+        {
+          "line_no": 1172,
+          "text": "2026-12-11T10:21:26.7398400Z   state: failure"
+        },
+        {
+          "line_no": 1181,
+          "text": "2026-12-11T10:21:26.7512634Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 1186,
+          "text": "2026-12-11T10:21:26.7516788Z   STATE: failure"
+        },
+        {
+          "line_no": 1188,
+          "text": "2026-12-11T10:21:26.7517591Z   DESCRIPTION: ❌ Pull Request is approved, but no 'Reviewers' found in commit body"
+        },
+        {
+          "line_no": 1191,
+          "text": "2026-12-11T10:21:27.4385538Z {\"url\":\"https://api.github.com/repos/apache/kafka/statuses/f7fbe03349b37fec1fbd9cb01a15fc865d3af923\",\"avatar_url\":\"https://avatars.githubusercontent.com/in/15368?v=4\",\"id\"…"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/apache/kafka",
+      "sample": "github.com/apache/kafka/2026-12-11/48759974335-149897069257-lint-pr-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 1135,
+          "text": "2026-12-11T13:33:36.0473437Z (node:2309) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. C…"
+        },
+        {
+          "line_no": 1170,
+          "text": "2026-12-11T13:33:38.5301404Z   description: ❌ Pull Request is approved, but no 'Reviewers' found in commit body"
+        },
+        {
+          "line_no": 1172,
+          "text": "2026-12-11T13:33:38.5301952Z   state: failure"
+        },
+        {
+          "line_no": 1181,
+          "text": "2026-12-11T13:33:38.5400892Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 1186,
+          "text": "2026-12-11T13:33:38.5403803Z   STATE: failure"
+        },
+        {
+          "line_no": 1188,
+          "text": "2026-12-11T13:33:38.5404465Z   DESCRIPTION: ❌ Pull Request is approved, but no 'Reviewers' found in commit body"
+        },
+        {
+          "line_no": 1191,
+          "text": "2026-12-11T13:33:39.2064273Z {\"url\":\"https://api.github.com/repos/apache/kafka/statuses/35c1e804b4a2078a2bb326ecdd33789f9e027173\",\"avatar_url\":\"https://avatars.githubusercontent.com/in/15368?v=4\",\"id\"…"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/apache/kafka",
+      "sample": "github.com/apache/kafka/2026-12-11/48792691600-150009633061-lint-pr-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 1135,
+          "text": "2026-12-11T13:36:53.4747703Z (node:2281) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. C…"
+        },
+        {
+          "line_no": 1170,
+          "text": "2026-12-11T13:36:57.6246785Z   description: ❌ Pull Request is approved, but no 'Reviewers' found in commit body"
+        },
+        {
+          "line_no": 1172,
+          "text": "2026-12-11T13:36:57.6247293Z   state: failure"
+        },
+        {
+          "line_no": 1181,
+          "text": "2026-12-11T13:36:57.6345941Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 1186,
+          "text": "2026-12-11T13:36:57.6349211Z   STATE: failure"
+        },
+        {
+          "line_no": 1188,
+          "text": "2026-12-11T13:36:57.6350095Z   DESCRIPTION: ❌ Pull Request is approved, but no 'Reviewers' found in commit body"
+        },
+        {
+          "line_no": 1191,
+          "text": "2026-12-11T13:36:58.2292424Z {\"url\":\"https://api.github.com/repos/apache/kafka/statuses/35c1e804b4a2078a2bb326ecdd33789f9e027173\",\"avatar_url\":\"https://avatars.githubusercontent.com/in/15368?v=4\",\"id\"…"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/apache/kafka",
+      "sample": "github.com/apache/kafka/2026-12-11/48792848652-150010166649-lint-pr-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 214,
+          "text": "2026-12-11T13:32:36.4530394Z ##[warning]Restore cache failed: Dependencies file is not found in /home/runner/work/ruff/ruff. Supported file pattern: go.mod"
+        },
+        {
+          "line_no": 276,
+          "text": "2026-12-11T13:32:37.8944996Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 296,
+          "text": "2026-12-11T13:33:38.2162236Z go: github.com/wasilibs/go-shellcheck/cmd/shellcheck@v0.11.1: github.com/wasilibs/go-shellcheck@v0.11.1: verifying module: github.com/wasilibs/go-shellcheck@v0.11.1: readi…"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/astral-sh/ruff",
+      "sample": "github.com/astral-sh/ruff/2026-12-11/48792925675-150010701629-shellcheck-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 210,
+          "text": "2026-12-10T22:33:02.9506089Z ##[warning]PR #22431 has 1 failure(s) and 0 warning(s), adding comment with details."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/django/django",
+      "sample": "github.com/django/django/2026-12-10/48663486603-149570335206-Run-Quality-Checks-on-a-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 59,
+          "text": "2026-12-11T10:54:32.1050843Z   ALLOW_FAILURE: false"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/dotnet/roslyn",
+      "sample": "github.com/dotnet/roslyn/2026-12-11/48768096411-149924896219-poll-pull-requests-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 550,
+          "text": "2026-12-11T13:03:51.1509558Z [added] engine/src/flutter/testing/smoke_test_failure/BUILD.bazel"
+        },
+        {
+          "line_no": 796,
+          "text": "2026-12-11T13:03:53.0409374Z   if-no-files-found: error"
+        },
+        {
+          "line_no": 814,
+          "text": "2026-12-11T13:03:54.5214642Z ##[group]Run echo \"Error: Code changes detected during the current code freeze.\""
+        },
+        {
+          "line_no": 815,
+          "text": "2026-12-11T13:03:54.5215235Z \u001b[36;1mecho \"Error: Code changes detected during the current code freeze.\"\u001b[0m"
+        },
+        {
+          "line_no": 821,
+          "text": "2026-12-11T13:03:54.5300412Z Error: Code changes detected during the current code freeze."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/flutter/flutter",
+      "sample": "github.com/flutter/flutter/2026-12-11/48788283601-149994255350-Check-Code-Freeze-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 14911,
+          "text": "2026-12-11T11:40:05.0005454Z PackageTests/Regression/T7234/Fail/cabal.test.hs                                                                  SKIP no cabal-install (0.35s)"
+        },
+        {
+          "line_no": 14958,
+          "text": "2026-12-11T11:40:25.6582820Z PackageTests/MultiRepl/NotEnabledFail/cabal.test.hs                                                               SKIP no cabal-install (0.36s)"
+        },
+        {
+          "line_no": 14992,
+          "text": "2026-12-11T11:40:44.8212823Z PackageTests/ConfigureComponent/SubLib/setup-explicit-fail.test.hs                                                OK (1.78s)"
+        },
+        {
+          "line_no": 14994,
+          "text": "2026-12-11T11:40:46.4044014Z AssertTests/cabal.test.hs                                                                                         SKIP no cabal-install (0.37s)"
+        },
+        {
+          "line_no": 14996,
+          "text": "2026-12-11T11:40:46.6257551Z PackageTests/ConfigureComponent/MissingOrPrivate/setup-fail.test.hs                                               OK (1.80s)"
+        },
+        {
+          "line_no": 14997,
+          "text": "2026-12-11T11:40:47.0592354Z tests/fail.test.hs                                                                                                OK (0.64s)"
+        },
+        {
+          "line_no": 14998,
+          "text": "2026-12-11T11:40:49.0602752Z 731 tests, 558 skipped, 0 unexpected passes, 1 unexpected fails, 0 flaky passes, 0 flaky fails."
+        },
+        {
+          "line_no": 14999,
+          "text": "2026-12-11T11:40:49.0604117Z UNEXPECTED FAIL: PackageTests/Regression/T12729/setup.test.hs"
+        },
+        {
+          "line_no": 15000,
+          "text": "2026-12-11T11:40:49.0668894Z \u001b[91mFailed with exit code 1 after 5:38.08: /home/runner/work/cabal/cabal/dist-newstyle-validate-ghc-9.10.3/build/x86_64-linux/ghc-9.10.3/cabal-testsuite-3/build/cabal-tes…"
+        },
+        {
+          "line_no": 15002,
+          "text": "2026-12-11T11:40:49.0671743Z \u001b[1m\u001b[91mlib-suite-extras failed after 5:40.79"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/haskell/cabal",
+      "sample": "github.com/haskell/cabal/2026-12-11/48757850695-149938199020-Validate-old-ghcs-9.2.8-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 216,
+          "text": "2026-12-11T08:09:43.9688750Z   fail-on-cache-miss: false"
+        },
+        {
+          "line_no": 246,
+          "text": "2026-12-11T08:10:10.2176924Z   fail-on-cache-miss: false"
+        },
+        {
+          "line_no": 279,
+          "text": "2026-12-11T08:10:49.7884768Z Received ExitFailure 128 when running"
+        },
+        {
+          "line_no": 282,
+          "text": "2026-12-11T08:10:49.7887034Z Standard error:"
+        },
+        {
+          "line_no": 284,
+          "text": "2026-12-11T08:10:49.7887457Z fatal: remote error: upload-pack: not our ref 903b8fe1cb9b0dc185792f3cdd698ba3b37be478"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/jgm/pandoc",
+      "sample": "github.com/jgm/pandoc/2026-12-11/48742323110-149837323271-linux-stack-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 228,
+          "text": "2026-12-11T12:16:39.5489093Z   fail-on-cache-miss: false"
+        },
+        {
+          "line_no": 250,
+          "text": "2026-12-11T12:17:11.2133352Z   fail-on-cache-miss: false"
+        },
+        {
+          "line_no": 272,
+          "text": "2026-12-11T12:17:58.7200799Z Received ExitFailure 128 when running"
+        },
+        {
+          "line_no": 275,
+          "text": "2026-12-11T12:17:58.7202337Z Standard error:"
+        },
+        {
+          "line_no": 277,
+          "text": "2026-12-11T12:17:58.7202993Z fatal: remote error: upload-pack: not our ref 903b8fe1cb9b0dc185792f3cdd698ba3b37be478"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/jgm/pandoc",
+      "sample": "github.com/jgm/pandoc/2026-12-11/48780800830-149968392153-linux-stack-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 199,
+          "text": "2026-12-11T12:26:20.2989118Z failed to connect to the docker API at npipe:////./pipe/docker_engine; check if the path is correct and if the daemon is running: open //./pipe/docker_engine: The system c…"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/openssl/openssl",
+      "sample": "github.com/openssl/openssl/2026-12-11/48782298423-149973585054-vs2013-(amd64,-VC-WIN64A-MSVC2-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 32,
+          "text": "2026-12-11T11:01:58.6535666Z Complete job name: Check for spelling errors"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/qdrant/qdrant",
+      "sample": "github.com/qdrant/qdrant/2026-12-11/48769200605-149928661338-Check-for-spelling-errors-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 32,
+          "text": "2026-12-11T11:17:44.4629110Z Complete job name: Check for spelling errors"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/qdrant/qdrant",
+      "sample": "github.com/qdrant/qdrant/2026-12-11/48771713289-149937243982-Check-for-spelling-errors-failure.log.gz"
+    },
+    {
+      "candidates": [],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/sharkdp/bat",
+      "sample": "github.com/sharkdp/bat/2026-12-11/48695849958-149682669003-Check-for-changelog-entry-failure.log.gz"
+    },
+    {
+      "candidates": [],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/sharkdp/bat",
+      "sample": "github.com/sharkdp/bat/2026-12-11/48708145147-149724404097-Check-for-changelog-entry-failure.log.gz"
+    },
+    {
+      "candidates": [],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/sharkdp/bat",
+      "sample": "github.com/sharkdp/bat/2026-12-11/48718575767-149759098500-Check-for-changelog-entry-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 166,
+          "text": "2026-12-11T13:12:28.8726544Z ##[group]Run set -euo pipefail"
+        },
+        {
+          "line_no": 167,
+          "text": "2026-12-11T13:12:28.8726906Z \u001b[36;1mset -euo pipefail\u001b[0m"
+        },
+        {
+          "line_no": 208,
+          "text": "2026-12-11T13:42:30.0034073Z Preview tarball for commit 0ef7708203f6bb8084802b622336b69c1247449d was not published within 30m 0s (last response: not published yet). The tarball is published by the \"up…"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/vercel/next.js",
+      "sample": "github.com/vercel/next.js/2026-12-11/48789647914-149999219742-Wait-for-preview-tarball-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 166,
+          "text": "2026-12-11T13:18:07.3824770Z ##[group]Run set -euo pipefail"
+        },
+        {
+          "line_no": 167,
+          "text": "2026-12-11T13:18:07.3825096Z \u001b[36;1mset -euo pipefail\u001b[0m"
+        },
+        {
+          "line_no": 208,
+          "text": "2026-12-11T13:48:11.5512625Z Preview tarball for commit 04ea88c711cb9eb9d1e0cc34844e6c19e00f07b0 was not published within 30m 0s (last response: not published yet). The tarball is published by the \"up…"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/vercel/next.js",
+      "sample": "github.com/vercel/next.js/2026-12-11/48790485409-150002481738-Wait-for-preview-tarball-failure.log.gz"
+    }
+  ]
+}
