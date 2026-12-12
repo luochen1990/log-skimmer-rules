@@ -1,0 +1,18 @@
+# samples: github.com/dotnet/roslyn/2026-12-11/48768096411-149924896219-poll-pull-requests-failure.log.gz
+# 锚: gh CLI (go-gh HTTPError) 5xx 状态行形 `HTTP <code>: <code> <Reason> (<url>)` (样本: gh pr list 撞
+# `HTTP 502: 502 Bad Gateway (https://api.github.com/graphql)` 后 exit 1)。既有族只收无状态码前缀的原因短语
+# (gh-api-http-reason-error 的 `[A-Z]` 起头 / -wrapped 前缀形), 不覆盖 go-gh 透传完整状态行 (数字起头) 的主形态。
+# 限 5xx: 服务端错误 (重试可恢复), 成功侧零出现 — 全语料 1 failure / 0 success。
+id: gh-api-http-server-error
+title: 'gh CLI HTTP 5xx 状态行错误 (HTTP 5xx: 5xx <Reason> (url))'
+tool: gh
+category: infra
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?HTTP 5[0-9]{2}: 5[0-9]{2} [^()\s][^()]* \(https?://'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
