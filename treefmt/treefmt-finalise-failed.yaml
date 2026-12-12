@@ -1,0 +1,18 @@
+# samples: github.com/nix-community/home-manager/2026-11-29/46247386796-141297523164-tests-(ubuntu-latest)-failure.log.gz
+# 锚: treefmt 收尾判词 `Error: failed to finalise formatting: formatting failures detected` (formatter 失败
+# 后的最终汇总, 失败侧独有; 英式拼写 finalise 是词法面)。context.before 回看紧随其前的
+# `ERRO file has changed path=...` (变更文件) 与 traversed/emitted/formatted 统计行。
+id: treefmt-finalise-failed
+title: 'treefmt 收尾失败 (failed to finalise formatting + 变更文件/统计回看)'
+tool: treefmt
+category: fmt
+intent: failure
+confidence: high
+context: { before: 4, after: 0 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*Error: failed to finalise formatting: '
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
