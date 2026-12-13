@@ -1,0 +1,21 @@
+# samples: github.com/pnpm/pnpm/2026-12-12/48985592901-150668202005-vale-failure.log.gz
+# 形态: vale (散文 linter) line 输出格式的告警行「<file>:<line>:<col>:<Style>.<Rule>:<message>」
+# (本样本: 仓自定义 style — pnpm.Repetition / pnpm.Dashes / pnpm.Exclamation; lint-prose.mjs 以
+# --output=line 包装)。vale 默认任一 ≥ MinAlertLevel 的告警即 exit 1, 告警行即失败证据; 同日志的
+# 「W101 grammar "rust" is not installed …」为 vale 自身运行时警告 (成功侧亦可出现), 不在锚面。
+# 锚 = 「路径:行:列:Style.Rule:」结构 — 「Style.Rule」点号连接为 vale 独有词法面 (gcc/clang
+# 「file:l:c: error:」冒号后有空格且无点号; shellcheck「SC1234:」无点号, 均不命中)。单行块,
+# 同次运行多条告警行相邻合并。全语料 FP 扫描: 该形态 1 failure / 0 success。
+id: vale-alert-line
+title: 'vale 告警行 (<file>:<line>:<col>:<Style>.<Rule>:<message>)'
+tool: vale
+category: lint
+intent: failure
+confidence: medium
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*\S+:[0-9]+:[0-9]+:[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+:\S'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
