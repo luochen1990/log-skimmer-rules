@@ -1,0 +1,23 @@
+# samples: github.com/sebastianbergmann/phpunit/2026-12-12/48969410491-150616648374-Static-Analysis-failure.log.gz,
+#          github.com/sebastianbergmann/phpunit/2026-12-12/48969416467-150616670735-Static-Analysis-failure.log.gz
+# 形态: PHPStan 配置校验失败 —「Invalid configuration:」+ 紧随 Nette Schema 判词
+# 「Unexpected item 'parameters › strictRules'.」(扩展提供的参数未被识别 → 启动期即退, 不进入
+# 分析, 故 phpstan-found-errors 的「[ERROR] Found N errors」收尾永不出现; --error-format=github
+# 不改写此启动期错误)。锚 = 「Invalid configuration:」行, loop 收「Unexpected item」/「The option」
+# 判词行 (后者为 Nette Schema 类型不匹配文案, 预留); 多条配置错误各自成锚相邻合并。成功侧不出现
+# (全语料 FP 扫描: 两文案各 2 failure / 0 success; phpstan 出现于 11 个 success 样本均无此形态)。
+id: phpstan-invalid-configuration
+title: 'PHPStan 配置无效 (Invalid configuration: Unexpected item …)'
+tool: phpstan
+category: config
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*Invalid configuration:$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*(?:Unexpected item|The option) \S.*\.$'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
