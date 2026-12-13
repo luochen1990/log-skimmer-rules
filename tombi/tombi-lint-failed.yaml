@@ -1,0 +1,20 @@
+# samples: github.com/uutils/coreutils/2026-12-12/48939912913-150522090934-check-failure.log.gz,
+#          github.com/uutils/coreutils/2026-12-12/48940050904-150522549958-check-failure.log.gz
+# 锚: tombi (TOML 语言工具) lint 收尾判词 `N file(s) failed to be linted` — 工具自身文案; 成功侧
+# 只打 `N files linted successfully` 无本行 (--error-on-warnings 下 Warning 诊断即计失败)。
+# before 10 回看末尾诊断对 `Warning: <msg>` / `    at <file>:<line>:<col>` (带 ANSI; 诊断多于
+# 5 对时只带末尾, 全量在原文)。全语料 2F/0S。
+id: tombi-lint-failed
+title: 'tombi lint 失败 (N files failed to be linted)'
+tool: tombi
+category: lint
+intent: failure
+confidence: high
+context: { before: 10, after: 0 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?[0-9]+ files? failed to be linted$'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
