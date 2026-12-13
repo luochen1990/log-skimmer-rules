@@ -1,0 +1,20 @@
+# samples: github.com/haskell/cabal/2026-12-11/48789938508-150044397627-Validate-old-ghcs-8.0.2-failure.log.gz
+# 锚: cabal-testsuite 运行器 (cabal-tests) 的失败判词 `UNEXPECTED FAIL: <test>` — 测试框架自身
+# 文案, 任何跑 cabal-testsuite 的仓同构; 成功侧只有 `N tests, ... 0 unexpected fails, ...` 汇总行
+# 无本行。before 1 带出该汇总行 (含 unexpected/flaky 计数); after 3 的 `Failed with exit code N
+# after T: ...` / `Total time so far` / `<suite> failed after T` 是 cabal 仓 CI 脚本行, 仅作上下文
+# 不锚。全语料 4F/0S。
+id: cabal-testsuite-unexpected-fail
+title: 'cabal-testsuite 意外失败 (UNEXPECTED FAIL: <test>)'
+tool: cabal
+category: test
+intent: failure
+confidence: high
+context: { before: 1, after: 3 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?UNEXPECTED FAIL: \S'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
