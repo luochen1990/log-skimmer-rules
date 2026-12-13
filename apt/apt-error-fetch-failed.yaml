@@ -1,0 +1,21 @@
+# samples: github.com/libuv/libuv/2026-12-11/48880628451-150320919813-build-mingw-x86_64-failure.log.gz
+# 锚: apt ≥3.0 (Ubuntu 26.04 runner) 全词前缀形态 `Error: Failed to fetch <url> <code> ...` /
+# `Error: The repository '<repo>' is no longer signed.` — 与 E: 前缀兄弟规则 apt-fetch-failed
+# (其 batch3 扩展 ①) 同语义同族, apt 3.x 把 E:/W: 换成全词前缀后旧锚不命中; 命名沿
+# apt-error-package-not-found 先例。apt-get update 取索引失败 (镜像 403 / 签名失效) 即完整失败
+# 证据, 成功侧 update 正常不打 Error 行。before 1 带出 `Reading package lists...`。
+# 全语料: Error: 形态 2 行仅本样本 1F/0S (E: 形态 68F 已由 apt-fetch-failed 覆盖)。
+id: apt-error-fetch-failed
+title: 'apt 3.x 索引获取失败 (Error: Failed to fetch | repository is no longer signed)'
+tool: apt
+category: deps
+intent: failure
+confidence: high
+context: { before: 1, after: 0 }
+patterns:
+  - regex: "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Error: (?:Failed to fetch |The repository '.+' is no longer signed\\.)"
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0

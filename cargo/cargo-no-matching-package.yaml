@@ -1,0 +1,21 @@
+# samples: github.com/starship/starship/2026-12-12/48929352665-150487517401-Compile-failure.log.gz
+# 锚: cargo 依赖解析判词 `error: no matching package named `<n>` found` (依赖声明指向的包在
+# 指定来源不存在 — 本样本 gix 的 path 依赖指向开发者本机路径) — cargo 自身文案, 任何仓同构;
+# 扩展 `location searched: <来源>` / `required by package <...>` 诊断行, 其余行闭块。
+# ANSI 容忍同 cargo-version-conflict; 成功侧 cargo 不打 error: 头。全语料 1F/0S。
+id: cargo-no-matching-package
+title: 'cargo 依赖包不存在 (error: no matching package named X found)'
+tool: cargo
+category: deps
+intent: failure
+confidence: high
+context: { before: 0, after: 0 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*error(?:\x1b\[[0-9;]*m)*:(?:\x1b\[[0-9;]*m)* no matching package named '
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*(location searched: |required by package )'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
