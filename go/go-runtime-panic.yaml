@@ -1,0 +1,23 @@
+# samples: github.com/google/googletest/2026-12-11/48860874243-150251124743-Linux-Clang-libstdc++-Bazel----failure.log.gz
+# 锚: Go 运行时 panic 头 `panic: runtime error: ...` — 任何 Go 程序崩溃的同构签名 (本样本 bazelisk
+# 解析 LTS 版本列表时 nil 解引用, 转储帧 github.com/bazelbuild/bazelisk/); 后续 `[signal SIG...]` 与
+# goroutine 转储 (goroutine 头 / 帧 `\t<file>.go:N +0x..` / 调用 `<pkg>.<fn>(..)` / created by /
+# 空行) 按形态 loop 扩展, 非转储行 (`##[error]` 等) 闭块。成功侧无 panic 头 (go test 捕获的 panic
+# 不打运行时头)。before 1 带出触发行 (`WARN: Could not parse version: gcloud`)。全语料 1F/0S。
+id: go-runtime-panic
+title: 'Go 运行时 panic (panic: runtime error: ... + goroutine 转储)'
+tool: go
+category: infra
+intent: failure
+confidence: high
+context: { before: 1, after: 2 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?panic: runtime error: '
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\[signal SIG[A-Z0-9]+: '
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\s*|goroutine [0-9]+ \[[a-z ]+\]:|\t\S+\.go:[0-9]+(?: \+0x[0-9a-f]+)?|\S+\.\S+\(.*\)|created by \S+ in goroutine [0-9]+)$'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
