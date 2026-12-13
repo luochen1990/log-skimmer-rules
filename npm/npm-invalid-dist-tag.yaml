@@ -1,0 +1,21 @@
+# samples: github.com/honojs/hono/2026-12-12/48977480865-150642188774-publish-to-npm-failure.log.gz
+# 形态: npm publish / stage publish 的 dist-tag 校验失败 —「npm error Tag name must not be a
+# valid SemVer range: v4」(`--tag v4` 被拒: 合法 semver 范围作 dist-tag 会遮蔽版本解析)。
+# npm>=10「npm error」前缀族的新文案族: 与 npm-network-error (ENNNNN) / npm-config-error
+# (EUNKNOWNCONFIG) / npm-missing-script / npm-tlog-entry-error 同前缀不同族, 此处锚文案本身。
+# 成功侧 publish 不打印任何「npm error」行 (全语料 FP 扫描: 该文案 1 failure / 0 success)。
+# context.after=1 带出 debug-0.log 路径行。
+id: npm-invalid-dist-tag
+title: 'npm publish dist-tag 非法 (Tag name must not be a valid SemVer range)'
+tool: npm
+category: config
+intent: failure
+confidence: high
+context: {before: 0, after: 1}
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?npm error Tag name must not be a valid SemVer range'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
