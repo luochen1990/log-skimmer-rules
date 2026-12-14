@@ -1,0 +1,22 @@
+# samples: github.com/nlohmann/json/2026-12-13/49111484499-151108883825-clang-(20.1.8)-failure.log.gz
+# 锚: gcc/clang 诊断头的 Windows 盘符路径形态 `<X>:\path with spaces\file:<l>:<c>: (fatal )?error: `
+# — 既有 gcc-clang-diagnostic-error 锚的路径段 `[^: ]+` 排除冒号与空格, 盘符冒号 (C: / D:)
+# 一刀切掉全部 Windows 绝对路径诊断 (LLVM/mingw on Windows 形态)。路径段改 `[A-Za-z]:\\[^:]+`
+# (盘符后到行号冒号前, 含空格); 扩展链与原规则同构 (note/warning 盘符路径诊断 /
+# In file included from / 源码 gutter / caret gutter / 链尾汇总), warning 仅作扩展不作锚。
+# 全语料 rg 扫描: 盘符路径 error 诊断 8 文件 24 处, 全 failure, 0 success。
+id: gcc-clang-diagnostic-error-winpath
+title: 'gcc/clang 编译诊断链 — Windows 盘符路径 (C:\path\file:l:c: error 锚 + note/gutter/汇总扩展)'
+tool: gcc-clang
+category: typecheck
+intent: failure
+confidence: medium
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(#[0-9]+ [0-9.]+ )?[A-Za-z]:\\[^:]+:[0-9]+:[0-9]+: (fatal )?error: '
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(#[0-9]+ [0-9.]+ )?([A-Za-z]:\\[^:]+:[0-9]+:[0-9]+: (note|warning|fatal error|error): |In file included from | *[0-9]+ *\|| *\|[\s^~]+|[0-9]+ errors? generated\. ?$|compilation terminated\. ?$|fatal error: )'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0

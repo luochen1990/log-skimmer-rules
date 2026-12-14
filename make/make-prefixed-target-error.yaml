@@ -1,0 +1,19 @@
+# samples: github.com/nlohmann/json/2026-12-13/49111484499-151108883825-clang-(20.1.8)-failure.log.gz
+# 锚: 带前缀的 GNU make 目标失败行 `mingw32-make[N]: *** [Makefile:l: target] Error N` /
+# `gmake[N]: *** [...] Error N` — 既有 make-target-error 锚只认裸 `make[N]:` (其头注释已记
+# mingw32-make 前缀语料未现), MSYS2/mingw 与 BSD/macOS 的 make 别名前缀不命中。同为 make
+# 递归构建失败逐级上浮 (make[2]→make[1]→mingw32-make), 单行块; `Waiting for unfinished
+# jobs` 无 `Error N` 尾, 不命中。全语料 rg 扫描: 9 文件 54 处 (nlohmann/json, bitcoin), 全 failure。
+id: make-prefixed-target-error
+title: 'make 目标失败行 — 前缀变体 (mingw32-make[N]/gmake[N]: *** [target] Error N)'
+tool: make
+category: build
+intent: failure
+confidence: medium
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(mingw32-make|gmake)(\[[0-9]+\])?: \*\*\* \[[^]]+\] Error [0-9]+'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
