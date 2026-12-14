@@ -1,0 +1,19 @@
+# samples: github.com/vapor/vapor/2026-12-13/49094540552-151018404484-unit-tests---api-breakage-failure.log.gz
+# 锚: swift-api-digester (Swift 工具链 API 兼容性检查器, 对比基线 ABI 描述) 的破坏性变更判词
+# `<unknown>:0: error: API breakage: <变更描述> [#api-digester-breaking-change]` —
+# 工具签名 = `error: API breakage: ` + 行尾诊断分类标签; 位置段为 `<unknown>:0:` (ABI 对比
+# 诊断无源位置), 正则容忍任意 `path:l:c: ` 前缀。有破坏即 error (job 随之失败), 成功 job
+# 只打 `No breaking changes detected`。全语料 rg 扫描: 2 文件 12 处, 全 failure, 0 success。
+id: swift-api-digester-breaking-change
+title: 'swift-api-digester 破坏性变更 (error: API breakage: ... [#api-digester-breaking-change])'
+tool: swift
+category: unknown
+intent: failure
+confidence: medium
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(\S+:[0-9]+(:[0-9]+)?: )?error: API breakage: .*\[#api-digester-breaking-change\]'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
