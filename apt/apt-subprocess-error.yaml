@@ -1,0 +1,18 @@
+# samples: github.com/uutils/coreutils/2026-12-13/49152728355-151203095994-Run-GNU-tests-(native)-failure.log.gz
+# 锚: apt 对子进程失败的收尾判词 `E: Sub-process /usr/bin/dpkg returned an error code (2)` —
+# apt 工具签名, apt-get install/update 经 dpkg/apt-key/gpgv/method 子进程失败时的通用收尾
+# (退出码括注)。既有 apt 规则锚 fetch/package 定位词法面, 不含此形。单行块; 真因在前
+# (dpkg 判词由 dpkg-* 规则就近提取, 相邻块 A5 合并)。全语料 rg 扫描: 1 文件 1 处, failure, 0 success。
+id: apt-subprocess-error
+title: 'apt 子进程失败收尾 (E: Sub-process /usr/bin/<tool> returned an error code (N))'
+tool: apt
+category: deps
+intent: failure
+confidence: medium
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?E: Sub-process /[^ ]+ returned an error code \([0-9]+\)'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
