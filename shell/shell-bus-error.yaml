@@ -1,0 +1,19 @@
+# samples: github.com/sharkdp/bat/2026-12-13/49148284133-151189033853-i686-unknown-linux-gnu-(ubuntu-failure.log.gz (L550)
+# 锚: bash 前台作业致命信号通知的 SIGBUS 变体 `<script>: line N: <PID> Bus error` —
+# 与 shell-segmentation-fault 同族 (bash job control 判词, 跨仓通形), 本样本为
+# `cargo install cross` 进程 SIGBUS 崩溃 (job exit 135)。既有规则锚 Segmentation fault
+# 不含此变体; 其他信号名 (Killed/Aborted/...) 语料未现, 不预写 (证据驱动)。
+# 全语料 rg 扫描: 1 文件 1 处, failure, 0 success。行内匹配容忍 GHA 时间戳前缀。
+id: shell-bus-error
+title: 'bash 作业 SIGBUS 通知 (script: line N: PID Bus error)'
+tool: shell
+category: infra
+intent: failure
+confidence: medium
+patterns:
+  - regex: ': line [0-9]+: +[0-9]+ Bus error'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0

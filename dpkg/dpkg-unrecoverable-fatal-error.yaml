@@ -1,0 +1,21 @@
+# samples: github.com/uutils/coreutils/2026-12-13/49152728355-151203095994-Run-GNU-tests-(native)-failure.log.gz
+# 锚: dpkg 致命中止判词 `dpkg: unrecoverable fatal error, aborting:` — dpkg 工具签名, 次行
+# 缩进细节给出具体包与系统错误 (本样本: `loading files list file for package
+# 'adwaita-icon-theme': cannot read /var/lib/dpkg/info/...list (Input/output error)` —
+# runner 磁盘 I/O 故障)。与 dpkg-error-processing (单包处理失败, 可继续) 不同, 此为 dpkg
+# 整体中止。after=3 带出缩进细节行与 apt 收尾行 (`E: Sub-process /usr/bin/dpkg returned
+# an error code (2)`, 由 apt-subprocess-error 规则同块合并)。全语料 rg 扫描: 1 文件 1 处, failure。
+id: dpkg-unrecoverable-fatal-error
+title: 'dpkg 致命中止 (dpkg: unrecoverable fatal error, aborting: + 缩进细节)'
+tool: dpkg
+category: infra
+intent: failure
+confidence: medium
+context: { before: 0, after: 3 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?dpkg: unrecoverable fatal error, aborting:'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
