@@ -1,0 +1,23 @@
+# samples: github.com/ant-design/ant-design/2026-12-14/49273529183-151597644310-visual-diff-snapshot-(3-3)-failure.log.gz
+# 形态: puppeteer 浏览器二进制不可用, 三判词同族 (puppeteer / @puppeteer/browsers 自带文案, 跨仓同形):
+#   ① install 脚本 `Error: ERROR: Failed to set up chrome v<ver>! Set "PUPPETEER_SKIP_DOWNLOAD" env variable to skip download.`
+#   ② 终判 `Browser download failed Error: Failed to download one or more browsers.`
+#   ③ 运行期 `Could not find Chrome (ver. <ver>). This can occur if either` (实测嵌在 jest-environment-puppeteer 的
+#      `Error: Jest: Got error running globalSetup - ..., reason: ...` 行内, 故此项行内匹配)。
+# 不锚裸 PUPPETEER_SKIP_DOWNLOAD (成功侧 env 回显 `PUPPETEER_SKIP_DOWNLOAD: true` 命中, vuejs/core 2 个 success 样本实测)。
+# loop 吞栈帧 / [cause] / Provider / 编号提示行。全语料三判词各 1 failure / 0 success。
+id: puppeteer-browser-download-failed
+title: 'puppeteer 浏览器下载/定位失败 (Failed to set up chrome v... / Browser download failed / Could not find Chrome (ver. ...))'
+tool: puppeteer
+category: infra
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:Error: ERROR: Failed to set up \S+ v\S+! Set "PUPPETEER_SKIP_DOWNLOAD" env variable to skip download\.|Browser download failed Error: Failed to download one or more browsers\.|.*Could not find (?:Chrome|Chrome Headless Shell|Chromium) \(ver\. \S+\)\. This can occur if either)'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\s+at (?:async )?\S|\s*\[cause\]: |\s+- \S+Provider: |\s+[12]\. )'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
