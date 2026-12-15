@@ -1,0 +1,21 @@
+# samples: github.com/sebastianbergmann/phpunit/2026-12-14/49229089311-151448568615-Build-PHAR-failure.log.gz
+# 锚: Phing (Ant 移植) 默认 logger 的终判行 `BUILD FAILED` — 独占整行无后缀, 与 gradle `BUILD FAILED in <dur>` /
+# msbuild `** BUILD FAILED **` 词法面不相交 (既有规则均不命中本行, phpunit 样本 skim 实测)。loop 扩展紧随的 build.xml
+# 定位行 `<path>/build.xml:<line>: <msg>` (`The following error occurred while executing this line:` / `exec returned: N`)。
+# 注: Ant / Buck2 亦打印裸 `BUILD FAILED` (dtolnay/cxx Buck2 样本实测), 命中不损 FN, tool 维度按样本仓归 phing。
+# 全语料 2 failure / 0 success。不扩展 `Total time:` (gradle 成功侧同形)。
+id: phing-build-failed
+title: 'Phing 构建失败终判 (BUILD FAILED + build.xml:<line>: ...)'
+tool: phing
+category: build
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?BUILD FAILED$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\S+\.xml:[0-9]+: .*$'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
