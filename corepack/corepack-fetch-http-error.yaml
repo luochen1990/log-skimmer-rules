@@ -1,0 +1,20 @@
+# samples: github.com/vercel/next.js/2026-12-14/49267403489-151577141366-test-next-swc-wasi---build-failure.log.gz
+# 形态: corepack 代取 yarn/pnpm 发行包被 registry 拒答 — corepack 报告器固定文案 `Internal Error: Server answered
+# with HTTP <code> when performing the request to <url>; for troubleshooting help, see https://github.com/nodejs/corepack#troubleshooting`
+# (Error 字样红色 ANSI 包裹, 锚按色码可选容忍)。锚取整行: 泛 `Internal Error: ` 前缀非独占 (vapor DecodingError / rollup 自打
+# 脚本同形, 均非 corepack)。loop 吞 4 空格缩进 JS 栈帧。全语料 1 failure / 0 success。
+id: corepack-fetch-http-error
+title: 'corepack 拉取包管理器被 registry 拒答 (Internal Error: Server answered with HTTP N when performing the request to ...)'
+tool: corepack
+category: infra
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*Internal Error(?:\x1b\[[0-9;]*m)*: Server answered with HTTP [0-9]+ when performing the request to \S+; for troubleshooting help, see https://github\.com/nodejs/corepack#troubleshooting$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?    at \S.*'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
