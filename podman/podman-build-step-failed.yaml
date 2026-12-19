@@ -1,0 +1,18 @@
+# samples: github.com/rails/rails/2026-12-18/50357094709-155349193876-rails-new-docker-failure.log.gz, github.com/coreos/rpm-ostree/2026-12-15/49633818852-152874789566-compose-rootfs-tests-failure.log.gz
+# 锚: podman build (buildah) 的步骤失败总判词 `Error: building at STEP "<指令>": ...` — 任一 STEP 失败时
+# buildah 的收尾行 (跨仓同形: rails rails-new-docker / rpm-ostree compose-rootfs-tests), 根因正文在上方
+# (RUN 步骤的命令输出, 由工具侧规则分层提取), 本规则是构建系统侧总判词; 与 docker-build-failed (buildkit `ERROR: failed to solve`) 同层不同工具; 全语料 7F/0S。
+id: podman-build-step-failed
+title: 'podman build 步骤失败总判词 (Error: building at STEP "<指令>": ...)'
+tool: podman
+category: build
+confidence: high
+intent: failure
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Error: building at STEP "'
+context: { before: 0, after: 0 }
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0

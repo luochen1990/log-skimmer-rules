@@ -1,0 +1,20 @@
+# samples: github.com/symfony/symfony/2026-12-18/50379055508-155426215661-Verify-Packages-failure.log.gz, github.com/bitcoin/bitcoin/2026-12-18/50376488194-155416697924-Windows-native,-fuzz,-clang-cl-failure.log.gz
+# 锚: `fatal: unable to access '<url>':` 后接 curl 传输层超时/断连族 — `SSL connection timeout` (TLS 握手超时) /
+# `Failed to connect to <host>:<port> after N ms: ...` (curl 新版 host:port 形态; 旧版 `port N` 形态归
+# git-http-connect-failed) / `Empty reply from server`。与 git-http-connect-failed / git-http-access-denied
+# 同锚头、尾部字符级互斥 (加性扩展)。语料普查 2026-12-19: SSL 20F/0S, host:port 2F/0S, Empty reply 1F/0S;
+# 刻意不收 `Connection timed out after N ms` (12F/1S) 与 `50x` (3F/1S) — success 侧在场, FP 免疫优先; before 2 带出触发的 git 命令行。
+id: git-http-transport-failed
+title: 'git HTTP 传输失败 (fatal: unable to access + SSL connection timeout / Failed to connect host:port after N ms / Empty reply)'
+tool: git
+category: infra
+confidence: high
+intent: failure
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(##\[error\])?fatal: unable to access ''[^'']+'': (SSL connection timeout|Failed to connect to \S+:[0-9]+ after [0-9]+ ms|Empty reply from server)'
+context: { before: 2, after: 0 }
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
