@@ -1,0 +1,20 @@
+# samples: github.com/openssl/openssl/2026-12-19/50432532671-155609293510-check-valgrind-suppressions-failure.log.gz
+# 形态: valgrind --gen-suppressions 错误抑制模板 — 锚 `<insert_a_suppression_name_here>`, 扩展吃 `<tool>:<kind>`
+# 与 `fun:<栈帧>` (栈帧即错误位置); 每条未抑制的内存错误各打印一份, 仅 valgrind 报错时出现 (success 0 命中)。
+# 样本经 parse_valgrind_suppressions.sh 转储 (无 ==pid== 前缀), 原生输出带前缀, 锚与扩展均容忍。
+id: valgrind-suppression-template
+title: 'valgrind 错误抑制模板 (<insert_a_suppression_name_here> + Memcheck: + fun: 栈帧)'
+tool: valgrind
+category: unknown
+intent: failure
+confidence: medium
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:==[0-9]+== )?\s*<insert_a_suppression_name_here>\s*$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:==[0-9]+== )?\s*(?:Memcheck|Helgrind|DRD|Ptrcheck):[A-Za-z0-9]+\s*$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:==[0-9]+== )?\s*fun:\S'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0

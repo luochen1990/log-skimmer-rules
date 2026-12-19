@@ -1,0 +1,16 @@
+# samples: github.com/astral-sh/ruff/2026-12-19/50417932093-155560869236-ecosystem-failure.log.gz
+# 形态: ecosystem-analyzer 生态项目克隆失败判词 `Failed to clone <owner/repo>: <git 报错>` (样本: fatal:
+# unable to access ... SSL connection timeout) — 结果摘要段内的工具签名行, 跨仓同构; 语料 success 0 命中。
+id: ecosystem-analyzer-clone-failed
+title: 'ecosystem-analyzer 项目克隆失败 (Failed to clone <owner/repo>: <git error>)'
+tool: ecosystem-analyzer
+category: infra
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Failed to clone [A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+: '
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
