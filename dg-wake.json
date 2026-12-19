@@ -1,0 +1,533 @@
+{
+  "run_id": 50470979086,
+  "samples": [
+    {
+      "candidates": [
+        {
+          "line_no": 1516,
+          "text": "2026-12-19T00:35:44.1925991Z   if-no-files-found: error"
+        },
+        {
+          "line_no": 1540,
+          "text": "2026-12-19T00:35:44.1941008Z   CACHE_ON_FAILURE: false"
+        },
+        {
+          "line_no": 1567,
+          "text": "2026-12-19T00:35:44.9277331Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 1587,
+          "text": "2026-12-19T00:35:44.9280930Z   CACHE_ON_FAILURE: false"
+        },
+        {
+          "line_no": 1600,
+          "text": "2026-12-19T00:35:44.9469822Z   if-no-files-found: error"
+        },
+        {
+          "line_no": 1624,
+          "text": "2026-12-19T00:35:44.9474036Z   CACHE_ON_FAILURE: false"
+        },
+        {
+          "line_no": 1638,
+          "text": "2026-12-19T00:35:45.6248712Z ##[group]Run if grep -q \"project error\" ecosystem-result; then"
+        },
+        {
+          "line_no": 1639,
+          "text": "2026-12-19T00:35:45.6249163Z \u001b[36;1mif grep -q \"project error\" ecosystem-result; then\u001b[0m"
+        },
+        {
+          "line_no": 1642,
+          "text": "2026-12-19T00:35:45.6259292Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 1662,
+          "text": "2026-12-19T00:35:45.6262948Z   CACHE_ON_FAILURE: false"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/astral-sh/ruff",
+      "sample": "github.com/astral-sh/ruff/2026-12-19/50417932093-155560869236-ecosystem-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 179,
+          "text": "The wordwrap template filter raised an exception when its width argument was non-numeric (e.g. \"abc\") or not positive (0 or negative), which can crash template rendering when the width comes from a co…"
+        },
+        {
+          "line_no": 197,
+          "text": "2026-12-18T22:02:54.8589910Z   PR_TITLE: Fixed #37637 -- Made wordwrap fail silently on invalid widths."
+        },
+        {
+          "line_no": 206,
+          "text": "2026-12-18T22:02:57.7865066Z ##[warning]PR #22499 has 1 failure(s) and 0 warning(s), adding comment with details."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/django/django",
+      "sample": "github.com/django/django/2026-12-18/50397669632-155491718020-Run-Quality-Checks-on-a-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 32,
+          "text": "2026-12-18T23:52:14.7583905Z ##[group]Run failed=false"
+        },
+        {
+          "line_no": 33,
+          "text": "2026-12-18T23:52:14.7584639Z \u001b[36;1mfailed=false\u001b[0m"
+        },
+        {
+          "line_no": 37,
+          "text": "2026-12-18T23:52:14.7587950Z \u001b[36;1m  if [[ \"$result\" == \"failure\" || \"$result\" == \"cancelled\" ]]; then\u001b[0m"
+        },
+        {
+          "line_no": 38,
+          "text": "2026-12-18T23:52:14.7588927Z \u001b[36;1m    echo \"❌ Job '$name' was: $result\"\u001b[0m"
+        },
+        {
+          "line_no": 39,
+          "text": "2026-12-18T23:52:14.7589682Z \u001b[36;1m    failed=true\u001b[0m"
+        },
+        {
+          "line_no": 44,
+          "text": "2026-12-18T23:52:14.7593283Z \u001b[36;1mif [[ \"$failed\" == \"true\" ]]; then\u001b[0m"
+        },
+        {
+          "line_no": 47,
+          "text": "2026-12-18T23:52:14.7983375Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 113,
+          "text": "    \"result\": \"failure\","
+        },
+        {
+          "line_no": 144,
+          "text": "2026-12-18T23:52:14.9032295Z ❌ Job 'test' was: failure"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/erlang/otp",
+      "sample": "github.com/erlang/otp/2026-12-18/50401520612-155546082803-Ruleset-Checker-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 32,
+          "text": "2026-12-19T01:57:39.5121185Z ##[group]Run failed=false"
+        },
+        {
+          "line_no": 33,
+          "text": "2026-12-19T01:57:39.5121827Z \u001b[36;1mfailed=false\u001b[0m"
+        },
+        {
+          "line_no": 37,
+          "text": "2026-12-19T01:57:39.5124538Z \u001b[36;1m  if [[ \"$result\" == \"failure\" || \"$result\" == \"cancelled\" ]]; then\u001b[0m"
+        },
+        {
+          "line_no": 38,
+          "text": "2026-12-19T01:57:39.5125295Z \u001b[36;1m    echo \"❌ Job '$name' was: $result\"\u001b[0m"
+        },
+        {
+          "line_no": 39,
+          "text": "2026-12-19T01:57:39.5126244Z \u001b[36;1m    failed=true\u001b[0m"
+        },
+        {
+          "line_no": 44,
+          "text": "2026-12-19T01:57:39.5129205Z \u001b[36;1mif [[ \"$failed\" == \"true\" ]]; then\u001b[0m"
+        },
+        {
+          "line_no": 47,
+          "text": "2026-12-19T01:57:39.5719776Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 113,
+          "text": "    \"result\": \"failure\","
+        },
+        {
+          "line_no": 144,
+          "text": "2026-12-19T01:57:39.6858656Z ❌ Job 'test' was: failure"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/erlang/otp",
+      "sample": "github.com/erlang/otp/2026-12-19/50418508226-155595964949-Ruleset-Checker-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 590,
+          "text": "2026-12-19T03:02:05.0130125Z [added] engine/src/flutter/testing/smoke_test_failure/BUILD.bazel"
+        },
+        {
+          "line_no": 838,
+          "text": "2026-12-19T03:02:06.8372938Z   if-no-files-found: error"
+        },
+        {
+          "line_no": 856,
+          "text": "2026-12-19T03:02:07.6054682Z ##[group]Run echo \"Error: Code changes detected during the current code freeze.\""
+        },
+        {
+          "line_no": 857,
+          "text": "2026-12-19T03:02:07.6055271Z \u001b[36;1mecho \"Error: Code changes detected during the current code freeze.\"\u001b[0m"
+        },
+        {
+          "line_no": 863,
+          "text": "2026-12-19T03:02:07.6154125Z Error: Code changes detected during the current code freeze."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/flutter/flutter",
+      "sample": "github.com/flutter/flutter/2026-12-19/50435121838-155617755720-Check-Code-Freeze-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 158,
+          "text": "2026-12-19T02:24:36.1840539Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/haskell/cabal",
+      "sample": "github.com/haskell/cabal/2026-12-19/50431395374-155605522167-typos-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 162,
+          "text": "2026-12-19T01:52:36.8149364Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 184,
+          "text": "2026-12-19T01:52:36.9524462Z * Immediate connect fail for 2a04:4e42:5::347: Network is unreachable"
+        },
+        {
+          "line_no": 730,
+          "text": "2026-12-19T01:52:59.0014573Z ❌ Found 1 duplicate maintainers between HM and nixpkgs:"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/nix-community/home-manager",
+      "sample": "github.com/nix-community/home-manager/2026-12-19/50428010579-155594246059-validate-maintainers-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 6503,
+          "text": "2026-12-19T02:39:17.7502430Z \ttest/mfail/v3name-test-bin-mfail.o \\"
+        },
+        {
+          "line_no": 6510,
+          "text": "2026-12-19T02:39:17.7506685Z \ttest/mfail/x509-test-bin-mfail.o \\"
+        },
+        {
+          "line_no": 6516,
+          "text": "2026-12-19T02:39:17.7510093Z \ttest/mfail/x509v3-test-bin-mfail.o \\"
+        },
+        {
+          "line_no": 6906,
+          "text": "2026-12-19T02:39:17.7732946Z rm -f test/quic_memfail_test"
+        },
+        {
+          "line_no": 6913,
+          "text": "2026-12-19T02:39:17.7736814Z \t-o test/quic_memfail_test \\"
+        },
+        {
+          "line_no": 6914,
+          "text": "2026-12-19T02:39:17.7737390Z \ttest/quic_memfail_test-bin-quic_memfail_test.o \\"
+        },
+        {
+          "line_no": 7433,
+          "text": "2026-12-19T03:08:39.2792783Z [03:08:39] 30-test_pairwise_fail.t .................. skipped: These tests are unsupported in a non fips build"
+        },
+        {
+          "line_no": 7580,
+          "text": "2026-12-19T03:30:59.7805296Z [03:30:59] 90-test_fatalerr.t ....................... ok     1765 ms ( 0.02 usr  0.01 sys +  3.71 cusr  0.22 csys =  3.96 CPU)"
+        },
+        {
+          "line_no": 7583,
+          "text": "2026-12-19T03:31:01.0563273Z [03:31:01] 90-test_memfail.t ........................ skipped: requires allocfail-tests to be enabled"
+        },
+        {
+          "line_no": 7586,
+          "text": "2026-12-19T03:31:06.1002891Z [03:31:06] 90-test_quic_memfail.t ................... ok     4128 ms ( 0.03 usr  0.00 sys +  3.97 cusr  0.14 csys =  4.14 CPU)"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/openssl/openssl",
+      "sample": "github.com/openssl/openssl/2026-12-19/50432532671-155609293510-check-valgrind-suppressions-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 250,
+          "text": "2026-12-19T01:21:51.7106719Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 493,
+          "text": "2026-12-19T01:21:52.4690905Z   - /home/runner/_work/pnpm/pnpm/pnpr/crates/error/Cargo.toml"
+        },
+        {
+          "line_no": 530,
+          "text": "2026-12-19T01:21:52.6031253Z   CACHE_ON_FAILURE: false"
+        },
+        {
+          "line_no": 571,
+          "text": "2026-12-19T01:21:54.4129530Z   CACHE_ON_FAILURE: false"
+        },
+        {
+          "line_no": 597,
+          "text": "2026-12-19T01:21:54.4171357Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        },
+        {
+          "line_no": 602,
+          "text": "2026-12-19T01:21:54.4172094Z   CACHE_ON_FAILURE: false"
+        },
+        {
+          "line_no": 620,
+          "text": "2026-12-19T01:21:54.4394156Z   CACHE_ON_FAILURE: false"
+        },
+        {
+          "line_no": 661,
+          "text": "2026-12-19T01:27:00.2064940Z Error:   × check out https://github.com/pnpm/libsql at ab8a7516c7d32d6fdd0f68d59956c6233f9f11d4"
+        },
+        {
+          "line_no": 662,
+          "text": "2026-12-19T01:27:00.2066039Z   ╰─▶ `git fetch` failed (exit status: 128): fatal: unable to access 'https://github.com/pnpm/libsql/': SSL connection timeout"
+        },
+        {
+          "line_no": 686,
+          "text": "2026-12-19T01:27:00.4047007Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/pnpm/pnpm",
+      "sample": "github.com/pnpm/pnpm/2026-12-19/50424643664-155583158057-Rust-CI---Doc---ubuntu-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 6960,
+          "text": "2026-12-19T02:52:26.9245863Z     '- Failed: both non-edge and edge\\n' +"
+        },
+        {
+          "line_no": 6962,
+          "text": "2026-12-19T02:52:26.9246760Z     '- [Failed run](https://github.com/qdrant/qdrant/actions/runs/50429610301)\\n' +"
+        },
+        {
+          "line_no": 6965,
+          "text": "2026-12-19T02:52:26.9249086Z     'Reproduce (build with `--features \"service_debug edge-verify\" --profile perf`; add `--edge-verify` if the edge pass failed):\\n' +"
+        },
+        {
+          "line_no": 6978,
+          "text": "2026-12-19T02:52:26.9253994Z     'Note: this issue is reused for every nightly failure, so the details above describe the\\n' +"
+        },
+        {
+          "line_no": 6979,
+          "text": "2026-12-19T02:52:26.9254823Z     '**latest** one only. Consecutive failures are often unrelated bugs; check the linked run.\\n',"
+        },
+        {
+          "line_no": 6980,
+          "text": "2026-12-19T02:52:26.9255429Z   title: 'Nightly model testing failure'"
+        },
+        {
+          "line_no": 6982,
+          "text": "2026-12-19T02:52:26.9256626Z ℹ  info      Fetching issues with title \"Nightly model testing failure\""
+        },
+        {
+          "line_no": 6983,
+          "text": "2026-12-19T02:52:26.9374014Z (node:262972) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead.…"
+        },
+        {
+          "line_no": 6984,
+          "text": "2026-12-19T02:52:27.3999166Z ℹ  info      Updating existing issue Nightly model testing failure#11777: https://github.com/qdrant/qdrant/issues/11777"
+        },
+        {
+          "line_no": 6986,
+          "text": "2026-12-19T02:52:28.1107358Z ✔  success   Updated issue Nightly model testing failure#11777: https://github.com/qdrant/qdrant/issues/11777"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info",
+        "rust-test-panic"
+      ],
+      "repo": "github.com/qdrant/qdrant",
+      "sample": "github.com/qdrant/qdrant/2026-12-19/50429610301-155599503936-model-testing-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 807,
+          "text": "2026-12-19T00:44:42.6716848Z --- SKIPPED: D:\\a\\phpunit\\phpunit\\tests\\end-to-end\\property-based-testing\\runner-api-test-case-context-issue-error-handler-of-caller.phpt"
+        },
+        {
+          "line_no": 852,
+          "text": "2026-12-19T00:44:42.6733594Z --- SKIPPED: D:\\a\\phpunit\\phpunit\\tests\\end-to-end\\property-based-testing\\runner-api-class-hooks-after-last-test-method-failed.phpt"
+        },
+        {
+          "line_no": 870,
+          "text": "2026-12-19T00:44:42.6741560Z --- SKIPPED: D:\\a\\phpunit\\phpunit\\tests\\end-to-end\\property-based-testing\\runner-api-finish-after-last-test-method-failed.phpt"
+        },
+        {
+          "line_no": 888,
+          "text": "2026-12-19T00:44:42.6747746Z --- SKIPPED: D:\\a\\phpunit\\phpunit\\tests\\end-to-end\\property-based-testing\\runner-api-error-handler-of-project.phpt"
+        },
+        {
+          "line_no": 912,
+          "text": "2026-12-19T00:44:42.6756922Z --- SKIPPED: D:\\a\\phpunit\\phpunit\\tests\\end-to-end\\property-based-testing\\runner-api-warning-while-booting-without-failing.phpt"
+        },
+        {
+          "line_no": 933,
+          "text": "2026-12-19T00:44:42.6763944Z --- SKIPPED: D:\\a\\phpunit\\phpunit\\tests\\end-to-end\\property-based-testing\\runner-api-error-handler-of-caller-restored.phpt"
+        },
+        {
+          "line_no": 948,
+          "text": "2026-12-19T00:44:42.6769990Z --- SKIPPED: D:\\a\\phpunit\\phpunit\\tests\\end-to-end\\property-based-testing\\runner-api-error-handler-of-caller.phpt"
+        },
+        {
+          "line_no": 987,
+          "text": "2026-12-19T00:44:42.6784547Z --- SKIPPED: D:\\a\\phpunit\\phpunit\\tests\\end-to-end\\parallel\\stop-on\\stop-on-failure-log-junit.phpt"
+        },
+        {
+          "line_no": 1010,
+          "text": "2026-12-19T00:44:42.6793128Z Shell exit code: 1"
+        },
+        {
+          "line_no": 1011,
+          "text": "2026-12-19T00:44:42.6793424Z Tests: 2041 run, 1897 assertions, 1 failed, 144 skipped"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/sebastianbergmann/phpunit",
+      "sample": "github.com/sebastianbergmann/phpunit/2026-12-19/50418965530-155564160715-PHPUnit-main,-PHP-8.7,-Windows-failure.log.gz"
+    },
+    {
+      "candidates": [],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/sharkdp/bat",
+      "sample": "github.com/sharkdp/bat/2026-12-16/49790297281-153395843117-Check-for-changelog-entry-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 223,
+          "text": "2026-12-18T22:51:44.3816558Z \u001b[36;1m\"intl.error_level=0\" >> php.ini\u001b[0m"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/symfony/symfony",
+      "sample": "github.com/symfony/symfony/2026-12-18/50405229253-155517565450-x86---minimal-exts---lowest-ph-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 211,
+          "text": "2026-12-19T02:09:00.7638142Z Error: GET /repos/vercel/next.js/actions/runs/50425114998/attempts/2/jobs?per_page=100&page=1 failed with 502 (remaining=29998, resource=core, reset=1797649729/2026-12-19T…"
+        },
+        {
+          "line_no": 212,
+          "text": "2026-12-19T02:09:00.7639128Z   \"message\": \"Server Error\""
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/vercel/next.js",
+      "sample": "github.com/vercel/next.js/2026-12-19/50429703001-155599818412-Comment-on-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 215,
+          "text": "2026-12-19T02:20:23.6073743Z Error: GET /repos/vercel/next.js/actions/runs/50423019022/attempts/2/jobs?per_page=100&page=1 failed with 502 (remaining=29978, resource=core, reset=1797649729/2026-12-19T…"
+        },
+        {
+          "line_no": 216,
+          "text": "2026-12-19T02:20:23.6075202Z   \"message\": \"Server Error\""
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/vercel/next.js",
+      "sample": "github.com/vercel/next.js/2026-12-19/50430919095-155603904781-Comment-on-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 154,
+          "text": "2026-12-19T02:32:42.8645188Z ##[group]Run set -euo pipefail"
+        },
+        {
+          "line_no": 155,
+          "text": "2026-12-19T02:32:42.8646059Z \u001b[36;1mset -euo pipefail\u001b[0m"
+        },
+        {
+          "line_no": 196,
+          "text": "2026-12-19T03:02:43.3077591Z Preview tarball for commit ba79658ca8c76969db54615357f0722e942781dc was not published within 30m 0s (last response: not published yet). The tarball is published by the \"up…"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/vercel/next.js",
+      "sample": "github.com/vercel/next.js/2026-12-19/50432174661-155608275631-Wait-for-preview-tarball-failure.log.gz"
+    }
+  ]
+}
