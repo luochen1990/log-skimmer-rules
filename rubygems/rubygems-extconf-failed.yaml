@@ -1,0 +1,18 @@
+# samples: github.com/rails/rails/2026-12-18/50357094709-155349193876-rails-new-docker-failure.log.gz (+3 同 job 同形: 50357243048 / 50358169244 / 50364774446)
+# 锚: mkmf configure 失败判词 `*** extconf.rb failed ***` (extconf.rb 找不到所需库/头文件; after 3 带出 Could not create Makefile 判词正文)
+# libraries and/or headers` 判词正文。与 rubygems-native-ext-build-error (总判词) / -ext-build-exit-code
+# (退出码 + 根因回看) 互为分层; 全语料 4F/0S。
+id: rubygems-extconf-failed
+title: 'rubygems 原生扩展 extconf 配置失败 (*** extconf.rb failed *** + Could not create Makefile)'
+tool: rubygems
+category: build
+confidence: high
+intent: failure
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\*\*\* extconf\.rb failed \*\*\*'
+context: { before: 0, after: 3 }
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
