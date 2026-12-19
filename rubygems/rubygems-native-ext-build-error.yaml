@@ -1,0 +1,18 @@
+# samples: github.com/rails/rails/2026-12-18/50357094709-155349193876-rails-new-docker-failure.log.gz (+3 同 job 同形: 50357243048 / 50358169244 / 50364774446)
+# 锚: RubyGems 原生扩展构建总判词 `Gem::Ext::BuildError: ERROR: Failed to build gem native extension.` —
+# 锚后 after 4 带出 `current directory:` 扩展源码路径 (定位哪个 gem)。gem/bundle install 遇 native ext 构建失败时 RubyGems 必打 (跨仓: 任何带 C 扩展的 gem 在缺
+# 根因正文由 rubygems-extconf-failed / rubygems-ext-build-exit-code 分层提取; 全语料 4F/0S。
+id: rubygems-native-ext-build-error
+title: 'rubygems 原生扩展构建失败总判词 (Gem::Ext::BuildError: ERROR: Failed to build gem native extension)'
+tool: rubygems
+category: build
+confidence: high
+intent: failure
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Gem::Ext::BuildError: ERROR: Failed to build gem native extension\.'
+context: { before: 0, after: 4 }
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
