@@ -1,0 +1,19 @@
+# samples: github.com/sebastianbergmann/phpunit/2026-12-19/50418965530-155564160715-PHPUnit-main,-PHP-8.7,-Windows-failure.log.gz
+# 形态: 结果清单失败条目头 `--- FAILURE: <目标>` (样本为 phpt 条目, 后随缩进的断言措辞 / diff / 栈), 缩进与
+# 空行 loop 吞到下一个顶格行 (`FAILURES (...)` / 下一条目) 止。既有 phpunit 规则锚清单头/横幅/顶格
+# `Failed asserting`, 在此缩进形态未命中; SKIPPED/PASSED 变体不入锚 (成功侧可出现, 语料 success 0 命中)。
+id: phpunit-compact-failure-entry
+title: 'PHPUnit 结果清单失败条目 (--- FAILURE: <target>)'
+tool: phpunit
+category: test
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?--- FAILURE: \S+'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\s*$|\s+\S)'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
