@@ -1,18 +1,22 @@
 # samples: github.com/vuejs/core/2026-12-19/50531905226-155920090693-continuous-release-failure.log.gz
-# 锚: pkg-pr-new CLI publish 失败判词 `Publishing failed (<HTTP status>): <registry 响应体>`
-# (packages/cli/index.ts console.error 直出, 响应体单行 JSON 全在锚行)。成功侧同构行
-# `<pkg>@<sha> was already published on ...` / `skipping ... private` 不入锚 — 语料 ant-design build
-# + vuejs/core ×5 failure 命中, success 0 命中。常见 409 = 同 commit 重跑 (previews immutable)。
+# 锚: pkg-pr-new (`pnpx pkg-pr-new publish`) 的发布失败判词 `Publishing failed (<status>): <registry 错误体 JSON>`
+# — pkg.pr.new registry 返回非 2xx 时由 pkg-pr-new 发布逻辑抛出 (样本: 409 「Package already exists
+# for @vue/compiler-core@<sha>. Commit previews are immutable.」— 同一 commit 重跑发布不可变预览包)。
+# 跨仓工具签名: 任何仓用 pkg-pr-new 发 PR 预览包的 workflow 基可出现 (语料: ant-design build ×1 +
+# vuejs/core continuous-release ×5 失败样本同形); 成功侧同构行不存在 — 全语料 5 个 pkg-pr-new 成功
+# 样本 (honojs ×3 / vuejs/core / astro) 零命中, 「Publishing failed」按构造只在非 2xx 响应时打印。
+# 单行块; 锚定 `Publishing failed (NNN): ` 前缀即止 — 状态码与 JSON 错误体 (含包名/版本/原因) 不进
+# 正则, 跨 registry 错误类型稳态; 时间戳后容忍 0..N 个 ANSI 序列 (同 github-actions-raw-error-command)。
 id: pkg-pr-new-publish-failed
-title: 'pkg-pr-new publish 失败 (Publishing failed (status): body)'
+title: 'pkg-pr-new 发布失败 (Publishing failed (NNN): <registry 错误体>)'
 tool: pkg-pr-new
-category: unknown
+category: deps
 intent: failure
 confidence: high
 patterns:
-  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Publishing failed \([0-9]{3}\): '
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*Publishing failed \([0-9]+\): '
 kind: signal
 attribution:
   contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
-  generated-by: {harness: dg-responder, model: glm-5.4}
-  adapter-version: 0.1.0
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: dg-responder-v2
