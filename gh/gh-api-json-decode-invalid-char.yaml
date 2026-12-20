@@ -1,0 +1,25 @@
+# samples: github.com/dotnet/aspnetcore/2026-12-20/50618533885-156190679433-orchestrate---dispatch-failure.log.gz (L185)
+# 形态: gh CLI (go-gh) 对 API 响应体做 JSON 解码失败时透传的 Go encoding/json 错误行
+#   `invalid character 'S' looking for beginning of value` — 服务端返回非 JSON 文本
+#   (非 HTML 页) 而非 JSON 时的根因行, 任何 `gh api` 消费方的 CI 均透传此句 (本样本:
+#   PR docs check 编排器首个 `gh api ... --jq` 调用即中止, 其前零脚本输出)。
+# 与兄弟规则 gh-api-non-json-response (锚 `invalid character '<' ...`, HTML 哨兵) 同句不同
+# 哨兵字符: 本规则泛化到任意非 '<' 可打印字符, 字符类显式排除 '<' 使两条锚面不相交
+# (RE2 无 lookahead, 以字符类负向实现)。同族其他形态均为行中/缩进, 行首锚天然免疫:
+#   - moby `msg="Error decoding log file" error="invalid character 's' ..."` (行中)
+#   - viper `    codec_test.go:85: decoding failed as expected: invalid character 'i' ...` (缩进, 成功侧)
+# 全语料该句 3 文件命中均 failure, 行首独立形态仅本样本; 成功路径不打印 (错误路径专属)。
+# 单行即完整证据。
+id: gh-api-json-decode-invalid-char
+title: 'gh API 响应非 JSON (invalid character ''X'' looking for beginning of value, 非 HTML 哨兵泛化形)'
+tool: gh
+category: infra
+intent: failure
+confidence: medium
+patterns:
+  - regex: "^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?invalid character '[^'<]' looking for beginning of value"
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: dg-responder-v2
