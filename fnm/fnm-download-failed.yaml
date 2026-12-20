@@ -1,0 +1,20 @@
+# samples: github.com/vercel/next.js/2026-12-19/50538414807-155941453861-test-turbopack-dev-(6-7)---bui-failure.log.gz
+# 形态: fnm (Fast Node Manager) 安装 Node 发行版下载失败判词 `error: Can't download the requested binary: <传输错误>`
+# — fnm install 下载器 thiserror 派生文案 (src/commands/install.rs: #[error("Can't download the requested binary: {}", source)]),
+# 任一镜像/网络故障 (本样本: error sending request for url (https://nodejs.org/dist/v20.9.0/node-v20.9.0-linux-arm64.tar.xz)) 即打印并非零退出。
+# 跨仓工具签名: 任何 workflow 内联安装 fnm 或经 Schniz/fnm-action 装 Node 的仓均可出现; 成功侧同构行不存在 —
+# 全语料 1617 样本仅本样本命中 (next.js 同 job 其余样本 `Installing Node vX (arch)` 后正常装完)。
+# 单行块; 锚定 `error: Can't download the requested binary: ` 前缀即止, URL/传输错误细节不进正则 (跨错误类型稳态)。
+id: fnm-download-failed
+title: "fnm Node 发行版下载失败 (error: Can't download the requested binary: ...)"
+tool: fnm
+category: deps
+intent: failure
+confidence: high
+patterns:
+  - regex: "^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?error: Can't download the requested binary: "
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: dg-responder-v2
