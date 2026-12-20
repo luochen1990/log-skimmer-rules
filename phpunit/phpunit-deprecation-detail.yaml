@@ -1,0 +1,21 @@
+# samples: github.com/laravel/framework/2026-12-19/50521741005-155888422845-PHP-8.5---PHPUnit-12.5.8---pre-failure.log.gz
+# 形态: PHPUnit issue 详情头 `N test triggered N PHP deprecation:` (warning/notice/PHPUnit deprecation 同构),
+# 后随 `N) file:line` + 消息 + `Triggered by:` + 触发用例 — 顶格/缩进混排, 状态机不便连续扩展,
+# context.after=9 带出。既有 phpunit 规则锚失败清单头/横幅/断言措辞, 此形态 (无 FAILURES!/ERRORS!)
+# 全未命中。intent=warning: 致败与否取决于 --fail-on-deprecation (本样本因该旗标 exit 1), 且语料
+# success 侧 PHPUnit issue 类输出常态出现 (symfony 同 job 17 次 `OK, but there were issues!`) — 作
+# failure 锚必计 FP, 与 phpunit-failure-list-header 排除 warning 变体同理; 语义亦是「将来会坏」信号。
+id: phpunit-deprecation-detail
+title: 'PHPUnit issue 详情头 (N test triggered N PHP deprecation/warning/notice:)'
+tool: phpunit
+category: test
+intent: warning
+confidence: high
+context: {before: 0, after: 9}
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?[1-9][0-9]* tests? triggered [1-9][0-9]* (?:PHP |PHPUnit )?(?:deprecations?|warnings?|notices?|errors?):'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
