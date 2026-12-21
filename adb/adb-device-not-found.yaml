@@ -1,0 +1,19 @@
+# samples: github.com/uutils/coreutils/2026-12-21/50781231860-156707856788-Checksum-and-wc-tests-(API-37.-failure.log.gz
+# 锚: Android platform-tools adb 的目标设备缺席判词 `adb: device '<serial>' not found` / `error: device '<serial>' not
+# found` — adb 自带文案, 任何仓在 CI 驱动模拟器/真机同构 (本拍: 模拟器 `Emulator booted.` 后即失联, 仓脚本
+# `failed to launch termux`)。只认 not found, 不认 `adb: device offline` (启动轮询瞬态, 成功侧同构: mockito android
+# success 93 行 adb 输出中 offline ×5 / not found ×0); 行首锚定排除 emulator-runner 的 `WARNING | adb command ...` 引用行。
+# 语料无第二 android 失败样本, confidence=medium。
+id: adb-device-not-found
+title: "adb 目标设备缺席 (adb: device '<serial>' not found)"
+tool: adb
+category: infra
+intent: failure
+confidence: medium
+patterns:
+  - regex: "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:adb: |error: )device '\\S+' not found"
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
