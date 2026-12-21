@@ -11,11 +11,11 @@ category: unknown
 intent: failure
 confidence: high
 patterns:
-  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:!! *)?Script .+ returned with error code [0-9]+\s*$'
-  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:!! *|Script \S+ was called via \S+)'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:!! *)?Script .+ returned with error code [0-9]+\\s*$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:!! *|Script \\S+ was called via \\S+)'
     loop: true
 kind: signal
 attribution:
-  contributor: 'LuoChen <2309868+luoche19900@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
   generated-by: { harness: dg-responder, model: glm-5.4 }
   adapter-version: 0.1.0
