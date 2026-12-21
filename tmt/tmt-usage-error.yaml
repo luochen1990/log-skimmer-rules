@@ -1,0 +1,20 @@
+# samples: github.com/openssl/openssl/2026-12-21/50808451821-156800215985-test-(nss)-failure.log.gz
+# (+ test-(gnutls) 50812550170 / 50815746592 同形) 锚: tmt (click CLI) 用法错误固定提示 `Try 'tmt <subcmd> --help'
+# for help.` — click 在 Usage 块后印此行, 再空行 + `Error: <原因>` (本拍 `No such option: --feeling-safe`: workflow
+# 传了 runner 上 tmt 版本不认的选项)。锚取 tmt 专名行而非泛 `Error: No such option` (click 通用, 成功侧
+# `cmd --new || cmd --old` 回退脚本可撞); context 带出前 1 行 Usage 与后 2 行 (空行 + Error 原因)。
+# 全语料: 3 failure / 0 success。
+id: tmt-usage-error
+title: 'tmt 命令行用法错误 (Try tmt --help for help / Error: No such option)'
+tool: tmt
+category: config
+intent: failure
+confidence: high
+patterns:
+  - regex: "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Try 'tmt [^']+' for help"
+kind: signal
+context: { before: 1, after: 2 }
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
