@@ -1,0 +1,21 @@
+# samples: github.com/denoland/deno/2026-12-22/51089503307-157756518236-npm-test-(windows-latest)-failure.log.gz,
+#   github.com/denoland/deno/2026-12-22/51093623815-157770924926-npm-test-(windows-latest)-failure.log.gz
+# 形态: Windows cmd.exe 的 Win32 ERROR_PATH_NOT_FOUND 回显 `The system cannot find the path
+# specified.` — 经 .cmd shim (npx/npm) 启动缺失目标时由 cmd 打印后 exit 1, 是 Windows job
+# 常见的"静默"失败签名 (无工具名无栈)。语料旁证: tailwindlabs/tailwindcss 2026-12-09
+# Windows upgrade (npx bun install 同文)。成功侧语料 1615 样本零命中 (探测类调用惯例重定向
+# stderr); 全行锚定 (句点收尾) 以排除同前缀变体文案。文案通用性 (cmd 自身输出) 由 lint
+# FP 断言兜底。
+id: cmd-path-not-found
+title: cmd.exe 路径不存在 (The system cannot find the path specified.)
+tool: cmd
+category: infra
+intent: failure
+confidence: medium
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?The system cannot find the path specified\.$'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: dg-responder-v2
