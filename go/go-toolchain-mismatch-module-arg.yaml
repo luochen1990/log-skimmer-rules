@@ -1,0 +1,19 @@
+# samples: github.com/grafana/loki/2026-12-21/50832908387-156884527614-check---golangciLint-failure.log.gz
+# 锚: `go run|install <pkg>@<query>` 模块参数形态的工具链版本不匹配 —
+# `go: <pkg>@<query>: <module>@<ver> requires go >= X (running go Y; GOTOOLCHAIN=...)`。
+# 既有 go-toolchain-mismatch 只锚 `go.mod requires go >=` 形态; 本形态多出 `<pkg>@<query>: ` 上下文前缀。
+# 要求 `(running go ` 尾缀: 区分成功侧同构的信息行 `requires go >= X; switching to goY` (自动切换, 非致命;
+# 语料 helm-charts 实证)。行内锚 (证据可被 faillint/docker 等宿主前缀包裹), 与 go-toolchain-mismatch 同理不锚 ^。
+id: go-toolchain-mismatch-module-arg
+title: 'go 工具链版本不匹配 (go run/install pkg@version: module requires go >= X)'
+tool: go
+category: build
+intent: failure
+confidence: high
+patterns:
+  - regex: 'go: \S+@\S+: \S+@v[0-9]\S* requires go >= \S+ \(running go '
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
