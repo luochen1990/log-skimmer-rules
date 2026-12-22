@@ -1,0 +1,24 @@
+# samples: github.com/astral-sh/ruff/2026-12-21/50865691774-157000369628-publish-report---publish-failure.log.gz
+# astral-sh/github-actions/simple-token-service (GitHub OIDC → GitHub App installation token 交换 action)
+# 的终态失败行。该 action 顶层 catch 只 `console.error(error.message)` + `process.exitCode = 1`
+# (不走 core.setFailed) — runner 因此不打 ##[error] 注解, 平台安全网规则结构性失明; 本样本
+# 全日志唯一失败证据即此裸消息行 (publish-report job, key-value-store/get 内嵌调用)。
+# 锚 = common.js requestJson 的失败消息族 (源码 @114670ce 核对, 无 retry — 行在场 ⟺ 终态失败):
+#   `${description} request failed`              (fetch 异常/超时, 样本形态)
+#   `${description} request failed (${status})`  (非 2xx)
+#   `${description} response was not valid JSON`
+# description ∈ {OIDC token, token exchange} (main.js 两处调用标签)。整行锚定 (`$` 收尾,
+# 后缀仅容忍三位 HTTP 状态) — 第三方工具的同前缀重试行 ("... failed, retrying") 不命中, FP 免疫。
+id: simple-token-service-request-failed
+title: 'simple-token-service OIDC/exchange 请求失败 (裸 error.message 行, 无 ##[error] 注解)'
+tool: simple-token-service
+category: infra
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:OIDC token|token exchange) (?:request failed(?: \([0-9]{3}\))?|response was not valid JSON)$'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, fn-responder/glm-5.4)'
+  generated-by: {harness: fn-responder, model: glm-5.4}
+  adapter-version: 0.1.0
