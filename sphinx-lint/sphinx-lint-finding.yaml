@@ -1,0 +1,17 @@
+# samples: github.com/scikit-learn/scikit-learn/2026-12-23/51327964208-158567557921-Lint-failure.log.gz, github.com/scikit-learn/scikit-learn/2026-12-23/51328198959-158568360096-Lint-failure.log.gz
+# 锚: sphinx-lint 诊断行 `<path>:<line>: <message> (<check-id>)` (file:line 定位 + 行尾连字符 check-id 括注,
+# 样本 trailing-whitespace / missing-final-newline) — 工具自身签名 (非仓守卫文案), 任何仓的 `sphinx-lint`
+# 步骤命中均同形 (django docs 作业亦运行该工具); 全语料 2 failure / 0 success; 既有 sphinx 目录仅 sphinx-build 三规则, 不覆盖。
+id: sphinx-lint-finding
+title: 'sphinx-lint 诊断行 (path:line: message (check-id))'
+tool: sphinx-lint
+category: lint
+intent: failure
+confidence: medium
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\S+\.(?:rst|po|md):[0-9]+: .+ \([a-z]+(?:-[a-z]+)+\)$'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0

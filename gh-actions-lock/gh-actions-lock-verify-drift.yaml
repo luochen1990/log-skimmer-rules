@@ -1,0 +1,19 @@
+# samples: github.com/scikit-learn/scikit-learn/2026-12-23/51301773353-158478374320-verify-actions-lock-failure.log.gz
+# 锚: gh-actions-lock `--verify` 发现可修复差异时的收尾提示 `Re-run without --verify to apply fixes.` — 仅 verify
+# 模式有漂移时打印 (成功侧不出现), 工具自身签名 (与 gh-actions-lock-token-not-found 的缺 token 判词同工具、
+# 不同失败形态); context.before 10 回看 `✗ Unused lockfile entry` / 容器基镜像未钉住等差异明细, after 1 带 `Run log:` 路径。
+# 全语料 1 failure / 0 success。
+id: gh-actions-lock-verify-drift
+title: gh-actions-lock 锁文件漂移 (--verify 发现可修复差异)
+tool: gh-actions-lock
+category: config
+intent: failure
+confidence: medium
+context: { before: 10, after: 1 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Re-run without --verify to apply fixes\.$'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
