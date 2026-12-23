@@ -1,0 +1,18 @@
+# samples: github.com/symfony/symfony/2026-12-23/51343361434-158620035347-x86---minimal-exts---lowest-ph-failure.log.gz
+# 锚: Zend 内存管理器分配失败判词 `Can't initialize heap` (Zend/zend_alloc.c zend_mm_chunk_alloc 失败时 stderr
+# 直写, 进程随即死亡; Windows 构建附 `: [0x<Win32 码>] <系统消息>` 后缀, 样本 0x1e7 Attempt to access invalid address)
+# — PHP 引擎自身签名, 与仓无关 (样本: symfony Windows 并行 runner 下 Uid 组件 php 进程启动即崩, runner 打
+# `KO src\Symfony/Component/Uid`, 其余组件全 OK); 全语料 1 failure / 0 success; 无 `PHP Fatal error:` 前缀, 既有 php 规则不命中。
+id: php-heap-init-failed
+title: "PHP Zend 内存管理器初始化失败 (Can't initialize heap)"
+tool: php
+category: infra
+intent: failure
+confidence: medium
+patterns:
+  - regex: "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Can't initialize heap"
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
