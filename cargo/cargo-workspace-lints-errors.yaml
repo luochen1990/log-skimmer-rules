@@ -1,0 +1,19 @@
+# samples: github.com/oven-sh/bun/2026-12-23/51320954976-158543763371-mordant-tests-failure.log.gz
+# 锚: `[workspace.lints]` deny 下 cargo 对 lint 错误的汇总判词 `error: the workspace lints generated N error(s)`
+# (cargo clippy 在工作区 lint 表生效时对诊断的收尾, 随后 exit 101) — Rust 工具链签名, 仅失败侧出现; 本形态无
+# `could not compile` 行 (lint 汇总先于编译收尾), 且 clippy lint 错误无 error[E...] 码 (rustc-error-tree 锚不命中)。
+# context.before 10 回看 clippy 诊断块 (`-->` 定位 / `= help:` / `= note: reported by `<lint>``)。全语料 1 failure / 0 success。
+id: cargo-workspace-lints-errors
+title: cargo 工作区 lint 错误汇总 (the workspace lints generated N error(s))
+tool: cargo
+category: lint
+intent: failure
+confidence: medium
+context: { before: 10, after: 0 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*error(?:\x1b\[[0-9;]*m)*: the workspace lints generated [0-9]+ errors?'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
