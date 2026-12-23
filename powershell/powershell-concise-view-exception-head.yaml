@@ -1,0 +1,20 @@
+# samples: github.com/openssl/openssl/2026-12-23/51303694937-158484923491-msys2-mingw64-(UCRT64,-gcc,-mi-failure.log.gz
+# 锚: pwsh 7 ConciseView 异常头 `<Type>Exception: <script>.ps1:<line>` (样本为 ParentContainsErrorRecordException,
+# 红色着色, 行中嵌 ANSI) — .NET 方法调用异常 (WebClient.DownloadFile 404) 经 ErrorRecord 包装后的头行;
+# 既有多词 cmdlet 头 `<Verb>-<Noun>: ...ps1:N` (powershell-concise-view-error) 与裸 `Exception: ...ps1:N`
+# (powershell-error-record) 两形均不命中本形。后续 `Line |` / 源码行 / `| Exception calling ...` 由
+# context.after 6 带出; 全语料 1 failure / 0 success。
+id: powershell-concise-view-exception-head
+title: 'PowerShell 7 ConciseView 异常头 (<Type>Exception: <script>.ps1:<line>)'
+tool: powershell
+category: unknown
+intent: failure
+confidence: medium
+context: { before: 0, after: 6 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*[A-Za-z]+Exception: (?:\x1b\[[0-9;]*m)*\S+\.ps1:[0-9]+'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
