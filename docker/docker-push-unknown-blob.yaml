@@ -1,0 +1,20 @@
+# samples: github.com/erlang/otp/2026-12-23/51205675294-158159397331-Update-base-Erlang-OTP-build-i-failure.log.gz
+# 锚: docker push 的 daemon 侧 registry 错误收尾裸行 `unknown blob` — 推送镜像层到 registry (本样本 ghcr.io)
+# 时 daemon 报 blob 未知 (registry 侧 blob 挂载/校验失败), docker CLI 无工具名无栈, 以 exit 1 收尾。
+# docker 自身文案, 任何仓的 docker push CI 均可出现 (ghcr/dockerhub 推送瞬态故障的通用症状);
+# 与 docker-registry-pull-failed (拉取侧 Error response / httpReadSeeker) 互补, 本规则收推送侧。
+# 全语料 1619 样本扫描: 1 failure / 0 success (push 头 `The push refers to repository` 成功侧 1 样本零命中);
+# 裸行全行锚定 (排除行内引用), 语料仅单样本, confidence=medium。
+id: docker-push-unknown-blob
+title: 'docker push 推送失败判词 (unknown blob 裸行)'
+tool: docker
+category: infra
+intent: failure
+confidence: medium
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?unknown blob$'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
