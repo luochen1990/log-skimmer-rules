@@ -1,0 +1,22 @@
+# samples: github.com/grafana/loki/2026-12-23/51459168327-159058879717-check---lintFiles-failure.log.gz,
+#   github.com/grafana/loki/2026-12-23/51460302135-159058826807-check---testPushPackage-failure.log.gz
+# 形态: `go install <pkg>@<ver>` 的目标模块声明的 go 版本高于本地工具链且 GOTOOLCHAIN=local 时,
+# go 拒绝安装 — `go: <pkg>@<ver>: <module>@<ver> requires go >= X (running go Y; GOTOOLCHAIN=local)`。
+# 既有 go-toolchain-mismatch 只锚 go.mod 形态 (`go: go.mod requires go >= `), 本形态主语是模块路径
+# @版本, 不命中 — 同族补盲。`(running go …; GOTOOLCHAIN=…)` 尾缀为失败形态专属: 自动切换工具链的
+# 成功路径文案是 `… requires go >= X; switching to goX.Y.Z` (无该尾缀), 成功侧按构造不命中。
+# 锚不带 ^ 以容忍宿主前缀 (与 go-toolchain-mismatch 同理); category 沿用同族 build。
+id: go-install-toolchain-mismatch
+title: go install 目标模块要求更高 Go 版本 (requires go >= X; running go Y)
+tool: go
+category: build
+intent: failure
+confidence: high
+context: { before: 0, after: 0 }
+patterns:
+  - regex: 'go: (?:\S+@\S+: )?\S+@\S+ requires go >= \S+ \(running go \S+; GOTOOLCHAIN=[^)]+\)'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
