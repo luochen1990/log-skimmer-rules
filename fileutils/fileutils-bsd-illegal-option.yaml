@@ -1,0 +1,26 @@
+# samples: github.com/commercialhaskell/stack/2026-12-23/51434284496-158934923546-Integration-tests-(macos-15-in-failure.log.gz,
+#          github.com/commercialhaskell/stack/2026-12-23/51434284619-158934925002-Unit-tests-(macos-latest)-failure.log.gz
+# 锚: BSD 文件工具的 getopt 用法错误族 `<tool>: illegal option -- X` (BSD libc 对未知选项的
+# 固定判词, exit 64 EX_USAGE) + `usage: <tool> ` + 缩进续行 (`       unlink [--] file`)。
+# 本簇: stack CI 脚本 `rm --force $(stack path --stack-root)/stack.sqlite3` 在 macos-15-intel /
+# macos-latest 两个 runner 同形失败 — macOS rm 的 getopt 只认短选项, `--force` 被判非法。
+# 工具签名非仓守卫文案: 任何仓的 macOS/BSD runner 脚本以不支持的长选项调用 rm/cp/mv 等
+# 均同构出现。兄弟规则 fileutils-cp-usage-error 锚 `usage: cp ` (同 BSD usage 族, 本规则
+# 覆盖其前导判词行); fileutils-cannot-access 锚 `rm: cannot ...` (GNU 存取失败族) 与本规则
+# (BSD 用法错误族) 词法面不相交。语料 1617 样本: 2 失败样本命中, success 0 命中。
+id: fileutils-bsd-illegal-option
+title: 'BSD 文件工具用法错误 (rm/cp/mv: illegal option + usage:)'
+tool: fileutils
+category: infra
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(rm|cp|mv|ln|ls|mkdir|rmdir|touch): illegal option -- \S+$'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?usage: (rm|cp|mv|ln|ls|mkdir|rmdir|touch) '
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )? +\S+ \['
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
