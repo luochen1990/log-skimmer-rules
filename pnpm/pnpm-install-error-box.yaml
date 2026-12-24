@@ -1,0 +1,24 @@
+# samples: github.com/vuejs/core/2026-12-24/51520214157-159222762596-test---unit-test-windows-failure.log.gz
+# 形态: pnpm 无错误码根行的错误框 — 锚 `Error:   × installing dependencies` (根行直接以 × 阶段名
+# 开头, 无 ERR_PNPM_* 码, pnpm-error-tree 的 `Error: ERR_PNPM_<CODE>` 锚不命中), 扩展 ① 紧随的
+# `  ╰─▶ <明细>` 因行 (同 cargo-git-checkout-failed 手法), ② 之后缩进≥2 的明细行 (loop); 空行
+# 不作扩展 (防跨块粘连)。样本: Windows runner 安装依赖时 store 文件导入失败
+# (`failed to import "D:\.pnpm-store\v11\files\..." to "D:\a\core\core\nod..."`)。
+# `Error: × / ╰─▶` 框是 cargo 新版诊断与 pnpm 共用的报告样式 — 锚按 pnpm 阶段词汇 installing
+# dependencies 收窄, 避免与 cargo-git-checkout-failed 在 cargo 行上双重命中; 全语料 1F/0S。
+id: pnpm-install-error-box
+title: 'pnpm 安装失败错误框 (无错误码: Error: × installing dependencies + ╰─▶ 明细)'
+tool: pnpm
+category: deps
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*Error:(?:\x1b\[[0-9;]*m)*\s+× installing dependencies'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)* {2,}╰─▶ '
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )? {2,}\S.*$'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0

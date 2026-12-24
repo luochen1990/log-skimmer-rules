@@ -1,0 +1,23 @@
+# samples: github.com/vercel/next.js/2026-12-24/51531755661-159259522002-Update-and-upload-Rspack-devel-failure.log.gz
+# 锚: node child_process exec/execFile (回调与 promisify 形态同文案) 在子命令非零退出时抛出的错误头
+# `Error: Command failed: <cmd>` — message 内嵌子进程 stderr (`\n<stderr>`), 错误对象自带
+# code/killed/signal/cmd/stdout/stderr 属性 (V8 inspect 展开 `{ code: 1, killed: false, ... }`);
+# 样本: `scripts/automated-update-workflow.js` 经 execFile 运行子脚本, 子脚本 stderr
+# `Error: unexpected status "error"` 由本头带出 (rspack 构建状态判词, 仓脚本抛出)。
+# 与 node-command-failed-exit (execa 形态 `Command failed with non-zero exit code N`) 同族不同
+# 签名 (`failed:` vs `failed with`), 互不重叠; stderr 体无结构前缀 (贪心扩展会越界) 不作扩展,
+# 改 context.after 带出 stderr 头与栈顶; 全语料 1F/0S。
+id: node-exec-command-failed
+title: 'node child_process 子命令失败 (Error: Command failed: <cmd> + 内嵌 stderr)'
+tool: node
+category: infra
+intent: failure
+confidence: high
+context: { after: 10 }
+patterns:
+  - regex: 'Error: Command failed: \S'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
