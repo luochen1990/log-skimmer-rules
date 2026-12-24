@@ -1,0 +1,22 @@
+# samples: github.com/haskell/haskell-language-server/2026-12-22/51001420303-157455199356-build-aarch64-mac-9141-(Build--failure.log.gz,
+#   github.com/haskell/haskell-language-server/2026-12-22/51012656893-157492573799-build-aarch64-mac-9125-(Build--failure.log.gz,
+#   github.com/haskell/haskell-language-server/2026-12-22/51012894664-157493384278-build-aarch64-mac-9103-(Build--failure.log.gz
+# 形态: 自托管 macOS runner 上陈旧 Homebrew 克隆 (master 分支) 执行 `brew install` 时 brew
+# 拒绝工作 — `Error: Homebrew's master branch is no longer supported.` + 伴生修复提示
+# `Run `brew update` to migrate to the main branch.` — Homebrew 自身文案 (无仓库标识), 任何
+# 用陈旧 .brew 克隆的自托管 runner 均可复现; 成功侧按构造不出现 (Error 文案仅在拒绝分支
+# 打印)。锚定字面前缀即止; Error 的 ANSI 包裹按既有 homebrew 规则同款容忍。
+id: homebrew-master-branch-unsupported
+title: Homebrew 拒绝陈旧 master 分支克隆 (master branch is no longer supported)
+tool: homebrew
+category: infra
+intent: failure
+confidence: high
+context: { before: 0, after: 2 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*Error(?:\x1b\[[0-9;]*m)*:(?:\x1b\[[0-9;]*m)* Homebrew''s master branch is no longer supported'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: dg-responder-v2
