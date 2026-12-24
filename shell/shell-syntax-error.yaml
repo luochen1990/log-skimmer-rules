@@ -1,0 +1,20 @@
+# samples: github.com/uutils/coreutils/2026-12-24/51556395551-159340570748-Run-GNU-tests-(SELinux)-failure.log.gz
+# 锚: bash 解析器对脚本自身的报错 `<script>: line N: syntax error near unexpected token `<tok>'`
+# — 脚本被 bash 读入即报 (exit 2), 与仓文案无关, 任何仓的 shell 构建/测试脚本均可出现;
+# 与 shell-command-not-found 共用 `<script>: line N:` 结构前缀 (同目录同族)。
+# 行首锚定 (容忍 GHA 时间戳前缀; 首字符排除空白与 ANSI, 防 ##[group]Run 脚本源码回显误撞)。
+# 全语料 1F/0S; 紧随的 `##[error]Process completed with exit code 2.` 由安全网规则带出 (相邻合并)。
+# category 打 unknown: 脚本语法错误 = 仓内代码缺陷, 十值枚举无对应桶 (infra/build 均不贴切)。
+id: shell-syntax-error
+title: 'shell 脚本语法错误 (<script>: line N: syntax error near unexpected token)'
+tool: shell
+category: unknown
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?[^\s\x1b].*?: line [0-9]+: syntax error near unexpected token'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0

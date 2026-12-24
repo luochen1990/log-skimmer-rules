@@ -1,0 +1,19 @@
+# samples: github.com/mvdan/sh/2026-12-24/51566699628-159376572157-Build-and-test-Docker-images-failure.log.gz
+# 锚: git 自身签名 `fatal: '<start-point>' is not a commit and a branch '<name>' cannot be created from it`
+# — `checkout -B <branch> <start-point>` 的起点不可解析为提交 (分支在 job 排队期间被删 / 远端 ref
+# 缺失; 样本为 Namespace runner 的 checkout 步骤), 伴随后续 `##[error]The process '/usr/bin/git'
+# failed with exit code 128`。与 git-fatal-invalid-commit-name (rev-parse 侧 Not a valid commit name)
+# 同族不同签名, 互不重叠; 任何仓的 CI 检出步骤均可出现; 全语料 1F/0S。
+id: git-checkout-start-point-not-commit
+title: 'git 检出起点非提交 (fatal: X is not a commit and a branch Y cannot be created from it)'
+tool: git
+category: infra
+confidence: high
+intent: failure
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?fatal: ''[^'']+'' is not a commit and a branch ''[^'']+'' cannot be created from it'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
