@@ -1,0 +1,19 @@
+# samples: github.com/flutter/packages/2026-12-21/50918281678-157180228294-triage-failure.log.gz
+# 锚: Go net/http 客户端传输层错误 `(Get|Post|...): "URL": net/http: ...` (TLS handshake timeout /
+# request canceled / transport connection broken 等)。gh 等 Go 工具的 API 请求失败原样透出该 Go 错误串。
+# 既有 go-http-request-failed 的网络错误关键词封闭列表 (dial tcp | context deadline exceeded |
+# connection refused) 不含 `net/http: ` 前缀形态, 本规则补位。行内锚, 同款要求双引号 URL +
+# 冒号后跟 `net/http: ` 工具签名 (成功侧不存在)。
+id: go-http-request-transport-error
+title: 'Go HTTP 请求失败 (Get "URL": net/http: TLS handshake timeout ...)'
+tool: go
+category: infra
+intent: failure
+confidence: high
+patterns:
+  - regex: '(Get|Post|Put|Patch|Head|Delete) "https?://[^"]+": net/http: '
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
