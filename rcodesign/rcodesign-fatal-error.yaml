@@ -1,0 +1,19 @@
+# samples: github.com/denoland/deno/2026-12-21/50832705086-156883937704-build-release-macos-x86_64-failure.log.gz
+# 锚: rcodesign (apple-codesign, indygreg/apple-platform-rs) main 的致命错误打印 `Error: <AppleCodesignError 顶层变体>: ...` —
+# thiserror 链式 Display 单行铺开 (实证: CMS error: Time-Stamp Protocol error: HTTP error: ... 时间戳服务器 DNS 不可达 → exit 1)。
+# `CMS error` 为语料实证变体; 其余 alternation 项取自 apple-codesign/src/error.rs 的 AppleCodesignError Display 串
+# (证书/密码/PFX/Mach-O/验证类, 均为签名致命错), 待语料实证后可增删; 通用变体 (I/O error / HTTP error / DER) 不纳入 (跨工具撞名)。
+# 行首锚 + 容忍 GHA 时间戳前缀 (rcodesign 以 step 直接运行, 无宿主包裹层)。
+id: rcodesign-fatal-error
+title: 'rcodesign 致命错误 (Error: CMS error / certificate error / no signing certificate ...)'
+tool: rcodesign
+category: build
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Error: (CMS error|certificate (?:decode )?error|PEM error|X\.509 certificate (?:parsing|handler) error|no signing certificate|incorrect password given when decrypting PFX data|error parsing PFX data|failed to find certificate satisfying requirements|problems reported during verification|binary parsing error|invalid Mach-O binary|Apple flat package error|XAR error|SecurityFramework error)(?:: |$)'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
