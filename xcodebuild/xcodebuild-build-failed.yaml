@@ -1,0 +1,26 @@
+# samples: github.com/curl/curl/2026-12-25/51691788780-159791723400-iOS,-CM-Xcode-libressl-arm64-failure.log.gz
+# 锚: xcodebuild 整体构建失败终判行 `** BUILD FAILED **` — 成功侧 `** BUILD SUCCEEDED **` 词法面不相交;
+# phing 裸 `BUILD FAILED` / msbuild `Build FAILED.` / gradle `BUILD FAILED in <dur>` 均无星号, 既有规则互不命中。
+# 扩展: 终判行与 `The following build commands failed:` 汇总头之间夹着 xcodebuild 的 `note: Run script build
+# phase ...` 与空行 (实测交错), 先 loop 吞这两类, 再顺序消费汇总头 → tab 缩进的失败命令清单 (与 note 行交错,
+# 同 loop) → `(N failure)` 计数行收尾。清单是「哪些命令失败」的索引; 真因文本由 xcodebuild-command-failed 的
+# context 带出。扩展正则全部带结构前缀 (note: / tab / 括号计数), 不会吞入无关行。
+id: xcodebuild-build-failed
+title: 'xcodebuild 构建失败终判 (** BUILD FAILED ** + 失败命令清单)'
+tool: xcodebuild
+category: build
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\*\* BUILD FAILED \*\*$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:note: .*)?$'
+    loop: true
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?The following build commands failed:$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\t.*|note: .*)?$'
+    loop: true
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\([0-9]+ failures?\)$'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
