@@ -1,0 +1,30 @@
+# samples: github.com/mvdan/sh/2026-12-24/51620975791-159556445995-test-(1.27.x,-namespace-profil-failure.log.gz
+#          github.com/mvdan/sh/2026-12-24/51621001332-159556527048-test-(1.27.x,-namespace-profil-failure.log.gz
+#          github.com/mvdan/sh/2026-12-24/51647305833-159644334586-test-(1.27.x,-namespace-profil-failure.log.gz
+# gofmt -d 漂移输出经外层 diff 包装的形态: 步骤 diff <(echo -n) <(gofmt -s -d .) 把 gofmt 的
+# unified diff 当「新增侧」再比一次, 每行带 GNU diff 的 "> " (反向包装为 "< ") 行前缀 —
+# 既有 gofmt-diff 的行首锚 (diff x.go.orig x.go) 在此形态恒不命中。锚取同前缀的 gofmt diff 头
+# "> diff x.go.orig x.go" (gofmt 对比原文件, 仅有格式差异时打印), 扩展顺序消费同前缀的
+# "--- x.go.orig" / "+++ x.go" / "@@" hunk 头, 再 loop 吞同前缀 diff 体 (- / + / 反斜杠 / 空格上下文行)。
+# 外层 hunk 头 "0a1,N" (裸行) 不作锚 — 通用 diff 产物非 gofmt 签名 (语料另见 stan 比对输出);
+# 外层 -u 包装 ("+diff ...") 无样本, 刻意不锚。
+# 全语料扫描: .orig 头形态仅上述 3 样本各 1 处, success 侧 0。
+id: gofmt-diff-wrapped
+title: 'gofmt 格式漂移 diff (外层 diff 包装: > diff x.go.orig x.go + 同前缀 unified diff 体)'
+tool: gofmt
+category: fmt
+intent: failure
+confidence: high
+context: { before: 1, after: 0 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?[<>] diff \S+\.go\.orig \S+\.go$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?[<>] --- \S+\.go\.orig$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?[<>] \+\+\+ \S+\.go$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?[<>] @@ -[0-9]+(?:,[0-9]+)? \+[0-9]+(?:,[0-9]+)? @@'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?[<>] (?:[-+\\ ].*)?$'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
