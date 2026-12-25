@@ -1,0 +1,19 @@
+# samples: github.com/moby/moby/2026-12-07/47902798964-146920028026-vm-(template:experimental-open-failure.log.gz
+# 锚: zypper install 的包不可得判词 `Package '<pkg>' not found.` / `No provider of '<pkg>' found.`
+# — 同形连续多行 (loop 贪心消费; 样本为仓库元数据失败的下游 — 无 repo 可解析依赖)。仅在
+# install 无法满足时打印, 全语料 success 侧 0 命中 (failure 6 行 / 1 样本)。
+id: zypper-package-not-found
+title: 'zypper 包不可得 (Package ... not found / No provider of ... found)'
+tool: zypper
+category: deps
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:Package ''[^'']+'' not found\.|No provider of ''[^'']+'' found\.)'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:Package ''[^'']+'' not found\.|No provider of ''[^'']+'' found\.)'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0

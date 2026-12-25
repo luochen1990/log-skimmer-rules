@@ -1,0 +1,24 @@
+# samples: github.com/moby/moby/2026-12-07/47902798964-146920028026-vm-(template:experimental-open-failure.log.gz
+# 锚: zypper refresh/install 的仓库元数据获取失败判词 `[<alias>|<url>] Failed to retrieve new
+# repository metadata.` (样本根因: Tumbleweed 镜像 repodata 文件 404 — 镜像轮换), 扩展链带出
+# `History:` + ` - File '...' not found on <url>` 明细行 (loop) 与收尾 `Some of the repositories
+# have not been refreshed because of an error.`; context.before 2 带出 `Repository '<alias>' is
+# invalid.` / `Warning: Skipping repository ...`。仅 refresh 失败时打印, 全语料 success 侧 0 命中。
+id: zypper-repo-metadata-failed
+title: 'zypper 仓库元数据获取失败 (Failed to retrieve new repository metadata)'
+tool: zypper
+category: deps
+intent: failure
+confidence: high
+context: {before: 2, after: 0}
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\[[^]|]+\|https?://[^\]]+\] Failed to retrieve new repository metadata\.'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?History:\s*$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )? - .+$'
+    loop: true
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Some of the repositories have not been refreshed because of an error\.'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
