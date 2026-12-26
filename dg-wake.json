@@ -1,0 +1,15 @@
+{
+  "run_id": 51934572344,
+  "samples": [
+    {
+      "candidates": [],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/sharkdp/bat",
+      "sample": "github.com/sharkdp/bat/2026-12-25/51857675683-160325109901-Check-for-changelog-entry-failure.log.gz"
+    }
+  ]
+}
