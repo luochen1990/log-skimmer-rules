@@ -1,0 +1,22 @@
+# samples: github.com/astral-sh/ruff/2026-12-25/51804854885-160156418365-cargo-test-(linux)-failure.log.gz,
+#          github.com/astral-sh/ruff/2026-12-25/51807033447-160163311345-cargo-test-(linux)-failure.log.gz
+# 锚: ty (astral-sh Python 类型检查器) `ty check` 诊断汇总行 `Found N diagnostics` (N>=1, 全格式恒打) —
+# before 10 带回末尾诊断块 (severity[rule]: 标题 / --> 路径:行:列 / 代码槽)。同 ruff-found-errors 手法。
+# 不锚 `error[...]/warning[...]` 诊断头 — 该 rustc 风格头与 zizmor-audit-error / cargo-deny-lint-error
+# 既有锚同形, 无法词法消歧 (会重复归因); 本 2 样本均仅 warning 级诊断即 exit 1, 汇总行 N>=1 即证据。
+# 全语料扫描: 汇总行仅见本 2 样本, success 侧 0 命中 (fastapi pre-commit `ty check ... Passed`
+# 零诊断时不打印汇总行)。
+id: ty-found-diagnostics
+title: 'ty 类型检查诊断汇总 (Found N diagnostics)'
+tool: ty
+category: typecheck
+intent: failure
+confidence: medium
+context: {before: 10, after: 0}
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Found [1-9][0-9]* diagnostics'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
