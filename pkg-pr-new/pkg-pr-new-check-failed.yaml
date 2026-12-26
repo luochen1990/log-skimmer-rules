@@ -1,0 +1,24 @@
+# samples: github.com/vuejs/core/2026-12-21/50719555785-156508394762-continuous-release-failure.log.gz
+# 锚: pkg-pr-new `publish` (continuous release 模式) 发布前 POST `<registry>/check` 的终局判词
+# `Check failed (<status>): <错误体>` — 源 0.0.96 dist/index.js: `!checkResponse.ok` → console.error +
+# process.exit(1)。registry 非 2xx 即终止, 成功侧 (check 通过后才继续构建/发布) 恒无此行 — FP 免疫按
+# 构造成立; 全语料 `Check failed (NNN): ` 仅本样本命中 (样本: pkg.pr.new Cloudflare 1101 「Worker threw
+# exception」 HTML 错误页)。与在途 #358 `pkg-pr-new-publish-failed` (`Publishing failed (NNN): `, publish
+# 端点) 互补: 本形态卡在前置 check, 走不到 publish。
+# context.before 3 回带 fetchWithRetry 固定 3 次重试的 `Server error (NNN). Retrying in Ns (attempt k/3)...`
+# 轨迹 (重试行在瞬时 5xx 后成功的日志里亦会出现, 刻意不锚); after 6 回带错误体首段 (Cloudflare 错误页
+# `<title>` 行 / JSON 错误体首行)。状态码与错误体不进正则, 跨 registry 错误类型稳态。
+id: pkg-pr-new-check-failed
+title: 'pkg-pr-new 发布前检查失败 (Check failed (NNN): <registry 错误体>)'
+tool: pkg-pr-new
+category: infra
+intent: failure
+confidence: high
+context: { before: 3, after: 6 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Check failed \([0-9]{3}\): '
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
