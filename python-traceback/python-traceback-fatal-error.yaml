@@ -1,0 +1,26 @@
+# samples: github.com/pydantic/pydantic/2026-12-25/51826436005-160224991409-core---Test-with-debug-build-(-failure.log.gz
+# 锚: CPython/PyPy faulthandler 致命错误转储首行 `Fatal Python error: <信号名>` (Segmentation fault /
+# Aborted / ...; 解释器本身崩溃, 任何跑 Python 的仓均可出现, 跨仓通形; 本样本 PyPy3.11 下 pytest
+# 用例触发, 步骤 exit 139)。既有 shell-segmentation-fault 锚 bash 作业通知, 不覆盖本形态。
+# 扩展链单 loop 贪心消费转储样板 (首个不匹配行闭合):
+#   `Stack (most recent call first, approximate line numbers):` (PyPy) /
+#   `Current thread 0x... (most recent call first):` (CPython) /
+#   `  File "...", line N in func` — 无逗号, 与常规 traceback 的 `line N, in func` 不相交,
+#   不与 python-traceback-uncaught-exception 重叠 /
+#   CPython 尾部复读的 `Fatal Python error: ... (SIG...)` 行; 允许 interspersed 空行。
+# 全语料扫描: 仅本样本命中, success 侧 0 命中 (文案按构造仅致命信号 / Py_FatalError 时打印)。
+id: python-traceback-fatal-error
+title: 'Python 解释器致命错误转储 (Fatal Python error)'
+tool: python-traceback
+category: infra
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Fatal Python error: '
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(Stack \(most recent call first|(Current thread|Thread) 0x[0-9a-fA-F]+ \(most recent call first\):|Extension modules:|\s*File ".*", line [0-9]+ in |Fatal Python error: |$)'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
