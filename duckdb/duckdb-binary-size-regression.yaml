@@ -1,0 +1,23 @@
+# samples: github.com/duckdb/duckdb/2026-12-25/51846500152-160293233740-regression---Regression-Tests-failure.log.gz
+# 形态: duckdb CI 脚本 scripts/regression_test_extension_size.py (Regression Tests job) 的扩展二进制
+# 体积回归门横幅 `Binary size regression check failed:` + 逐工件明细
+# (` - Artifact '<ext>' was bigger than expected N` / `   - old size: N` / `   - new size: N`, 多工件
+# 重复单元)。成功侧逐工件 `- checking '<ext>': old size=..., new_size=...` 之后无横幅 (exit 0) —
+# 横幅按构造仅在回归时打印; 全语料扫描仅本样本命中, success 侧 0 命中。
+# 扩展链单 loop 贪心消费明细 (含 interspersed 空行), 首个不匹配行 (`##[error]`) 闭合。
+# 同目录先例: duckdb-plan-cost-regression (同为 duckdb CI 回归门脚本的横幅锚)。
+id: duckdb-binary-size-regression
+title: 'duckdb 扩展二进制体积回归门 (Binary size regression check failed)'
+tool: duckdb
+category: test
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Binary size regression check failed:$'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?( - Artifact ''[A-Za-z0-9_.+-]+'' was bigger than expected [0-9]+|   - (old|new) size: [0-9]+)?$'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
