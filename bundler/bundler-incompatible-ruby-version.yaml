@@ -1,0 +1,23 @@
+# samples: github.com/rails/rails/2026-12-26/52024486021-160856191469-Devcontainer-smoke-test-failure.log.gz
+#         github.com/rails/rails/2026-12-27/52033631429-160885733907-Devcontainer-smoke-test-failure.log.gz
+# 锚: Bundler 安装前兼容性预检判词 `<gem full_name> requires ruby version <req>, which is incompatible
+# with the current version, <ver>` — lib/bundler/installer.rb ensure_specs_are_compatible! 对锁定 spec 的
+# required_ruby_version / required_rubygems_version 与运行时不符时 raise InstallError (exit 5), 任何用
+# Bundler 的仓在 Ruby 版本与锁文件漂移时均会出现 (rubygems 变体同形)。行经 Bundler word_wrap 80 列折行,
+# 折点随 gem 名长度漂移 → 锚只取首行 `<full_name> requires ruby(?:gems)? version`, 扩展消费尾行
+# `is incompatible with the current version, <ver>` (容忍折行落点差异); 成功侧无同构行。
+id: bundler-incompatible-ruby-version
+title: 'bundler 锁定 spec 与当前 Ruby 版本不兼容 (requires ruby version ... which is incompatible with the current version)'
+tool: bundler
+category: deps
+confidence: high
+intent: failure
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\S+ requires ruby(?:gems)? version '
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(.* )?is incompatible with the current version, \S+$'
+context: { before: 0, after: 1 }
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
