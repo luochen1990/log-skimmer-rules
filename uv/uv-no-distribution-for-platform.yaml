@@ -1,0 +1,22 @@
+# samples: github.com/fastapi/fastapi/2026-12-27/52107342684-161122156171-test-(windows-latest,-3.15t,-n-failure.log.gz
+# 形态: uv (astral-sh/uv) 解析器在目标平台 (解释器 × ABI × OS) 找不到可用分发时的终止错误
+# `error: Distribution `<req>` can't be installed because it doesn't have a source distribution or
+# wheel for the current platform` — 典型触发: 冷门解释器 (Windows × freethreaded 3.15t) 撞上仅有
+# 窄平台 wheel 的依赖 (本样本 pywin32)。单行块即完整证据 (uv 随即非零退出); context.before=3
+# 带出 uv 环境行 (`Using CPython ... interpreter at:` / `Resolved N packages`), 仅扩输出不扩
+# 状态机。锚取 uv 文案全句, 与既有 uv-require-hashes-unpinned (锚 `In --require-hashes mode`)
+# 不相交; 成功侧按构造不出现 (该文案仅在解析失败路径打印), 语料 1586 样本仅本样本命中。
+id: uv-no-distribution-for-platform
+title: uv 解析失败 — 依赖无当前平台的源码分发或 wheel (can't be installed ... for the current platform)
+tool: uv
+category: deps
+intent: failure
+confidence: high
+context: { before: 3, after: 0 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?error: Distribution `[^`]+` can''t be installed because it doesn''t have a source distribution or wheel for the current platform'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: dg-responder-v2
