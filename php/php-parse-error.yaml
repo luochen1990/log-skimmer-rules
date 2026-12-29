@@ -1,0 +1,21 @@
+# samples: github.com/composer/composer/2026-12-28/52386100029-162038593363-CI-(7.2,-locked,-ubuntu-latest-failure.log.gz,
+#          github.com/composer/composer/2026-12-28/52386100093-162038593057-PHPStan-(7.2,-false)-failure.log.gz,
+#          github.com/composer/composer/2026-12-28/52386100130-162038592702-Lint-(7.2)-failure.log.gz
+# 锚: PHP 解释器编译期语法错误 `(PHP )?Parse error: ` — 任何 php / php -l / composer 脚本遇到非法 PHP 文件时同形打印
+# (E_PARSE 通道文案), 进程随即 exit 255。CLI 双通道 (log_errors + display_errors) 重复报告为相邻的 `PHP Parse error:`
+# 与 `Parse error:` 两行, 各自成锚各自成块。扩展透传 `php -l` 收尾行 `Errors parsing <file>`。既有 php-fatal-error 锚
+# `Fatal error:` 不覆盖本形态。全语料 FP 扫描 3 failure / 0 success。
+id: php-parse-error
+title: 'PHP 编译期语法错误 ((PHP )?Parse error: ...)'
+tool: php
+category: build
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(PHP )?Parse error: '
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Errors parsing \S+'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
