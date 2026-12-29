@@ -1,0 +1,20 @@
+# samples: github.com/curl/curl/2026-12-28/52411724496-162125151373-spellcheck,-linters,-REUSE-failure.log.gz,
+#          github.com/curl/curl/2026-12-29/52420056024-162153439019-spellcheck,-linters,-REUSE-failure.log.gz,
+#          github.com/curl/curl/2026-12-29/52426227348-162174318230-spellcheck,-linters,-REUSE-failure.log.gz
+# 锚: codespell 拼写检查判词行 `<file>:<line>: <typo> ==> <correction>` (codespell_lib 源码 f"{cfilename}:{cline}:
+# {cwrongword} ==> {crightword}"), 有拼错词才打印; 多条错误逐行连续输出, 各自成锚后 A5 合并; 容忍前导空格
+# (Fabbot 等包装器缩进透传) 与 GHA 时间戳。`==>` 配对纠错格式是 codespell 专属签名, 与 typos 纠错判词 (反引号配对)
+# 字符级不相交。curl 样本的 exit 123 是 xargs 包装对子命令非零退出的转译。全语料 FP 扫描 4 failure / 0 success。
+id: codespell-typo-found
+title: 'codespell 拼写错误判词 (file:line: typo ==> correction)'
+tool: codespell
+category: lint
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )? *\S+:[0-9]+: \S+ ==> \S+'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
