@@ -1,0 +1,19 @@
+# samples: github.com/denoland/deno/2026-12-28/52298502035-161739326573-build-release-linux-aarch64-failure.log.gz
+# 锚: AWS CLI `aws s3 cp` 传输失败行 `(upload|download) failed: <src> to <dst> An error occurred (<Code>) when calling
+# the <Op> operation: ...` — 任何用 AWS CLI 做制品/符号上传下载的仓撞上 S3 服务端或权限错误时同形 (本样本:
+# CompleteMultipartUpload InvalidPart 临时性分片错误, canary 发布 job 退出 1)。锚取传输失败前缀而非裸 botocore 文案
+# `An error occurred (...) when calling ...` (后者在捕获后继续的成功脚本里也会出现, 如 HeadObject 404 存在性探测, FP 面)。
+# 全语料 FP 扫描 1 failure / 0 success。
+id: aws-s3-transfer-failed
+title: 'AWS CLI S3 传输失败 (upload|download failed: ... An error occurred (Code) when calling the Op operation)'
+tool: aws
+category: infra
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(upload|download) failed: \S+ to \S+ An error occurred \([A-Za-z0-9_-]+\) when calling the [A-Za-z0-9]+ operation'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
