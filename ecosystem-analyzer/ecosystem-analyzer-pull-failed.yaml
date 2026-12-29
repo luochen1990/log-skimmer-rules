@@ -1,0 +1,21 @@
+# samples: github.com/astral-sh/ruff/2026-12-18/50386512998-155453569500-ecosystem-failure.log.gz,
+#          github.com/astral-sh/ruff/2026-12-18/50386514435-155453676040-ecosystem-failure.log.gz
+# 形态: ruff-ecosystem (astral-sh/ruff `python/ruff-ecosystem`, projects.py:551) 生态项目缓存已存在时走 `git pull`,
+# 失败抛 `Failed to pull: <git stderr>` (样本: fatal: unable to access '…': SSL connection timeout), 渲染进结果
+# markdown 的 ``` 代码块 (<details> 块内)。是既有 ecosystem-analyzer-clone-failed (锚 `Failed to clone <owner/repo>: `,
+# 首次 clone 路径, projects.py:439) 的同族 pull 变体 — 既有锚不命中 (pull 判词无 fullname 段)。
+# 全语料 `Failed to pull: ` 扫描 3 failure / 0 success (成功侧判词为 `✅ ecosystem check detected no … changes.`)。
+# 单行块; git stderr 不进正则 (跨错误类型稳态); 时间戳前缀可选。
+id: ecosystem-analyzer-pull-failed
+title: 'ecosystem-analyzer 项目拉取失败 (Failed to pull: <git error>)'
+tool: ecosystem-analyzer
+category: infra
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Failed to pull: '
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: dg-responder-v2
