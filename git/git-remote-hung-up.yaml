@@ -1,0 +1,20 @@
+# samples: github.com/ant-design/ant-design/2026-12-28/52303235761-161758669930-deploy-to-pages-failure.log.gz
+# 锚: git 传输层对端断连判词 `fatal: the remote end hung up unexpectedly` — send-pack/fetch-pack
+# 读 sideband 中断后 die, push/fetch/clone 通用 (样本: 镜像同步 push 到 gitee 断连, 前行
+# `send-pack: unexpected disconnect while reading sideband packet`, before 2 带出)。git 自身签名,
+# 跨仓同构; git-push-auth-failed 的锚是 could not read Username, 本行仅作其级联扩展 — 该形态下
+# 两规则命中同一级联尾行, 输出层 A5 合并, 无 FP 放大。
+id: git-remote-hung-up
+title: 'git 远端断连 (fatal: the remote end hung up unexpectedly)'
+tool: git
+category: infra
+confidence: high
+intent: failure
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(##\[error\])?fatal: the remote end hung up unexpectedly'
+context: { before: 2, after: 0 }
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, fn-responder/glm-5.4)'
+  generated-by: { harness: fn-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
