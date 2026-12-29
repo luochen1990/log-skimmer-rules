@@ -1,0 +1,21 @@
+# samples: github.com/django/django/2026-12-28/52231271153-161519435475-JavaScript-tests-failure.log.gz
+# 形态: grunt-contrib-qunit 逐用例失败块 — 「<module> > <test>...ERROR」(grunt verbose 判词后缀,
+# 成功侧同构行为「...OK」) + 紧随「>> Message: Died on test #N: …」「>>     at …」「>> Actual: …」
+# 「>> Expected: …」「>> ReferenceError: …」明细 (grunt.log.error 的「>>」前缀)。既有
+# qunit-headless-chrome-failed 只覆盖 runner 桥接/导航超时, 不覆盖用例级失败。
+# 锚 = 「...ERROR」/「...FAILED」行尾判词 (成功侧 ...OK 不命中); loop 收「>>」明细行, 下一用例行闭块。
+id: qunit-test-error
+title: 'QUnit (grunt-contrib-qunit) 用例失败 (<module> > <test>...ERROR + >> 明细)'
+tool: qunit
+category: test
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\S.*\.\.\.(?:ERROR|FAILED)$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?>>.*$'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
