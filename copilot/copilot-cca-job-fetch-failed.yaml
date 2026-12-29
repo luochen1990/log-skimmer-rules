@@ -1,0 +1,21 @@
+# samples: github.com/dotnet/runtime/2026-12-29/52440152504-162220954098-copilot-pull-request-reviewer-failure.log.gz
+# 形态: Copilot coding agent 启动器 (autofind action, dist-autofind-ts/ts/autofind.js) 经 CAPI 代理拉取 CCA
+# 作业详情超时 — 首行 `Fatal error fetching CCA job details: Error: CAPI proxy GET <path> fetch failed; cause: TimeoutError…`,
+# 后随重复 `Error: CAPI proxy GET … fetch failed` + `    at …` 栈 + `  [cause]: [DOMException [TimeoutError]: …]`。
+# 锚 = 首行 (工具签名; 作业 id 不进正则), context.after=8 带出 [cause] 行。全语料 FP 扫描: 该签名 1 failure / 0 success。
+# 既有 copilot-* 规则锚 CLI / harness / session 文案, 不覆盖 autofind 启动器; 跨仓: 任何启用 Copilot PR reviewer /
+# coding agent 的仓同构 (dotnet/*, cli/cli, pnpm 等均有 copilot-pull-request-reviewer / agent job)。
+id: copilot-cca-job-fetch-failed
+title: 'Copilot coding agent 作业详情拉取失败 (Fatal error fetching CCA job details: … CAPI proxy GET … fetch failed)'
+tool: copilot
+category: infra
+intent: failure
+confidence: high
+context: { before: 0, after: 8 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Fatal error fetching CCA job details: Error: CAPI proxy GET \S+ fetch failed'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: dg-responder-v2
