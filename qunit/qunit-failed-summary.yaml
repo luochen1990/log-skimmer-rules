@@ -1,0 +1,21 @@
+# samples: github.com/django/django/2026-12-28/52231271153-161519435475-JavaScript-tests-failure.log.gz
+# 形态: grunt-contrib-qunit 收尾判词 — grunt.warn 装饰「Warning: N tests completed in Xms, with M failed,
+# K skipped, and T todo.<BEL> Use --force to continue.」(grunt.log.warn 固定带终端响铃 \x07) + 空行 +
+# grunt 退出文案「Aborted due to warnings.」(exit 6)。与 qunit-test-error (用例级) 互补: 本规则是聚合判词,
+# 用例名形态变化时仍可兜住。
+# 锚 = 「with <M≥1> failed」判词行 (成功侧无此行; 「0 failed」与 --force 形态均不命中);
+# context.after 带 grunt 退出文案 (中间隔一空行, 走 context 而非扩展 pattern)。
+id: qunit-failed-summary
+title: 'QUnit (grunt-contrib-qunit) 汇总判词 (Warning: N tests completed … with M failed …)'
+tool: qunit
+category: test
+intent: failure
+confidence: high
+context: { after: 2 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Warning: [0-9]+ tests completed in [0-9]+ms, with [1-9][0-9]* failed, [0-9]+ skipped, and [0-9]+ todo\.\x07? Use --force to continue\.$'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
