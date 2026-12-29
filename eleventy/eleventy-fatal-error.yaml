@@ -1,0 +1,22 @@
+# samples: github.com/phpstan/phpstan/2026-12-28/52281872724-161683878536-Build-failure.log.gz
+# 形态: Eleventy (11ty) CLI 致命错误收尾块 — 「[11ty] Eleventy Fatal Error (CLI):」(cmd.js 顶层 catch 的
+# 固定文案, 仅致命退出出现) + 「[11ty] Copied N Wrote N files in Ns (vX)」+ 错误链「[11ty] 1. … (via X)」
+# 「[11ty] 2. … (via Y)」+「[11ty] Original error stack trace: …」+「[11ty]     at …」栈帧 (本样本为
+# 11ty.js 模板渲染 TypeError: url.endsWith is not a function; 前置的同内容「Problem writing Eleventy
+# templates:」块与之相邻合并)。成功侧仅出现「[11ty] Copied N Wrote N files …」摘要行, 无锚行。
+# 锚 = Fatal Error 行; loop 收全部 [11ty] 续行, 第一个非 [11ty] 行闭块。
+id: eleventy-fatal-error
+title: 'Eleventy CLI 致命错误 ([11ty] Eleventy Fatal Error (CLI): + 错误链/栈)'
+tool: eleventy
+category: build
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\[11ty\] Eleventy Fatal Error \(CLI\):$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\[11ty\] (?:Copied [0-9]+ Wrote [0-9]+ files in [0-9.]+ seconds \(v[0-9.]+\)|[0-9]+\. .+|Original error stack trace: .+|\s+at .+|\s*)$'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0

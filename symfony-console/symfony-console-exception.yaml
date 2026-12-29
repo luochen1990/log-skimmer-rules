@@ -1,0 +1,26 @@
+# samples: github.com/sebastianbergmann/phpunit/2026-12-28/52264642415-161626706533-Static-Analysis-failure.log.gz,
+#          github.com/sebastianbergmann/phpunit/2026-12-28/52264668796-161626779270-Static-Analysis-failure.log.gz
+# 形态: PHP CLI 工具 (phpstan / composer …) 基于 symfony/console 的未捕获异常渲染 —
+# 「In <File>.php line <N>:」+ 缩进判词块 (本样本: Service 'rules.1': Class '…' not found., 启动期 DI
+# 解析异常, 不进入分析) + 命令 synopsis「analyse [-c|--configuration …]」。phpstan 既有三规则
+# (error-table / found-errors / invalid-configuration) 均不覆盖此形态; 发射者是 symfony/console 库
+# (Application::renderThrowable), 故按发射者归 tool (与 python-traceback 同例), 多工具共用。
+# 锚 = 「In <File>.php line <N>:」(仅未捕获异常出现; 限定 .php 以免撞 ShellCheck 同形文案
+# 「In <script>.sh line <N>:」, hadolint 语料即有此形态, 归 shellcheck 工具); loop 收缩进判词与空行,
+# synopsis「<command> […]」可选收尾。全语料: 3 failure (phpunit ×2 / composer) / 0 success。
+id: symfony-console-exception
+title: 'symfony/console 未捕获异常 (In <File>.php line <N>: + 判词块 + synopsis)'
+tool: symfony-console
+category: unknown
+intent: failure
+confidence: high
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?In \S+\.php line [0-9]+:$'
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\s{2,}\S.*|\s*)$'
+    loop: true
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?[a-z][a-z0-9:_-]* \[.*$'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
