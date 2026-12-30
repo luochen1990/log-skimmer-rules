@@ -1,0 +1,20 @@
+# samples: github.com/openssl/openssl/2026-12-30/52666132987-162986065566-windows-arm64-failure.log.gz, github.com/openssl/openssl/2026-12-29/52588915529-162724985599-minimal-failure.log.gz
+# 锚: OpenSSL testutil 断言/TEST_error 失败行 `ERROR: (<type>) '<expr>' failed @ <file>:<line>` /
+# `ERROR: <msg> @ <file>:<line>` — openssl 测试二进制统一经 testutil 打印, 仅断言失败路径出现
+# (全语料扫描: 2 failure 样本 / 0 success)。行首容忍 run-tests.pl 嵌套 TAP 的 `# ` 回显前缀 (1-2 层);
+# context.after 3 带出 `[got] compared to [want]` 与 `# not ok N - <name>` 用例名。
+# 既有 tap-test-failed 只认裸 `not ok N - <name>`: 嵌套前缀行与无描述 `not ok 1` 均不命中 → 本规则补真因锚。
+id: openssl-test-assertion-failed
+title: 'OpenSSL testutil 断言失败 (ERROR: (type) ''expr'' failed @ file:line)'
+tool: openssl
+category: test
+intent: failure
+confidence: high
+context: { before: 0, after: 3 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(\s*# )*ERROR: (?:\([^)]*\) \x27.*\x27 failed|.*) @ \S+:[0-9]+'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0

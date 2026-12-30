@@ -1,0 +1,18 @@
+# samples: github.com/openssl/openssl/2026-12-30/52666132987-162986065566-windows-arm64-failure.log.gz
+# 锚: jom (Qt 的 nmake 并行克隆, Windows 构建常用) 目标失败行 `jom[N]: <makefile> [target] Error N` —
+# 与 GNU make 的 `make[N]: *** [Makefile:l: target] Error N` 同为递归构建失败逐级上浮 (run_tests→_tests→tests),
+# 单行块; 既有 make-target-error / make-prefixed-target-error 只认 `*** ` 形态 (mingw32-make/gmake), 不命中 jom。
+# 全语料扫描: 仅本样本 3 行, 全 failure (成功侧无 `Error N` 尾)。
+id: make-jom-target-error
+title: 'jom 目标失败行 (jom[N]: <makefile> [target] Error N)'
+tool: make
+category: build
+intent: failure
+confidence: medium
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?jom(\[[0-9]+\])?: \S+ \[[^]]+\] Error [0-9]+'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
