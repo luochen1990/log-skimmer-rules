@@ -1,0 +1,21 @@
+# samples: github.com/openssl/openssl/2026-12-30/52666132987-162986065566-windows-arm64-failure.log.gz
+# 锚: Perl Test::Harness/TAP::Harness 尾部 `Test Summary Report` 的逐文件判词行
+# `<file>.t (Wstat: N [(exited N)] Tests: N Failed: N)` — prove / openssl run-tests.pl 等 TAP::Harness
+# 消费端仅在存在失败测试时打印该报告 (全绿运行无); wstat 后的 `(exited N)`/`(SIGN...)` 解码注释可缺
+# (Linux perl 有, Windows strawberry 无)。要求 Failed ≥1 (Dubious 0 失败 + 非零退出变体保守不锚);
+# context.before 1 带出表头, after 4 带出 `Failed test:  N` 与 `Result: FAIL` 判词。
+# 既有 tap-test-failed 只认裸 `not ok N - <name>`: 无描述 `not ok 1` 不命中 → 本规则补汇总锚 (给出失败 .t)。
+id: tap-harness-summary-fail
+title: 'TAP::Harness 测试汇总报告失败 (file.t (Wstat: N Tests: N Failed: N))'
+tool: tap
+category: test
+intent: failure
+confidence: high
+context: { before: 1, after: 4 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?[^\s]+\.t\s+\(Wstat: [0-9]+(?: \([^)]*\))? Tests: [0-9]+ Failed: [1-9][0-9]*\)'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
