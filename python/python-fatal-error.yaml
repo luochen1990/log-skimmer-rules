@@ -1,0 +1,30 @@
+# samples: github.com/pydantic/pydantic/2026-12-31/52959895826-163969907152-Test-macos-latest---pypy3.11-failure.log.gz (L488, DG 闭环, sweep run 53041182174)
+# Python 解释器致命错误报告 (CPython Py_FatalError / PyPy 同形) — 进程级崩溃 (SIGSEGV/Aborted/
+# 解释器初始化失败) 的收束签名, 跨仓通形: 任何 Python 进程崩溃都打此行, 与项目无关。
+#   Fatal Python error: Segmentation fault
+#   Stack (most recent call first, approximate line numbers):
+#     File "/.../conftest.py", line 103 in __call__
+# 锚选择依据 (FP 免疫优先于召回): 全语料仅本样本 1 文件命中, success 侧 0 命中 — 解释器崩溃
+# 必致 job 失败。锚只认 `Fatal Python error:` 行; `Stack (most recent call first)` 单独出现
+# (语料另见 21 处) 是 pytest-timeout 的超时栈转储形, 非崩溃签名, 故不作锚、只作锚后扩展。
+# 扩展链: 锚 → [运行态/栈头/空行]* (loop) → `  File "...", line N in ...`* (loop) — 同时吃
+# 3.12+ "Stack (most recent call first, approximate line numbers)" 与 ≤3.11
+# "Current thread 0x… (most recent call first)" 两种栈头形; PyPy 栈帧 `[jitted]` 后缀由 `.+` 容忍。
+# GHA 时间戳前缀由 `^(<ISO>Z )?` 容忍 (A0 不做引擎预处理)。category=infra (工具链崩溃)。
+id: python-fatal-error
+title: 'Python 解释器致命错误 (Fatal Python error: <原因> + 崩溃栈)'
+tool: python
+category: infra
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Fatal Python error: '
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(Python runtime state:.+|Stack \(most recent call first[^)]*\):|Current thread 0x[0-9a-f]+ \(most recent call first[^)]*\):|\s*)$'
+    loop: true
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?  File ".*", line [0-9]+ in .+'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
