@@ -3,6 +3,7 @@
 #   Server returned HTTP response code: NNN for URL: <distribution url>` — wrapper (GradleWrapperMain →
 #   Download.download) 对 services.gradle.org 非 200 响应的定死文案 (502/503/404 同形), 任何仓 wrapper
 #   首次拉取发行版撞上服务端故障时同构; 既有 gradle-* 规则均锚 `FAILURE: Build failed` 块 (wrapper 阶段早于构建, 不命中)。
+#   其前的 `Downloading https://services.gradle.org/distributions/...` 进度行成功侧同构, 不作锚 — 仅靠 IOException 锚命中。
 # 扩展: 仅吞 `at org.gradle.wrapper.*` 栈帧 (闭块于 runner 机器栈, 不吞无关行); context.before=2 带出
 #   wrapper 重试判词 `Attempt N/M failed. Reason: ...` (新版本 wrapper 同形重述) 与空行。成功侧不出 — FP 免疫 (全语料 1 failure / 0 success)。
 id: gradle-wrapper-download-failed
