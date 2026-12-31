@@ -1,0 +1,23 @@
+# samples: github.com/caddyserver/caddy/2026-12-31/52881221974-163710163909-goreleaser-check-failure.log.gz
+# 锚: goreleaser 构建失败判词 `⨯ build failed after <duration>` — 不锚行首 (容 ANSI 弹头着色前缀);
+#   `goreleaser check` / snapshot 模式下 before hook (本样本 `go mod vendor`) 失败即以此判词收尾,
+#   不再出 `⨯ release failed` (既有 goreleaser-release-failed 锚不命中)。同行带出
+#   `error=exit status 1 message=hook failed: command failed cmd=<hook>` (hook 名 + 原因)。
+# 扩展: 吞 hook 输出 `│ <line>` 与 `output=` / `error=` 行 (同容 ANSI) — 真因在输出尾部 (本样本 L503
+#   `go: updates to go.mod needed`, 既有 go-mod-updates-needed 行首锚因 `│` 前缀不命中)。
+# 成功侧不出失败判词 — FP 免疫 (全语料 1405 样本 1 failure / 0 success)。
+id: goreleaser-build-failed
+title: 'goreleaser 构建失败 (⨯ build failed after ...)'
+tool: goreleaser
+category: build
+intent: failure
+confidence: high
+patterns:
+  - regex: '(?:\x1b\[[0-9;]*m)*\s*⨯(?:\x1b\[[0-9;]*m)* build failed after '
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\s*(?:\x1b\[[0-9;]*m)*\s*(?:(?:\x1b\[[0-9;]*m)*(?:error|output)(?:\x1b\[[0-9;]*m)?=|(?:\x1b\[[0-9;]*m)*│)'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
