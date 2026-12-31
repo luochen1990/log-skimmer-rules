@@ -1,0 +1,19 @@
+# samples: github.com/haskell/cabal/2026-12-30/52704305547-163110923107-API-diff-cabal-install-failure.log.gz
+# 锚: GNU make 目标不存在的终判 `make[N]: *** No rule to make target '<target>'.  Stop.`
+# (含 `, needed by '<x>'` 变体; make 以 exit 2 终止)。make-target-error 头注已记此形态「语料未现 (不写)」,
+# 本样本首现 — 与其 `*** [Makefile:l: target] Error N` 动词面不相交。单行块。
+# 同样本前序 ghcup `[ Error ] [GHCup-00130] ... not installed` 为可恢复探测错误 (fallback 安装成功,
+# 见 ghcup-install-and-set-failed 头注), 不作锚。本地同仓 3 个 success 样本零命中; 全语料断言交 lint CI。
+id: make-no-rule-target
+title: 'make 目标不存在终判 (make[N]: *** No rule to make target ... Stop.)'
+tool: make
+category: build
+intent: failure
+confidence: medium
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?make(\[[0-9]+\])?: \*\*\* No rule to make target '
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
