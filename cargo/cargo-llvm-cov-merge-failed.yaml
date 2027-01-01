@@ -1,0 +1,19 @@
+# samples: github.com/starship/starship/2027-01-01/53082858519-164376589887-Test-Suite-(macOS-latest,-nigh-failure.log.gz, github.com/starship/starship/2027-01-01/53082873675-164376653220-Test-Suite-(macOS-latest,-nigh-failure.log.gz
+# 锚: cargo-llvm-cov 的 profdata 合并失败 `error: failed to merge profile data: process didn't exit successfully: `.../llvm-profdata merge -sparse -f ... -o ....profdata` (exit status: N)`
+# — 既有 cargo-llvm-cov-error (generate report / load coverage 三联) 未覆盖的第四形态; 任何使用 cargo-llvm-cov 的仓在 .profraw 损坏
+# (llvm-profdata: `file header is corrupt` → `error: no profile can be merged`) 时同形。profdata 自身的 warning/error 行在锚之前, 由 context.before 带入呈现。
+# 该行仅出现在 llvm-cov 非零退出路径 (成功侧不打印), FP 免疫。
+id: cargo-llvm-cov-merge-failed
+title: cargo llvm-cov profdata 合并失败 (failed to merge profile data)
+tool: cargo
+category: test
+intent: failure
+confidence: high
+context: { before: 4, after: 0 }
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(?:\x1b\[[0-9;]*m)*error:(?:\x1b\[[0-9;]*m)* failed to merge profile data: process didn.t exit successfully: '
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
