@@ -1,0 +1,19 @@
+# samples: github.com/rust-analyzer/rust-analyzer/2027-01-01/53061858229-164318032722-publish-extension-(ovsx)-failure.log.gz
+# 锚: Open VSX CLI (`ovsx publish`) 的发布者协议未签署拒绝 `❌  You must log in with Eclipse and sign the publisher agreement before publishing any extension.`
+# — ovsx 对每个待发布 .vsix 重复打印一行 (本样本 ×9), 其后固定两行文档指引 (`See the documentation for more information:` + openvsx wiki 链接) 走状态机扩展。
+# 任何经 ovsx 发布且发布者未签协议的仓同形 (凭据/协议层 infra 失败, 与 vsix 内容无关); 成功侧不打印 ❌ 行。
+id: ovsx-publish-publisher-agreement
+title: ovsx publish 拒绝 — 发布者协议未签署 (sign the publisher agreement)
+tool: ovsx
+category: infra
+intent: failure
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?❌  You must log in with Eclipse and sign the publisher agreement'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?See the documentation for more information:'
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?https://github\.com/eclipse/openvsx/wiki/'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: { harness: dg-responder, model: glm-5.4 }
+  adapter-version: 0.1.0
