@@ -1,0 +1,19 @@
+# samples: github.com/sebastianbergmann/phpunit/2027-01-01/53219408666-164806268360-Coding-Guidelines-failure.log.gz, github.com/sebastianbergmann/phpunit/2027-01-02/53246424952-164893547748-Coding-Guidelines-failure.log.gz
+# 锚: PHP-CS-Fixer dry-run (`check` / `--dry-run`) 收尾汇总 "Found N of M files that can be fixed in ..." —
+# N≥1 即存在风格违规 (exit 8); 修模式同位置打 "Fixed N of M files in ..." (语料 symfony Fabbot 失败样本
+# 可证两形互斥), N=0 的成功 dry-run 被 [1-9] 排除, 故本锚按构造不命中修模式与成功侧。
+# context.before=7 回看 Legend + "K) <file> (<规则清单>)" 条目 (真因)。全语料 FP 扫描: 2 failure / 0 success。
+id: php-cs-fixer-dry-run-fixable-files
+title: 'PHP-CS-Fixer dry-run 汇总 (Found N of M files that can be fixed)'
+tool: php-cs-fixer
+category: fmt
+intent: failure
+confidence: high
+context: { before: 7, after: 0 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Found [1-9][0-9]* of [0-9]+ files that can be fixed in '
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
