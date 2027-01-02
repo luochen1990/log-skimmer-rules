@@ -1,0 +1,231 @@
+{
+  "run_id": 53351722371,
+  "samples": [
+    {
+      "candidates": [
+        {
+          "line_no": 197,
+          "text": "2027-01-02T05:03:18.9539901Z ##[warning]PR #22646 has 3 failure(s) and 0 warning(s), adding comment with details."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/django/django",
+      "sample": "github.com/django/django/2027-01-02/53251683305-164910174810-Run-Quality-Checks-on-a-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 197,
+          "text": "2027-01-02T05:13:24.8380257Z ##[warning]PR #22646 has 3 failure(s) and 0 warning(s), adding comment with details."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/django/django",
+      "sample": "github.com/django/django/2027-01-02/53252711997-164913448358-Run-Quality-Checks-on-a-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 202,
+          "text": "The full Django test suite passed locally with 19,453 tests run, 1,733 skipped, and 7 expected failures. The changed files pass Black and Flake8."
+        },
+        {
+          "line_no": 212,
+          "text": "2027-01-02T05:13:59.2495967Z ##[warning]PR #22646 has 2 failure(s) and 0 warning(s), adding comment with details."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/django/django",
+      "sample": "github.com/django/django/2027-01-02/53252773470-164913649765-Run-Quality-Checks-on-a-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 183,
+          "text": "The backend now retries short writes until all serialized bytes are written. A zero-progress write raises an internal `OSError` with `errno.EIO`; the existing exception cleanup remains unchanged, so a…"
+        },
+        {
+          "line_no": 194,
+          "text": "- `sessions_tests`: **664 run**, **4 skipped**, **1 expected failure**, **OK**."
+        },
+        {
+          "line_no": 195,
+          "text": "- Full default SQLite serial suite from the frozen patch: **20,166 run**, **1,663 skipped**, **7 expected failures**, **OK**, natural exit 0 with Python 3.12.10."
+        },
+        {
+          "line_no": 205,
+          "text": "River Pilot with Moonshot AI **Kimi-K3.1-Pro** assisted with source/review reading, implementation, regression tests, local commands, and evidence preparation. Independent agent and natural full-suite…"
+        },
+        {
+          "line_no": 232,
+          "text": "2027-01-02T06:44:25.6893697Z ##[warning]PR #22647 has 1 failure(s) and 0 warning(s), adding comment with details."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/django/django",
+      "sample": "github.com/django/django/2027-01-02/53261837589-164942427622-Run-Quality-Checks-on-a-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 213,
+          "text": "2027-01-02T08:38:52.7805222Z ##[warning]PR #22648 has 2 failure(s) and 0 warning(s), adding comment with details."
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/django/django",
+      "sample": "github.com/django/django/2027-01-02/53273354043-164978963612-Run-Quality-Checks-on-a-PR-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 270,
+          "text": "2027-01-02T11:48:49.3755725Z \u001b[36;1m        You can ignore this CI failure if you think the change won't\u001b[0m"
+        },
+        {
+          "line_no": 284,
+          "text": "2027-01-02T11:48:49.3986185Z         You can ignore this CI failure if you think the change won't"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/neovim/neovim",
+      "sample": "github.com/neovim/neovim/2027-01-02/53293070818-165041692039-check-failure.log.gz"
+    },
+    {
+      "candidates": [
+        {
+          "line_no": 21453,
+          "text": "2027-01-02T05:11:56.4598609Z     '- Failed: edge only\\n' +"
+        },
+        {
+          "line_no": 21455,
+          "text": "2027-01-02T05:11:56.4599426Z     '- [Failed run](https://github.com/qdrant/qdrant/actions/runs/53233773534)\\n' +"
+        },
+        {
+          "line_no": 21458,
+          "text": "2027-01-02T05:11:56.4601928Z     'Reproduce (build with `--features \"service_debug edge-verify\" --profile perf`; add `--edge-verify` if the edge pass failed):\\n' +"
+        },
+        {
+          "line_no": 21471,
+          "text": "2027-01-02T05:11:56.4606041Z     'Note: this issue is reused for every nightly failure, so the details above describe the\\n' +"
+        },
+        {
+          "line_no": 21472,
+          "text": "2027-01-02T05:11:56.4606734Z     '**latest** one only. Consecutive failures are often unrelated bugs; check the linked run.\\n',"
+        },
+        {
+          "line_no": 21473,
+          "text": "2027-01-02T05:11:56.4607259Z   title: 'Nightly model testing failure'"
+        },
+        {
+          "line_no": 21475,
+          "text": "2027-01-02T05:11:56.4607978Z ℹ  info      Fetching issues with title \"Nightly model testing failure\""
+        },
+        {
+          "line_no": 21476,
+          "text": "2027-01-02T05:11:56.4759760Z (node:1558615) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead…"
+        },
+        {
+          "line_no": 21477,
+          "text": "2027-01-02T05:11:56.8839447Z ℹ  info      Updating existing issue Nightly model testing failure#11777: https://github.com/qdrant/qdrant/issues/11777"
+        },
+        {
+          "line_no": 21479,
+          "text": "2027-01-02T05:11:57.5281913Z ✔  success   Updated issue Nightly model testing failure#11777: https://github.com/qdrant/qdrant/issues/11777"
+        }
+      ],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info",
+        "rust-test-panic"
+      ],
+      "repo": "github.com/qdrant/qdrant",
+      "sample": "github.com/qdrant/qdrant/2027-01-02/53233773534-164852761971-model-testing-failure.log.gz"
+    },
+    {
+      "candidates": [],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/sharkdp/bat",
+      "sample": "github.com/sharkdp/bat/2027-01-02/53269820080-164967570507-Check-for-changelog-entry-failure.log.gz"
+    },
+    {
+      "candidates": [],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/sharkdp/bat",
+      "sample": "github.com/sharkdp/bat/2027-01-02/53275495622-164985871915-Check-for-changelog-entry-failure.log.gz"
+    },
+    {
+      "candidates": [],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/sharkdp/bat",
+      "sample": "github.com/sharkdp/bat/2027-01-02/53280999860-165003468610-Check-for-changelog-entry-failure.log.gz"
+    },
+    {
+      "candidates": [],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/sharkdp/bat",
+      "sample": "github.com/sharkdp/bat/2027-01-02/53287314587-165023604725-Check-for-changelog-entry-failure.log.gz"
+    },
+    {
+      "candidates": [],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/sharkdp/bat",
+      "sample": "github.com/sharkdp/bat/2027-01-02/53289858286-165031606321-Check-for-changelog-entry-failure.log.gz"
+    },
+    {
+      "candidates": [],
+      "conclusion": "failure",
+      "hit_rules": [
+        "github-actions-error-annotation",
+        "github-actions-runner-version-info"
+      ],
+      "repo": "github.com/sharkdp/bat",
+      "sample": "github.com/sharkdp/bat/2027-01-02/53290059684-165032242636-Check-for-changelog-entry-failure.log.gz"
+    }
+  ]
+}
