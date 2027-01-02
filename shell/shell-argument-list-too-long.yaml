@@ -1,0 +1,17 @@
+# samples: github.com/symfony/symfony/2027-01-02/53232113528-164847366015-Verify-Packages-failure.log.gz
+# 形态: bash 执行外部命令时的 E2BIG 判词 `<script>.sh: line N: <cmd>: Argument list too long` (exit 126) —
+# 参数拼接超长 (本样本: find 结果整体传给 php 触发 execve E2BIG)。shell-command-not-found 的
+# `<script>.sh: line N: <cmd>: No such file or directory` 同版式兄弟形态 (同收 `.sh: line` 前缀); 单行即完整诊断。
+# 全语料 FP 扫描: 1 failure / 0 success。
+id: shell-argument-list-too-long
+title: 'shell 参数过长 (script.sh: line N: cmd: Argument list too long)'
+tool: shell
+category: infra
+confidence: high
+patterns:
+  - regex: '\.sh: line [0-9]+: \S+: Argument list too long$'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0

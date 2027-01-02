@@ -1,0 +1,20 @@
+# samples: github.com/Homebrew/brew/2027-01-01/53201065137-164748098613-docs-failure.log.gz, github.com/Homebrew/brew/2027-01-01/53201066582-164748105585-docs-failure.log.gz
+# 锚: HTML-Proofer (Ruby 链检工具) 结果横幅单数形 "HTML-Proofer found 1 failure!" — 既有
+# html-proofer-found-failures 只吃复数 `failures!`, 单失败 (最常见的 N=1) 漏在射程外; 本规则与
+# 之作字符级不相交 (复数归既有规则, 维护者可酌情合并)。context.before=7 回看明细 (真因):
+# "For the <check> check, the following failures were found:" + "* At <file>:<line>:" + 缩进原因行。
+# FP: 全语料 0 success (N≥1 的横幅按构造只在检查失败时打印)。
+id: html-proofer-found-one-failure
+title: 'HTML-Proofer 失败汇总横幅单数形 (found 1 failure!)'
+tool: html-proofer
+category: unknown
+intent: failure
+confidence: high
+context: { before: 7, after: 0 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?HTML-Proofer found 1 failure!'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
