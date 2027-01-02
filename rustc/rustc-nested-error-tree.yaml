@@ -1,0 +1,20 @@
+# samples: github.com/pydantic/pydantic/2027-01-01/53204403365-164758653700-Model-corpus-(google-genai)-failure.log.gz
+# 锚: 嵌套缩进的 rustc 错误头 `      error[Exxxx]: ` — cargo 输出经 Python 构建后端 (maturin / uv pep517
+# build-wheel) 透传时整体缩进; 既有 rustc-error-tree 锚要求 (时间戳后) 列 0 直接 error[, 结构上不命中。
+# 本锚要求 ≥1 前导空白, 与之作字符级不相交。扩展沿用 rustc-error-tree 的结构性 alternation loop
+# (-->/| gutter/行号 gutter/help:/note:/= note/省略号), 任一行不满足结构即闭块。
+# FP: 全语料缩进 error[E 形态 13 行全在本样本, 0 success (列 0 形态同规 0 success)。
+id: rustc-nested-error-tree
+title: 'rustc 嵌套缩进编译错误树 (构建后端透传的 error[Exxxx] 锚 + 结构扩展)'
+tool: rustc
+category: typecheck
+confidence: high
+patterns:
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?\s+error\[E[0-9]{4}\]: '
+  - regex: '^([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?(\s*--> |\s*\||\s*[0-9]+ +\||\s*(help|note): |\s*= |\.\.\.$)'
+    loop: true
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0

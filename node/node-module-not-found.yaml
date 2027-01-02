@@ -1,0 +1,20 @@
+# samples: github.com/tailwindlabs/tailwindcss/2027-01-01/53208577913-164771887473-Windows-failure.log.gz
+# 形态: node 运行时未捕获的 MODULE_NOT_FOUND 报告 `Error: Cannot find module '<path>'` + `at ` 栈帧 + `code: 'MODULE_NOT_FOUND'`。
+# 既有 node-uncaught-exception / node-error-errno-bracket 锚要求具名错误类型 (TypeError 等), 裸 `Error: ` 不在其列;
+# `Error: Cannot find module '` 是 require 解析失败的专有措辞 (全语料 4 failure — 均为 npx 在 Windows 解析
+# @playwright/test cli.js 失败 — / 0 success)。ext 单帧非 loop, 同 node 惯例 (深栈由消费方 read_around 展开); after=2 带出次帧。
+id: node-module-not-found
+title: 'node 模块解析失败 (Error: Cannot find module ...)'
+tool: node
+category: unknown
+intent: failure
+confidence: high
+context: { before: 0, after: 2 }
+patterns:
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?Error: Cannot find module '
+  - regex: '^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z )?    at \S'
+kind: signal
+attribution:
+  contributor: 'LuoChen <2309868+luochen1990@users.noreply.github.com> (agent-drafted, dg-responder/glm-5.4)'
+  generated-by: {harness: dg-responder, model: glm-5.4}
+  adapter-version: 0.1.0
